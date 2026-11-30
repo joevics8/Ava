@@ -19,6 +19,8 @@ export const tool: Tool = {
         { q: 'Why does my scan give a different conception date from my last period?', a: 'Your cycle may be longer or shorter than 28 days, or you ovulated earlier or later than day 14. In the first trimester a scan is usually the better guide, which is why clinicians may change a due date when the two differ by more than about a week.' },
         { q: 'How is the conception date different for a longer or shorter cycle?', a: 'Ovulation usually happens about 14 days before the next period, not on day 14. In a 35-day cycle ovulation falls around day 21, and in a 24-day cycle around day 10. This calculator adjusts for your cycle length.' },
         { q: 'When does implantation happen after conception?', a: 'Usually 6 to 12 days after ovulation. A pregnancy test is most reliable from the first day of a missed period.' },
+        { q: 'Can I work out the conception date after IVF?', a: 'Yes, much more precisely. Your clinic can date the pregnancy from the day of egg collection or embryo transfer, so use their dates instead of this estimate. The calculator is built for natural conception.' },
+        { q: 'Why does the result show a range and not one day?', a: 'Ovulation does not happen on the same day in every cycle, and sperm can wait for days. A range is more honest than a single date, and the width depends on whether you started from a due date, a last period or a scan.' },
       ],
       cta: 'Ava can help you track your pregnancy dates and answer questions along the way.',
       article: `## What this conception date calculator does
@@ -82,6 +84,25 @@ Think of the answer as a range of about a week either side, depending on how you
 Clinicians may change a due date to the scan date when the two differ by more than a set margin. ACOG gives margins that widen with the stage of pregnancy. If your scan and your period disagree, your due date is the one your midwife or doctor chooses, and that is the one to use.
 
 Assisted conception is different. After IVF, the date of egg collection or embryo transfer gives a precise date, and your clinic will have worked out your dates from it.
+
+## Worked example
+
+Say your last period started on 10 June and your cycles usually last 32 days. The tool places ovulation 14 days before your next period, which is 18 days after the period began: 28 June.
+
+- **Estimated conception:** 28 June, with a range of about 25 June to 1 July.
+- **Days sex could have led to this pregnancy:** 23 to 29 June.
+- **Implantation:** about 4 to 10 July.
+- **Due date:** 21 March of the following year, counted as 266 days after conception.
+
+Notice that this due date is a few days later than the one you get from adding 280 days to your last period, which would be 17 March. The simple 280-day rule assumes a 28-day cycle. Because this cycle is longer, ovulation was later, so the due date moves later too. Your clinician may still use a first-trimester scan to confirm the date.
+
+## Common mistakes
+
+- **Using the date of sex as the conception date.** As explained above, fertilisation can happen days after sex.
+- **Entering the wrong period date.** Use the first day of full bleeding, not the day spotting began or the day the period ended.
+- **Leaving the cycle length at 28 when yours is not.** This can shift the answer by a week or more.
+- **Treating the range as a promise.** It is an estimate, and it cannot name the day with certainty.
+- **Choosing between a scan and a period date by yourself.** Your midwife or doctor decides which one sets your official due date.
 
 ## What is normal?
 

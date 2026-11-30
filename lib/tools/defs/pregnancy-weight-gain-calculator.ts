@@ -20,6 +20,8 @@ export const tool: Tool = {
         { q: 'Does the weight I gain include the baby?', a: 'Yes. It includes the baby, placenta, amniotic fluid, larger breasts and womb, extra blood and fluid, and fat stores. The baby is only part of it, usually about 3 to 3.5 kg at term.' },
         { q: 'Does this calculator work for short women or for Asian and African BMI cut-offs?', a: 'The ranges use standard BMI cut-offs for everyone, and BMI is a rough measure. It may over or under call your category if you are very muscular, very short or from a group with different body composition. Your clinician can interpret it for you.' },
         { q: 'Should I worry if I lost weight in pregnancy?', a: 'In the first trimester, small loss with morning sickness is common. After week 13 or if you are losing weight steadily, please tell your midwife or doctor soon.' },
+        { q: 'What start weight should I use if I did not weigh myself?', a: 'Use the weight recorded at your booking visit, or an estimate from just before you conceived. If you only have a weight from later in the first trimester, it is usually close enough, but say so to your midwife.' },
+        { q: 'Why does the tool say "slightly above" or "slightly below"?', a: 'Scale readings can swing by about a kilo from day to day. The tool treats a result within 1 kg of the range as close, not as a problem. Recheck in a week or two and look at the trend.' },
       ],
       cta: 'Ava, the Telegram bot, can help you track your pregnancy weeks and answer questions about eating well.',
       article: `## What this pregnancy weight gain calculator does
@@ -58,6 +60,22 @@ Weight gain is not even. In the first 13 weeks most women gain very little. Many
 Where does the weight go? The baby at term is usually around 3 to 3.5 kg. The rest is the placenta, amniotic fluid, a bigger womb and breasts, extra blood and body fluid, and fat stores that help with breastfeeding.
 
 Your weight can also swing by a kilo or more from day to day because of fluid, meals and the time you weigh. For that reason, the tool treats results within 1 kg of the range as "slightly" above or below, rather than a problem. Look at the trend over several weeks.
+
+## Worked examples
+
+**A healthy starting weight.** You are 165 cm tall and weighed 60 kg before pregnancy, which is a BMI of about 22. At 20 weeks you weigh 64.5 kg, a gain of 4.5 kg. The tool works out the range for week 20 as the first trimester amount plus seven weeks at 0.35 to 0.5 kg a week, which is about 2.9 to 5.5 kg. Your gain is inside that range, so it looks on track.
+
+**An overweight starting weight.** You are also 165 cm tall but weighed 80 kg, a BMI of about 29. At 28 weeks you weigh 87.5 kg, a gain of 7.5 kg. The range for week 28 is about 4.0 to 7.0 kg. You are 0.5 kg above the top, which is within the 1 kg margin the tool allows, so it reads "slightly above". Recheck in a week or two and mention it at your next visit. It is not a reason to diet.
+
+## Common mistakes
+
+- **Using the wrong starting weight.** The ranges depend on your weight before pregnancy, so a weight taken at week 12 can put you in the wrong group.
+- **Mixing scales.** Home and clinic scales can differ by a kilo or more, so compare readings from the same scale.
+- **Treating it as a grade.** It is a guide to start a conversation.
+
+## What can change the picture
+
+Fluid retention, a big meal, constipation and the time of day all affect the scale. Some conditions, such as gestational diabetes or high blood pressure, can change the goal your care team sets for you. None of these can be seen on the tool, so always follow your own midwife or doctor.
 
 ## Twin pregnancy weight gain
 

@@ -20,6 +20,8 @@ export const tool: Tool = {
         { q: 'What foods should I avoid when pregnant?', a: 'Avoid alcohol, raw or undercooked meat, fish and eggs, unpasteurised milk and soft cheese, liver, shark, swordfish and marlin. Also limit tuna, oily fish and caffeine. Check with your midwife before using herbal mixtures.' },
         { q: 'How many extra calories do I need with twins?', a: 'Needs are higher with twins, but guidelines do not give a standard figure. Ask your midwife, doctor or a dietitian for a plan, because it depends on your size and health.' },
         { q: 'What if I have no appetite or I am vomiting?', a: 'Small, frequent, plain meals and sips of fluid often help. If you cannot keep food or drink down, or you are losing weight, see your midwife or doctor, as treatment is available.' },
+        { q: 'Why does the tool show a range of calories and not one number?', a: 'US and UK guidance differ, and individual needs vary with size and activity. A range is more honest than a single target. Treat the top figure as a ceiling and use your appetite and weight gain to guide you.' },
+        { q: 'Do I need extra calories if I am underweight or very active?', a: 'You may need more than the average figures, and some people need less. The tool cannot judge this. Ask your midwife, doctor or a dietitian for advice that fits your size, activity and health.' },
       ],
       cta: 'Ava, the Telegram bot, can help you with pregnancy meal ideas and reminders to drink water.',
       article: `## What this pregnancy calorie and water calculator does
@@ -79,6 +81,22 @@ Ask your midwife or doctor before taking any other supplement, because too much 
 - More than 200 mg of caffeine a day.
 - Herbal mixtures or tonics that have not been checked by your clinician, and herbal teas containing liquorice root.
 - Salads, fruit and vegetables that have not been washed, and cooked foods that have been left out at room temperature.
+
+## Worked examples
+
+**Week 10.** This is the first trimester, so the tool shows no extra calories. Drinks are about 1.6 to 2.3 litres, which is 6 to 9 cups of 250 ml. Folic acid is still advised, because you are before week 13 and within the first 12 weeks. If nausea makes eating hard, small plain meals and sips of fluid are a sensible start.
+
+**Week 20.** This is the second trimester, so the tool shows up to about 340 extra calories a day. In food, that is about one extra snack plus a slightly bigger meal portion. If you are very active or the weather is hot, ticking the extra fluid box raises the top of the drinks range by 0.5 litres to about 2.8 litres, or 11 cups.
+
+**Week 30.** This is the third trimester, so the tool shows about 200 to 450 extra calories a day. The lower figure is closer to UK advice and the higher one to US advice. Start at the lower end, and let your appetite and your weight gain guide you.
+
+## Common mistakes
+
+- **Eating for two.** The extra energy is small, and quality matters more than quantity.
+- **Cutting back to stay slim.** Skipping meals or dieting in pregnancy is not advised unless your clinician suggests it.
+- **Forgetting fluids when it is hot.** Thirst can lag behind need. Check the colour of your urine.
+- **Taking extra supplements on your own.** More is not always better, and some vitamins can harm the baby in large amounts.
+- **Counting only the number.** Beans, eggs, fish, vegetables and a starchy food do more for you than the same calories from sweets.
 
 ## How accurate is it?
 

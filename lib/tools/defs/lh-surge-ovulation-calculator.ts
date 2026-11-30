@@ -20,6 +20,8 @@ export const tool: Tool = {
         { q: 'What if I never get a positive ovulation test?', a: 'One cycle without a positive is common because of timing, dilute urine or a late ovulation. If it happens for two or more cycles, or your periods are far apart or absent, speak to a doctor. Causes such as PCOS and thyroid problems are common and can be treated.' },
         { q: 'What time of day is best to test?', a: 'Most kits work any time, but late morning to early evening is often suggested because LH usually appears in urine later in the day. Test at about the same time each day and avoid drinking a lot in the two hours before.' },
         { q: 'Can I use ovulation tests to avoid pregnancy?', a: 'No. Sperm can survive for several days before ovulation and tests can miss a surge. Use a reliable contraceptive method if you want to avoid pregnancy.' },
+        { q: 'Should I keep testing after I get a positive?', a: 'Usually no. Once you have a clear positive, the surge has started and ovulation is expected within about two days. Save your remaining strips for the next cycle, and follow your kit leaflet if it gives different advice.' },
+        { q: 'Can I test with the first urine of the day?', a: 'Many leaflets suggest avoiding it, because LH often shows up in urine later in the day and the first morning urine may miss the surge. Some brands do advise morning testing, so follow your own kit.' },
       ],
       cta: 'Ava, the Telegram bot, can remind you when to start testing and help you read your results.',
       article: `## What this ovulation test calculator does
@@ -83,6 +85,26 @@ If you are trying to conceive, sex on the day of the positive and the following 
 **No surge.** One missed cycle is common. Not every cycle includes ovulation, and stress, illness, travel, breastfeeding and weight change can delay it. Repeated cycles with no surge are worth discussing with a clinician.
 
 **Positive but no pregnancy.** A positive test does not prove ovulation. A small share of surges are not followed by an egg being released. Pregnancy also depends on many other factors.
+
+## Worked examples
+
+**A regular 30-day cycle.** Your period starts on 3 March. Ovulation is expected 14 days before the next period, which is 19 March (cycle day 17). The testing window starts four days earlier, on day 13 (15 March), and stops two days after expected ovulation, on day 19 (21 March). If you have not had a positive yet, your best days to try are 17 to 19 March.
+
+**Cycles that vary from 26 to 32 days.** The start day comes from your shortest cycle and the stop day from your longest. Here that gives day 9 to day 21, which is 13 days of testing. That is a long window, so the tool flags it. You may choose to test once a day at first, then twice a day once the line starts to darken.
+
+**After a positive.** You get a clear positive on 19 March. Ovulation is most likely on 20 March, but could fall on the 19th or as late as the 21st. The 19th and 20th are your best days. You do not need to keep testing this cycle.
+
+## Common mistakes
+
+- **Counting from the wrong day one.** Day 1 is the first day of real bleeding, not light spotting before it.
+- **Using a pregnancy test.** Pregnancy tests look for a different hormone. They cannot tell you when you will ovulate.
+- **Reading the strip too late.** Lines can change or fade after the time in the leaflet. Read the result in the stated window and ignore it afterwards.
+- **Judging one strip alone.** Compare each strip with the one from the day before. A line that gets darker day by day is more useful than a single reading.
+- **Giving up after one cycle.** Timing, dilute urine and a late ovulation can all cause a miss. Adjust and try again.
+
+## What can change your timing
+
+Your cycle length can shift from month to month, and ovulation moves with it. Illness, stress, travel and changes in routine can push ovulation later. Cycles can also take a while to settle after stopping hormonal contraception, after a pregnancy or while breastfeeding, so the calendar start day may be less reliable at those times. In these cases, testing from a little earlier may help, and a clinician can advise if your cycles stay unpredictable.
 
 ## How accurate are ovulation tests?
 
