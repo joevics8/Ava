@@ -20,29 +20,68 @@ export const tool: Tool = {
       cta: 'Ava can explain your antenatal tests in plain language and keep your dates in one place.',
       article: `## Blood groups in one minute
 
-Everyone has an ABO blood group (A, B, AB or O) and an Rh factor (positive or negative). The ABO group depends on genes inherited from both parents. A and B are dominant over O, so a person with group A may carry genes A and A, or A and O. That hidden O gene is why two group A parents can have a group O child.
+Everyone has two labels on their red blood cells. The first is the **ABO group**, which can be A, B, AB or O. The second is the **Rh factor**, which is either positive or negative. Together they give names such as A positive or O negative. Both are inherited from your parents, one set of genes from each.
+
+The ABO group depends on three possible versions of a gene: A, B and O. Each person has two copies. A and B are dominant over O, so a person with group A may carry the genes A and A, or A and O. A person with group B may carry B and B, or B and O. Group AB carries A and B. Group O carries two O genes. The important point is that a blood group does not show the hidden genes behind it. That is why two group A parents can have a group O child, if both carry a hidden O gene.
+
+The Rh factor works in a similar way. Rh positive is dominant, so an Rh positive person may carry two positive genes or one positive and one negative gene. An Rh negative person carries two negative genes.
 
 ## How the calculator works
 
-You choose each parent’s group and Rh factor. Because a blood group does not reveal the genes behind it, the tool works out every combination that could be passed on. It lists the baby blood groups that are possible. It does not claim exact percentages, because those would need information that a blood group alone does not show.
+You choose the ABO group and Rh factor of the mother and of the father. Since the blood group on its own does not reveal which genes each parent carries, the tool works through every combination that could be passed on, and then lists every blood group the baby could have. It does not give exact percentages. A percentage would need to know whether, for example, a group A parent is AA or AO, and a blood group result cannot show that.
+
+The tool gives you three outputs:
+
+1. The ABO groups that are possible for the baby.
+2. The Rh types that are possible for the baby. Two Rh negative parents can only have an Rh negative child. If either parent is Rh positive, the baby could be positive or negative.
+3. A plain note about Rh and pregnancy, and a second note if the mother is group O and the baby could be group A, B or AB.
+
+## A worked example
+
+Suppose the mother is group A and the father is group B. The mother may carry A and A, or A and O. The father may carry B and B, or B and O. Taking every combination, the baby could be group A (if the baby gets A and O), group B (B and O), group AB (A and B) or group O (O and O). All four groups are possible, which surprises many couples who expect a baby to match one parent.
+
+Now suppose both parents are group O. Each can only pass on an O gene, so every child is group O. And if both parents are Rh negative, every child is Rh negative.
 
 ## Rh factor and pregnancy
 
-Rh is a protein on red blood cells. About 85 out of 100 people in many populations are Rh positive, but the share varies around the world. A problem can arise when the mother is Rh negative and the baby is Rh positive, which is only possible if the father is Rh positive or carries a positive gene.
+Rh is a protein on the surface of red blood cells. Most people in many populations are Rh positive, though the share varies around the world. A concern arises only when the mother is Rh negative and the baby could be Rh positive, which is possible when the father is Rh positive or carries a positive gene.
 
-If a small amount of the baby’s blood mixes with the mother’s, usually around delivery, her body can make antibodies against Rh positive cells. These antibodies can affect a later Rh positive baby. Maternity teams prevent this with an anti-D injection at set points in pregnancy and after birth when needed. Ask your midwife or doctor when your injections are due. If you are Rh negative, tell your care team about any bleeding, abdominal injury or procedure in pregnancy.
+During pregnancy, and especially around delivery, a small amount of the baby's blood can mix with the mother's. If the baby is Rh positive and the mother is Rh negative, her immune system may make antibodies against Rh positive cells. These antibodies usually do not cause problems in a first pregnancy, because they form late. They can cross the placenta in a later pregnancy and attack the red blood cells of a later Rh positive baby, causing anaemia and jaundice that can be serious.
 
-## Group O mothers and jaundice
+This is largely preventable. Maternity teams give an injection called anti-D immunoglobulin at set points during pregnancy and after birth when the baby is Rh positive, and after events that can mix blood, such as bleeding, a fall or an abdominal injury, a procedure or a miscarriage. Ask your midwife or doctor when your injections are due. If you are Rh negative, tell your care team promptly about any bleeding or injury during pregnancy.
 
-If the mother is group O and the baby is group A, B or AB, there is a small increase in mild newborn jaundice. It is common and treatable, and your baby’s team will check for it.
+## Group O mothers and newborn jaundice
 
-## When to see a clinician
+If the mother is group O and the baby is group A, B or AB, there is a small increase in the chance of mild newborn jaundice, because the mother's antibodies can cross to the baby. It is common and usually mild, and your baby's team will check for it and treat it if needed. This is the second note the tool may show.
 
-Your blood group and Rh factor are checked at your first antenatal visit. If you do not know your blood group, ask your clinic to test it early in pregnancy. Seek urgent care for any heavy bleeding in pregnancy, whatever your blood group.
+## Finding out your own blood group
+
+If you do not know your blood group, there are several easy ways to find out. Check your antenatal or hospital records, a blood donor card, a previous surgery record or an old pregnancy booklet. If none of these exist, a simple blood test at a clinic or laboratory will tell you. Many clinics offer it at low cost, and some blood donation services will tell you your group after your first donation. Knowing your group, and especially your Rh factor, before you become pregnant means there are no surprises at your first antenatal visit.
+
+## What changes the result
+
+The result depends only on the groups you choose, so accuracy depends on knowing them. Many people think they know their group but have never had it tested, or they remember it from a card that was wrong. A result from a laboratory blood test is the only reliable source. Rare blood group systems other than ABO and Rh are not covered, and neither are very rare variants within ABO or Rh.
+
+## Common mistakes and myths
+
+- **Expecting the baby to match one parent.** All combinations that the genes allow are possible.
+- **Thinking two group A parents cannot have a group O baby.** They can, if both carry a hidden O gene.
+- **Believing Rh negative is a disease.** It is a normal variation, but it needs care in pregnancy.
+- **Thinking Rh problems affect a first pregnancy.** They mainly affect later pregnancies, and the injection protects them.
+- **Using blood group to determine paternity.** The groups can only rule some pairings out and cannot prove who a father is.
+- **Skipping the injection because you feel well.** Anti-D works only if given at the right time.
+
+## When to talk to a clinician
+
+Your blood group and Rh factor are normally checked at your first antenatal visit. If you do not know your group, ask your clinic to test it early in pregnancy. Speak to your midwife or doctor if you are Rh negative and have bleeding, a fall, abdominal pain or an injury. Seek urgent care for any heavy bleeding in pregnancy, whatever your blood group. Parents who are planning a baby can also ask for a blood group check at a clinic.
 
 ## Limits of this tool
 
-This tool is for understanding, not for planning your care. It does not replace a laboratory blood test, and it does not cover rare blood groups.`,
+This tool helps you understand inheritance. It is not for planning your care. It does not replace a laboratory blood test, and it does not cover rare blood groups. Your maternity team decides which tests and injections you need.
+
+## Your privacy
+
+The groups you choose stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
   },
 };
