@@ -5,6 +5,8 @@ export interface UiStrings {
   home: string; allTools: string; relatedTools: string; faq: string; readMore: string; minRead: string;
   latestPosts: string; noPosts: string; notMedical: string; privacyNote: string; footerTag: string;
   privacy: string; terms: string; languages: string;
+  byline: string; updatedLabel: string; sourcesTitle: string; sourcesIntro: string; howWeWrite: string; cautionTitle: string;
+  about: string; editorial: string; disclaimer: string; contact: string; cookies: string;
   chatShort: string; explore: string; legal: string; skip: string; mainNav: string;
   onThisPage: string; relatedArticles: string; publishedOn: string; updatedOn: string; breadcrumb: string;
   toolsTitle: string; toolsDesc: string; toolsH1: string; toolsIntro: string;
@@ -22,6 +24,8 @@ export const UI: Partial<Record<Lang, UiStrings>> & { en: UiStrings } = {
     home: 'Home', allTools: 'All tools', relatedTools: 'More free tools', faq: 'Frequently asked questions', readMore: 'Read more', minRead: 'min read',
     latestPosts: 'Latest articles', noPosts: 'Articles are on the way.', notMedical: 'Ava shares general wellness information, not medical advice. See a clinician for medical concerns.',
     privacyNote: 'Private: calculated in your browser, nothing is saved.', footerTag: 'Your health, explained.', privacy: 'Privacy', terms: 'Terms', languages: 'Languages',
+    byline: 'Written by the Verm editorial team', updatedLabel: 'Updated', sourcesTitle: 'Sources and further reading', sourcesIntro: 'This page is based on the public guidance below. Use it to read more or check the details.', howWeWrite: 'How we create health content', cautionTitle: 'Please note',
+    about: 'About', editorial: 'Editorial policy', disclaimer: 'Medical disclaimer', contact: 'Contact', cookies: 'Cookie policy',
     chatShort: 'Chat on Telegram', explore: 'Explore', legal: 'Legal', skip: 'Skip to content', mainNav: 'Main navigation',
     onThisPage: 'In this article', relatedArticles: 'Keep reading', publishedOn: 'Published', updatedOn: 'Updated', breadcrumb: 'Breadcrumb',
     toolsTitle: 'Free Health Calculators and Tools',
@@ -45,6 +49,8 @@ export const UI: Partial<Record<Lang, UiStrings>> & { en: UiStrings } = {
     home: 'Inicio', allTools: 'Todas las herramientas', relatedTools: 'Más herramientas gratis', faq: 'Preguntas frecuentes', readMore: 'Leer más', minRead: 'min de lectura',
     latestPosts: 'Últimos artículos', noPosts: 'Pronto habrá artículos.', notMedical: 'Ava ofrece información general de bienestar, no consejo médico. Consulta con un profesional ante cualquier duda médica.',
     privacyNote: 'Privado: se calcula en tu navegador, no se guarda nada.', footerTag: 'Tu salud, explicada.', privacy: 'Privacidad', terms: 'Términos', languages: 'Idiomas',
+    byline: 'Escrito por el equipo editorial de Verm', updatedLabel: 'Actualizado', sourcesTitle: 'Fuentes y lecturas recomendadas', sourcesIntro: 'Esta página se basa en las guías públicas que aparecen abajo. Úsalas para leer más o comprobar los detalles.', howWeWrite: 'Cómo creamos contenido de salud', cautionTitle: 'Ten en cuenta',
+    about: 'Acerca de', editorial: 'Política editorial', disclaimer: 'Aviso médico', contact: 'Contacto', cookies: 'Política de cookies',
     chatShort: 'Chatea en Telegram', explore: 'Explorar', legal: 'Legal', skip: 'Ir al contenido', mainNav: 'Navegación principal',
     onThisPage: 'En este artículo', relatedArticles: 'Sigue leyendo', publishedOn: 'Publicado', updatedOn: 'Actualizado', breadcrumb: 'Ruta de navegación',
     toolsTitle: 'Calculadoras y Herramientas de Salud Gratis',

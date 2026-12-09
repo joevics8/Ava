@@ -7,6 +7,7 @@ import { ui } from '@/lib/ui-strings';
 import { BlogPost, getPost, getTranslations, listPosts, relatedPosts } from '@/lib/blog';
 import { toolAlternates, toolsFor } from '@/lib/tools/registry';
 import { resolveTool } from '@/lib/tools/content';
+import { toolMeta } from '@/lib/tools/sources';
 import {
   LangPaths, articleLd, breadcrumbLd, collectionLd, faqLd, graphLd, homeGroup, isIndexableHome, pageMetadata, softwareAppLd, webPageLd,
 } from '@/lib/seo';
@@ -56,6 +57,7 @@ export async function ToolPage({ lang, slug }: { lang: Lang; slug: string }) {
   if (!hit) notFound();
   const { tool, text } = hit;
   const t = ui(lang);
+  const meta = toolMeta(tool.id);
   const path = toolPath(lang, slug);
   const crumbs = [
     { name: t.home, path: homePath(lang) },
@@ -63,7 +65,7 @@ export async function ToolPage({ lang, slug }: { lang: Lang; slug: string }) {
     { name: text.h1, path },
   ];
   const ld = graphLd([
-    webPageLd(path, text.title, text.description, lang, { reviewedBy: text.reviewedBy }),
+    webPageLd(path, text.title, text.description, lang, { reviewedBy: text.reviewedBy, dateModified: meta?.updated, citations: meta?.sources }),
     breadcrumbLd(crumbs),
     faqLd(text.faqs),
     softwareAppLd({ lang, path, name: text.h1, description: text.description }),
@@ -73,12 +75,34 @@ export async function ToolPage({ lang, slug }: { lang: Lang; slug: string }) {
       <JsonLd data={ld} />
       <Breadcrumbs items={[{ name: t.home, href: homePath(lang) }, { name: t.tools, href: hubPath(lang, 'tools') }, { name: text.h1 }]} />
       <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{text.h1}</h1>
+      {meta && (
+        <p className="mt-3 text-sm text-muted-ink">
+          {t.byline} · {t.updatedLabel} <time dateTime={meta.updated}>{new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(meta.updated))}</time>
+          {' · '}<Link href="/editorial-policy" prefetch={false} className="underline">{t.howWeWrite}</Link>
+        </p>
+      )}
       <p className="mb-8 mt-4 max-w-2xl text-lg leading-relaxed text-muted-ink">{text.intro}</p>
+      {meta?.caution && lang === 'en' && (
+        <aside role="note" className="mb-6 max-w-2xl rounded-2xl border border-line bg-wash p-4 text-sm leading-relaxed text-ink">
+          <strong>{t.cautionTitle}: </strong>{meta.caution}
+        </aside>
+      )}
       <ToolClient toolId={tool.id} lang={lang} />
       <TelegramCta line={text.cta} button={t.startOnTelegram} />
       {text.article && (
         <section className="mt-12" aria-label={text.h1}>
           <Markdown>{text.article}</Markdown>
+        </section>
+      )}
+      {meta && meta.sources.length > 0 && (
+        <section className="mt-10" aria-labelledby="tool-sources">
+          <h2 id="tool-sources" className="mb-2 font-display text-xl font-bold text-ink">{t.sourcesTitle}</h2>
+          <p className="mb-3 text-sm text-muted-ink">{t.sourcesIntro}</p>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {meta.sources.map(src => (
+              <li key={src.url}><a className="underline" href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></li>
+            ))}
+          </ul>
         </section>
       )}
       <aside className="mt-8 rounded-2xl border border-line bg-white p-5 text-sm leading-relaxed text-muted-ink" aria-labelledby="tool-disclaimer">

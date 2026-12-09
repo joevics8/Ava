@@ -1,4 +1,4 @@
-import { ENABLED_LANGS, HUB_MIN_PAGES, absolute, homePath, hubPath } from '@/lib/site';
+import { ENABLED_LANGS, HUB_MIN_PAGES, INFO_PAGES, absolute, homePath, hubPath } from '@/lib/site';
 import { toolsFor } from '@/lib/tools/registry';
 import { homeGroup, isIndexableHome } from '@/lib/seo';
 import { Entry, alternates, urlset, xmlResponse } from '@/lib/sitemap';
@@ -10,7 +10,7 @@ export const revalidate = 86400;
 // the sitemap once it has HUB_MIN_PAGES tools. This uses the same predicate that
 // sets noindex on those pages, so the sitemap and the robots meta never disagree.
 export function GET() {
-  const entries: Entry[] = [{ loc: absolute('/'), alt: alternates(homeGroup()) }, { loc: absolute('/privacy') }, { loc: absolute('/terms') }];
+  const entries: Entry[] = [{ loc: absolute('/'), alt: alternates(homeGroup()) }, ...INFO_PAGES.map(p => ({ loc: absolute(p.path) }))];
 
   const liveHubs = ENABLED_LANGS.filter(l => (l === 'en' ? toolsFor(l).length > 0 : toolsFor(l).length >= HUB_MIN_PAGES));
   const hubAlt = alternates(liveHubs.length > 1 ? Object.fromEntries(liveHubs.map(l => [l, hubPath(l, 'tools')])) : undefined);

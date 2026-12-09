@@ -64,3 +64,23 @@ export function hubKind(lang: Lang, segment: string): 'tools' | 'blog' | null {
 // Hub pages stay out of the sitemap (and noindex) until a language has this
 // many pages of that kind — thin hubs hurt more than they help.
 export const HUB_MIN_PAGES = 5;
+
+/**
+ * Public contact address shown on the Contact, Privacy and Terms pages.
+ * Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel to a mailbox on the production domain.
+ */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@avahealth.app';
+
+/** Month shown as "last updated" on the legal and policy pages. Change it when their text changes. */
+export const POLICIES_UPDATED = 'December 2026';
+
+/** Technical pages (English only). One list so the footer, sitemap and tests can never disagree. */
+export const INFO_PAGES = [
+  { path: '/about', label: 'About Verm' },
+  { path: '/editorial-policy', label: 'Editorial policy' },
+  { path: '/medical-disclaimer', label: 'Medical disclaimer' },
+  { path: '/contact', label: 'Contact' },
+  { path: '/privacy', label: 'Privacy' },
+  { path: '/terms', label: 'Terms' },
+  { path: '/cookie-policy', label: 'Cookie policy' },
+] as const;

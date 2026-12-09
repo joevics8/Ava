@@ -124,8 +124,10 @@ export function graphLd(parts: object[]) {
 export function webPageLd(path: string, name: string, description: string, lang: Lang, opts: {
   type?: 'WebPage' | 'CollectionPage' | 'AboutPage'; breadcrumb?: boolean; image?: string; datePublished?: string | null; dateModified?: string | null;
   reviewedBy?: { name: string; credentials: string; url?: string; date: string };
+  /** Public-health pages the content is based on (schema.org citation). */
+  citations?: { label: string; url: string }[];
 } = {}) {
-  const { type = 'WebPage', breadcrumb = true, image = OG_IMAGE, datePublished, dateModified, reviewedBy } = opts;
+  const { type = 'WebPage', breadcrumb = true, image = OG_IMAGE, datePublished, dateModified, reviewedBy, citations } = opts;
   const url = absolute(path);
   return {
     '@type': type, '@id': `${url}#webpage`, url, name, description, inLanguage: lang,
@@ -134,6 +136,7 @@ export function webPageLd(path: string, name: string, description: string, lang:
     ...(breadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
+    ...(citations?.length ? { citation: citations.map(c => ({ '@type': 'CreativeWork', name: c.label, url: c.url })) } : {}),
     ...(reviewedBy ? { reviewedBy: { '@type': 'Person', name: reviewedBy.name, jobTitle: reviewedBy.credentials, ...(reviewedBy.url ? { url: reviewedBy.url } : {}) }, lastReviewed: reviewedBy.date } : {}),
   };
 }

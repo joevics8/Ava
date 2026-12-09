@@ -10,6 +10,10 @@ import { navItems } from './nav-items';
 export function SiteFooter({ lang, alternates }: { lang: Lang; alternates?: LangPaths }) {
   const t = ui(lang);
   const links = navItems(lang);
+  const legalLinks = [
+    { href: '/about', label: t.about }, { href: '/editorial-policy', label: t.editorial }, { href: '/medical-disclaimer', label: t.disclaimer },
+    { href: '/contact', label: t.contact }, { href: '/privacy', label: t.privacy }, { href: '/terms', label: t.terms }, { href: '/cookie-policy', label: t.cookies },
+  ];
   return (
     <footer className="on-deep mt-20 bg-deep text-paper">
       <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -36,8 +40,9 @@ export function SiteFooter({ lang, alternates }: { lang: Lang; alternates?: Lang
           <nav aria-label={t.legal}>
             <h2 className="mb-3 text-sm font-semibold text-paper">{t.legal}</h2>
             <ul className="space-y-1">
-              <li><Link href="/privacy" prefetch={false} className="inline-block py-1 text-[0.95rem] text-paper/80 hover:text-paper hover:underline">{t.privacy}</Link></li>
-              <li><Link href="/terms" prefetch={false} className="inline-block py-1 text-[0.95rem] text-paper/80 hover:text-paper hover:underline">{t.terms}</Link></li>
+              {legalLinks.map(l => (
+                <li key={l.href}><Link href={l.href} prefetch={false} className="inline-block py-1 text-[0.95rem] text-paper/80 hover:text-paper hover:underline">{l.label}</Link></li>
+              ))}
             </ul>
           </nav>
           {ENABLED_LANGS.length > 1 && (
