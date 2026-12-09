@@ -69,7 +69,7 @@ export const HUB_MIN_PAGES = 5;
  * Public contact address shown on the Contact, Privacy and Terms pages.
  * Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel to a mailbox on the production domain.
  */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@avahealth.app';
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@verm.app';
 
 /** Month shown as "last updated" on the legal and policy pages. Change it when their text changes. */
 export const POLICIES_UPDATED = 'December 2026';
