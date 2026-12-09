@@ -6,7 +6,7 @@ Brand: the website is **Verm** (Verm.app); **Ava** is only the name of the Teleg
 - English at root; other languages under `/{lang}/` with a translated hub segment (`/es/herramientas/...`). All URL building goes through `lib/site.ts` — never hand-write a path.
 - Tools are data in `lib/tools/registry.ts`; pages are generic (`components/site/views.tsx`). Adding a tool/language is a data change, not a new page file.
 - Blog lives in Supabase `blog_posts`; `/api/cron/publish-blogs` releases queued drafts (cap `BLOG_DAILY_CAP`/day) and pings IndexNow.
-- Sitemap = index → `sitemap-static.xml` + `sitemap-blogs.xml`. A non-English hub/home is withheld from the sitemap (and noindexed) until the language has `HUB_MIN_PAGES` tools.
+- Sitemap = index → `sitemap-pages.xml` (home, tools hub, legal) + `sitemap-tools.xml` + `sitemap-blogs.xml`. `SITE` ignores a `*.vercel.app` NEXT_PUBLIC_SITE_URL, so canonicals and sitemaps always name the real domain. A non-English hub/home is withheld from the sitemap (and noindexed) until the language has `HUB_MIN_PAGES` tools.
 
 ## Page checklist (every new tool/page)
 1. Unique `<title>` ≤ 60 chars and meta description ≤ 155, written natively in that language.

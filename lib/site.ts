@@ -2,7 +2,11 @@
 // Pattern copied from naira.autos: English lives at the root, every other
 // language lives under /{lang}/ with a translated hub segment.
 
-export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.verm.app').replace(/\/$/, '');
+export const CANONICAL_SITE = 'https://www.verm.app';
+// Canonicals, hreflang and sitemaps must always name the real domain. A leftover
+// *.vercel.app value in NEXT_PUBLIC_SITE_URL (the temporary preview URL) is ignored.
+const ENV_SITE = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/$/, '');
+export const SITE = ENV_SITE && !/\.vercel\.app$/i.test(ENV_SITE) ? ENV_SITE : CANONICAL_SITE;
 
 // Bare bot URL on purpose: the bot treats "/start <payload>" as a referral code.
 export const BOT_URL = `https://t.me/${process.env.NEXT_PUBLIC_TELEGRAM_BOT_NAME || 'Ava_care_bot'}`;
