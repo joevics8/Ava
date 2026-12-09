@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { InfoPage, infoMetadata } from '@/components/site/InfoPage';
+import { ContactForm } from '@/components/site/ContactForm';
 import { BOT_URL, CONTACT_EMAIL } from '@/lib/site';
 
 const PATH = '/contact';
@@ -13,6 +14,9 @@ export default function ContactPage() {
   return (
     <InfoPage path={PATH} title={TITLE} description={DESCRIPTION} updated={false}>
       <p>We read the messages we receive. The fastest way to get help with your account or Ava is in Telegram. For anything about the website, email us.</p>
+
+      <h2>Send us a message</h2>
+      <ContactForm />
 
       <h2>Email</h2>
       <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>

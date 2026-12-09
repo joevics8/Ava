@@ -21,6 +21,13 @@ export default function PrivacyPage() {
         <li>If you accept advertising cookies, Google may use cookies to show and measure ads on content pages. Ads are never matched to anything you type into a tool. See the <Link href="/cookie-policy" prefetch={false}>cookie policy</Link>.</li>
       </ul>
 
+      <h2>If you use the contact form</h2>
+      <ul>
+        <li>We store the name (optional), email, topic, optional page address and message you send, so we can read and answer it.</li>
+        <li>We forward a copy of the message to the site owner through a private Telegram bot, so we see it quickly.</li>
+        <li>We use your email only to reply. We keep contact messages for up to 12 months, or until you ask us to delete them. Please do not send health records or test results.</li>
+      </ul>
+
       <h2>In Ava on Telegram</h2>
       <p>What Ava stores depends on what you tell her. It can include:</p>
       <ul>
