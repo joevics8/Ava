@@ -1,4 +1,3 @@
-import { PREMIUM_PRICE } from '@/lib/ava/pricing';
 import Link from 'next/link';
 import { InfoPage, infoMetadata } from '@/components/site/InfoPage';
 
@@ -27,7 +26,7 @@ export default function TermsPage() {
       <p>Your Telegram account is your identity on Ava. You are responsible for keeping it secure and for activity under it. You can delete your data at any time, as explained in the <Link href="/privacy" prefetch={false}>privacy policy</Link>.</p>
 
       <h2>Premium subscription</h2>
-      <p>Premium subscriptions are billed monthly at {PREMIUM_PRICE} (US dollars) through Paystack. Cancellations take effect at the end of the billing period. Prices and features may change, and we will tell you before a change affects your plan.</p>
+      <p>Premium subscriptions are billed monthly through Paystack. The price depends on your region and is shown on the pricing section of the home page and in Ava before you pay. Cancellations take effect at the end of the billing period. Prices and features may change, and we will tell you before a change affects your plan.</p>
 
       <h2>Acceptable use</h2>
       <p>Do not misuse or abuse our systems. Do not try to access other people&rsquo;s accounts, overload the service, copy the content in bulk or use it to harm others. We may suspend accounts that break these terms.</p>

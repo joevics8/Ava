@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase';
-import { PREMIUM_PRICE_PER_MONTH } from './pricing';
+import { userPricePerMonth } from './pricing';
 import { logged, must } from '@/lib/supabase-util';
 import { classifyOutcome, orderByHistory, workedBefore, describeRemedyHistory, type TriedRemedy } from './remedy-outcome';
 import type { AvaUser } from '@/types';
@@ -115,7 +115,7 @@ export async function showRemedyList(
   keyboard.push([{ text: '← Back to conditions', callback_data: 'rem_menu' }]);
 
   const upsell = lockedCount > 0
-    ? `\n\n✨ ${lockedCount} more remedy${lockedCount > 1 ? 'ies' : ''} for this condition ${lockedCount > 1 ? 'are' : 'is'} available with *Ava Premium* (${PREMIUM_PRICE_PER_MONTH}) — send /premium to unlock all 160+ remedies across 50 conditions.`
+    ? `\n\n✨ ${lockedCount} more remedy${lockedCount > 1 ? 'ies' : ''} for this condition ${lockedCount > 1 ? 'are' : 'is'} available with *Ava Premium* (${userPricePerMonth(user)}) — send /premium to unlock all 160+ remedies across 50 conditions.`
     : '';
 
   await sendWithKeyboard(
@@ -142,7 +142,7 @@ export async function showRemedyDetail(
   if (remedy.premium && !isPremium) {
     await sendWithKeyboard(
       chatId,
-      `🔒 *${remedy.name}*\n\n${remedy.description}\n\nThis remedy is part of *Ava Premium* — ${PREMIUM_PRICE_PER_MONTH} unlocks all 160+ remedies across 50 conditions, plus 5 months of memory, morning digest, ovulation strip reading, and monthly cycle PDFs.`,
+      `🔒 *${remedy.name}*\n\n${remedy.description}\n\nThis remedy is part of *Ava Premium* — ${userPricePerMonth(user)} unlocks all 160+ remedies across 50 conditions, plus 5 months of memory, morning digest, ovulation strip reading, and monthly cycle PDFs.`,
       [
         [{ text: '✨ Upgrade to Premium', callback_data: 'rem_upgrade' }],
         [{ text: '← Back to ' + remedy.condition_label, callback_data: 'rem_cond_' + remedy.condition }],
@@ -256,7 +256,7 @@ export async function handleRemedyCallback(
     const link = await createPaymentLink(user.telegram_id, user.name || 'friend');
     if (link) {
       await send(chatId,
-        `✨ *Ava Premium — ${PREMIUM_PRICE_PER_MONTH}*\n\n• All 160+ remedies across 50 conditions\n• 5 months of memory\n• Morning digest at 8am\n• Ovulation strip reading\n• Monthly cycle PDF\n\n[Tap here to upgrade](${link.url}) 🌸`,
+        `✨ *Ava Premium — ${userPricePerMonth(user)}*\n\n• All 160+ remedies across 50 conditions\n• 5 months of memory\n• Morning digest at 8am\n• Ovulation strip reading\n• Monthly cycle PDF\n\n[Tap here to upgrade](${link.url}) 🌸`,
         true
       );
     } else {

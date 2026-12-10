@@ -17,6 +17,7 @@ export default function PrivacyPage() {
       <h2>On the website: calculators and guides</h2>
       <ul>
         <li>What you enter into a calculator is worked out in your browser. It is not sent to our servers, saved, put in the page address, or shared with advertisers or analytics.</li>
+        <li>To show the Premium price for your region, the page asks our server for your country. The country comes from your IP address through our hosting provider. We do not store it or link it to you.</li>
         <li>Like any website, our hosting provider keeps technical logs, such as IP address, browser type and the pages requested, for security and reliability.</li>
         <li>If you accept advertising cookies, Google may use cookies to show and measure ads on content pages. Ads are never matched to anything you type into a tool. See the <Link href="/cookie-policy" prefetch={false}>cookie policy</Link>.</li>
       </ul>

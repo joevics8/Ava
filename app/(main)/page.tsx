@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Check, ChevronDown, Send } from 'lucide-react';
 import { blogPath, hubPath, toolPath, SITE } from '@/lib/site';
-import { PREMIUM_PRICE, PREMIUM_PRICE_USD } from '@/lib/ava/pricing';
+import { TIERS } from '@/lib/ava/pricing';
+import { RegionalPrice, RegionalPriceNote } from '@/components/site/RegionalPrice';
 import { listPosts } from '@/lib/blog';
 import { toolsFor } from '@/lib/tools/registry';
 import { cyclePhases } from '@/lib/cycle-ring';
@@ -87,7 +88,7 @@ const FAQS = [
   },
   {
     q: 'Is Ava free?',
-    a: 'Yes, you can start free. The free plan includes cycle tracking, AI chat, symptom and mood logging, and two weeks of memory. Premium costs ' + PREMIUM_PRICE + ' a month and adds five months of memory, a morning digest, ovulation test strip reading and a monthly PDF report.',
+    a: 'Yes, you can start free. The free plan includes cycle tracking, AI chat, symptom and mood logging, and two weeks of memory. Premium is a small monthly fee, priced by region (' + TIERS.africa.display + ' in Africa, ' + TIERS.global.display + ' elsewhere; your price is shown in the pricing section) and adds five months of memory, a morning digest, ovulation test strip reading and a monthly PDF report.',
   },
   {
     q: 'Do I need to download an app?',
@@ -144,7 +145,7 @@ export default async function HomePage() {
       description: DESCRIPTION, url: SITE, inLanguage: 'en',
       offers: [
         { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-        { '@type': 'Offer', name: 'Premium', price: String(PREMIUM_PRICE_USD), priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Premium', price: String(TIERS.global.amount / 100), priceCurrency: 'USD' },
       ],
     },
     faqLd(FAQS.map(f => ({ q: f.q, a: f.a }))),
@@ -309,7 +310,7 @@ export default async function HomePage() {
           <div className="on-deep flex flex-col rounded-2xl bg-deep p-7 text-paper sm:p-8">
             <h3 className="font-display text-2xl font-bold">Premium</h3>
             <p className="mt-3 font-display text-5xl font-bold tracking-tight">
-              {PREMIUM_PRICE}<span className="ml-1 text-lg font-medium text-paper/75">/month</span>
+              <RegionalPrice suffixClassName="ml-1 text-lg font-medium text-paper/75" />
             </p>
             <ul className="mt-6 flex-1 space-y-3">
               {PREMIUM_PLAN.map(item => (
@@ -325,7 +326,8 @@ export default async function HomePage() {
             </TelegramLink>
           </div>
         </div>
-        <p className="mt-5 text-sm text-muted-ink">Cancel any time from Telegram.</p>
+        <RegionalPriceNote className="mt-5 text-sm text-muted-ink" />
+        <p className="mt-1 text-sm text-muted-ink">Cancel any time from Telegram.</p>
       </Section>
 
       {/* Latest articles (only when there are published posts) */}

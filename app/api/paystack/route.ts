@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sendTelegram } from '@/lib/telegram';
 import { verifyWebhookSignature, verifyTransaction } from '@/lib/ava/paystack';
 import { supabaseAdmin } from '@/lib/supabase';
-import { BILLING_CURRENCY } from '@/lib/ava/pricing';
+import { TIERS, planCodeFor, type PriceTier } from '@/lib/ava/pricing';
 
 async function sendMessage(chatId: number, text: string): Promise<boolean> {
   return (await sendTelegram(chatId, text, { markdown: true })).ok;
@@ -52,11 +52,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    // Premium is priced in USD. Anything else (e.g. a leftover NGN plan) is not a valid
-    // Premium payment: flag it instead of upgrading the user.
-    if (currency && currency !== BILLING_CURRENCY) {
-      await notifyAdmin('unexpected currency', `reference=${reference}, currency=${currency}, telegramId=${telegramId}`);
-      return NextResponse.json({ received: true });
+    // The payment must match the price tier it was created for (currency and amount), unless a
+    // Paystack plan fixed them. Anything else is flagged instead of upgrading the user.
+    const tier = (metadata?.tier as PriceTier) in TIERS ? (metadata.tier as PriceTier) : null;
+    if (tier && !planCodeFor(tier)) {
+      const expected = TIERS[tier];
+      if (currency !== expected.currency || Number(amount) < expected.amount) {
+        await notifyAdmin('unexpected amount or currency', `reference=${reference}, tier=${tier}, got ${amount} ${currency}, telegramId=${telegramId}`);
+        return NextResponse.json({ received: true });
+      }
     }
 
     // Idempotency guard — Paystack redelivers webhooks that don't get a fast

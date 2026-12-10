@@ -1,5 +1,6 @@
 import crypto from 'crypto';
-import { PREMIUM_PRICE_CENTS, BILLING_CURRENCY } from './pricing';
+import { TIERS, planCodeFor, tierForUser, type PriceTier } from './pricing';
+import { supabaseAdmin } from '@/lib/supabase';
 
 const PAYSTACK_BASE = 'https://api.paystack.co';
 const SECRET = process.env.PAYSTACK_SECRET_KEY!;
@@ -9,7 +10,12 @@ const SECRET = process.env.PAYSTACK_SECRET_KEY!;
 export async function createPaymentLink(
   telegramId: number,
   name: string
-): Promise<{ url: string; reference: string } | null> {
+): Promise<{ url: string; reference: string; tier: PriceTier } | null> {
+  // Price depends on where the user lives (country on their profile).
+  const { data: u } = await supabaseAdmin.from('users').select('country, food_region, timezone').eq('telegram_id', telegramId).single();
+  const tier = tierForUser(u);
+  const info = TIERS[tier];
+  const plan = planCodeFor(tier);
   const email = `${telegramId}@ava.user`; // placeholder — Paystack requires email
   const reference = `ava_${telegramId}_${Date.now()}`;
 
@@ -21,12 +27,13 @@ export async function createPaymentLink(
     },
     body: JSON.stringify({
       email,
-      amount: PREMIUM_PRICE_CENTS, // US cents
+      amount: info.amount, // kobo (NGN) or cents (USD)
       reference,
-      currency: BILLING_CURRENCY,
-      plan: process.env.PAYSTACK_PLAN_CODE || undefined, // optional recurring plan (must be a USD plan; it overrides amount)
+      currency: info.currency,
+      plan, // optional recurring plan for this tier (it overrides amount and currency)
       metadata: {
         telegram_id: telegramId,
+        tier,
         name,
         custom_fields: [
           { display_name: 'Name', variable_name: 'name', value: name },
@@ -43,7 +50,7 @@ export async function createPaymentLink(
     return null;
   }
 
-  return { url: data.data.authorization_url, reference };
+  return { url: data.data.authorization_url, reference, tier };
 }
 
 // ─── Verify Paystack webhook signature ───────────────────────────────────────

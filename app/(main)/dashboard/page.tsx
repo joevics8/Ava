@@ -1,6 +1,7 @@
 'use client';
 
-import { PREMIUM_PRICE_PER_MONTH, REFERRAL_REWARD } from '@/lib/ava/pricing';
+import { REFERRAL_REWARD, tierForUser } from '@/lib/ava/pricing';
+import { RegionalPrice } from '@/components/site/RegionalPrice';
 import { useEffect, useState } from 'react';
 import { latestPeriodStartStr } from '@/lib/ava/period';
 import Link from 'next/link';
@@ -209,7 +210,7 @@ export default function DashboardPage() {
             {/* Premium card */}
             {!isPremium ? (
               <section className={`${card} space-y-3 border-marigold`}>
-                <h2 className="font-display text-xl font-semibold">Upgrade to Premium: {PREMIUM_PRICE_PER_MONTH}</h2>
+                <h2 className="font-display text-xl font-semibold">Upgrade to Premium: <RegionalPrice tier={tierForUser(data?.user)} /></h2>
                 <ul className="space-y-1 text-muted-ink">
                   <li>5 months of memory</li>
                   <li>Morning digest at 8am</li>

@@ -4,7 +4,7 @@ import { waitUntil } from '@vercel/functions';
 import { useUserTimezone } from '@/lib/ava/tz-context';
 import { hasRecentInsight, countOlderMatches, touchLastSeen } from '@/lib/ava/db';
 import { getUser, createUser, updateUser, getMemoryContext, addMemoryLog, getRecentChatMessages, addChatMessage, getCycleData } from '@/lib/ava/db';
-import { PREMIUM_PRICE_PER_MONTH, REFERRAL_REWARD, usd } from '@/lib/ava/pricing';
+import { userPricePerMonth, REFERRAL_REWARD, usd } from '@/lib/ava/pricing';
 import { describeBodyContext, notYetReply, periodStartedReply } from '@/lib/ava/body-context';
 import {
   classifyMessage,
@@ -760,7 +760,7 @@ You're now on the free plan. If you change your mind, /premium is always there.`
       if (upgradeSuggested && !teased) {
         const { createPaymentLink } = await import('@/lib/ava/paystack');
         const [pitch, link] = await Promise.all([
-          generatePremiumPitch(user.name || 'there', text),
+          generatePremiumPitch(user.name || 'there', text, userPricePerMonth(user)),
           createPaymentLink(user.telegram_id, user.name || 'friend'),
         ]);
         await sendMessage(chatId, pitch);
@@ -950,7 +950,7 @@ async function handleCommand(
       const { createPaymentLink } = await import('@/lib/ava/paystack');
       const link = user ? await createPaymentLink(telegramId, user.name || 'friend') : null;
       const linkText = link ? "\n\n[Upgrade to Premium](" + link.url + ") ✨" : '';
-      await send(chatId, "*Ava Premium — " + PREMIUM_PRICE_PER_MONTH + "*\n\n• All 160+ remedies across 50 conditions\n• 5 months memory\n• Morning digest at 8am\n• Ovulation strip reading\n• Monthly cycle PDF\n• Doctor visit prep" + linkText, true);
+      await send(chatId, "*Ava Premium — " + userPricePerMonth(user) + "*\n\n• All 160+ remedies across 50 conditions\n• 5 months memory\n• Morning digest at 8am\n• Ovulation strip reading\n• Monthly cycle PDF\n• Doctor visit prep" + linkText, true);
       return;
     }
 
