@@ -40,7 +40,7 @@ For a vaccine that has no stated end date, the tool allows four weeks after the 
 
 **US CDC-style schedule.** This pattern uses visits at 2, 4 and 6 months, then doses at 12 to 15 months, a booster around 15 to 18 months, and a set of doses at 4 to 6 years, followed by adolescent vaccines such as Tdap, HPV and meningococcal vaccine at 11 to 12 years. It also notes yearly flu vaccine from 6 months, and that COVID-19 and RSV protection follow current national advice.
 
-Many countries use a different mix of vaccines, brands and dose numbers. The United Kingdom, Australia, India, Nigeria, Brazil and others each publish their own. If your country is not one of the two choices, pick whichever is closest and treat the dates as a rough guide.
+Many countries use a different mix of vaccines, brands and dose numbers. The United Kingdom, Australia, India, Brazil and others each publish their own. If your country is not one of the two choices, pick whichever is closest and treat the dates as a rough guide.
 
 ## A worked example
 

@@ -1,4 +1,5 @@
 import type { MessageCategory, AvaUser, ChatTurn } from '@/types';
+import { PREMIUM_PRICE_PER_MONTH } from './pricing';
 import type { MemoryLog } from '@/types';
 import { formatMemoryForAI } from './db';
 import { buildFoodContext, currentCycleInfo, looksFoodRelated } from './food-context';
@@ -208,7 +209,7 @@ export async function generatePremiumPitch(
 
 Write a 2-sentence response that:
 1. Briefly acknowledges what they asked
-2. Naturally explains that Premium unlocks this (5 months memory, patterns, daily digest, PDF reports — ₦2,000/month)
+2. Naturally explains that Premium unlocks this (5 months memory, patterns, daily digest, PDF reports — ${PREMIUM_PRICE_PER_MONTH})
 3. Ends with something like "Want me to send you the upgrade link?"
 
 Warm, friendly tone. Not pushy. Max 3 sentences.`;

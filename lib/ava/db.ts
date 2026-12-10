@@ -1,4 +1,5 @@
 import { compactLogs } from './memory';
+import { REFERRAL_REWARD_USD } from './pricing';
 import { must, logged } from '@/lib/supabase-util';
 import { supabaseAdmin } from '@/lib/supabase';
 import type { AvaUser, CycleData, MemoryLog, LogCategory, ChatTurn } from '@/types';
@@ -53,6 +54,7 @@ export async function createUser(telegramId: number, referredByCode?: string): P
       referrer_id: referredBy,
       referred_id: data.id,
       status: 'pending',
+      payout_amount: REFERRAL_REWARD_USD,
     }));
   }
 

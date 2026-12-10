@@ -97,7 +97,7 @@ Speak to a doctor, nurse or pharmacist if you notice any of these:
 
 Seek urgent care for sudden severe pelvic pain, fainting, or heavy bleeding with dizziness, especially if you might be pregnant.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 Pregnancy tests and basic pain relief are available at most pharmacies, and many clinics offer free or low-cost cycle and fertility advice. If you cannot get to a clinic easily, keep a simple note of the first day of each period in your phone or a diary. A few months of dates make this calculator far more accurate, and give a doctor useful information if you ever need to ask about your cycle.
 

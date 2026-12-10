@@ -117,7 +117,7 @@ Emergency contraception reduces the chance of pregnancy and works best the soone
 - You had unprotected sex and need emergency contraception.
 - You may be pregnant, or you are worried about infection.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 Condoms and many other methods can be bought without a prescription at pharmacies, and family planning clinics offer implants, IUDs and injections. Ask what is available near you. Many places offer them free or at low cost.
 

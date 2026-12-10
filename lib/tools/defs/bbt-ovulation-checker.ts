@@ -118,7 +118,7 @@ Speak to a doctor or a pharmacist if:
 
 A fertility clinic can check ovulation with blood tests for progesterone and ultrasound, which are more reliable than temperature.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 A basal thermometer is not essential. A reliable digital thermometer works, though it should show at least one decimal place. In hot weather, a warm room, fever from malaria or other infections, or a night without electricity can all change readings, so mark those days with an asterisk. If you have a fever, getting it checked matters more than the chart.`,
     },

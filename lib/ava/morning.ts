@@ -131,7 +131,7 @@ export async function buildMorningDigest(
     const { getPregnancyWeek, getWeeklyInsight } = await import('./pregnancy');
     const { week, trimesterName, daysUntilDue, dueDate } = getPregnancyWeek(new Date(pregnancyStart));
     const insight = getWeeklyInsight(week);
-    const dueDateStr = dueDate.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dueDateStr = dueDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const text =
       `${getGreeting()}, ${user.name} 🌸\n` +
       `🤰 *Week ${week} — ${trimesterName}*\n\n` +

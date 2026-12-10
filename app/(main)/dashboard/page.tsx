@@ -1,5 +1,6 @@
 'use client';
 
+import { PREMIUM_PRICE_PER_MONTH, REFERRAL_REWARD } from '@/lib/ava/pricing';
 import { useEffect, useState } from 'react';
 import { latestPeriodStartStr } from '@/lib/ava/period';
 import Link from 'next/link';
@@ -83,10 +84,10 @@ export default function DashboardPage() {
   const { user, cycle, logs } = data;
   const isPremium = user.plan === 'premium';
   const expiresAt = user.premium_expires_at
-    ? new Date(user.premium_expires_at).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })
+    ? new Date(user.premium_expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
 
-  const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' }) : '—';
+  const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—';
   const siteUrl = typeof window !== 'undefined' ? window.location.origin : '';
   const referralLink = user.referral_code ? `${siteUrl}?ref=${user.referral_code}` : '';
 
@@ -208,7 +209,7 @@ export default function DashboardPage() {
             {/* Premium card */}
             {!isPremium ? (
               <section className={`${card} space-y-3 border-marigold`}>
-                <h2 className="font-display text-xl font-semibold">Upgrade to Premium: ₦2,000/month</h2>
+                <h2 className="font-display text-xl font-semibold">Upgrade to Premium: {PREMIUM_PRICE_PER_MONTH}</h2>
                 <ul className="space-y-1 text-muted-ink">
                   <li>5 months of memory</li>
                   <li>Morning digest at 8am</li>
@@ -233,9 +234,9 @@ export default function DashboardPage() {
               <section className={`${card} space-y-3`}>
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="font-display text-xl font-semibold">Refer and earn</h2>
-                  <span className="text-sm font-medium text-muted-ink">₦1,000 per friend</span>
+                  <span className="text-sm font-medium text-muted-ink">{REFERRAL_REWARD} per friend</span>
                 </div>
-                <p className="text-muted-ink">Share your link. You earn ₦1,000 for every friend who joins Premium.</p>
+                <p className="text-muted-ink">Share your link. You earn {REFERRAL_REWARD} for every friend who joins Premium.</p>
                 <div className="flex items-center gap-2">
                   <input readOnly value={referralLink} aria-label="Your referral link"
                     className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-wash px-3 text-sm text-ink" />
@@ -269,7 +270,7 @@ export default function DashboardPage() {
                     <div className="min-w-0 flex-1">
                       <p className="text-ink">{log.summary}</p>
                       <p className="text-sm text-muted-ink">
-                        {new Date(log.logged_at).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        {new Date(log.logged_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                       </p>
                     </div>
                   </li>

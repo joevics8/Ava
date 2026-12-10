@@ -250,7 +250,7 @@ async function sendWelcomeInsight(
   const goalLines = goals.map(g => goalLabels[g] || '').filter(Boolean).join('\n');
 
   const lastPeriodStr = lastStart
-    ? lastStart.toLocaleDateString('en-NG', { day: 'numeric', month: 'long' })
+    ? lastStart.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
     : 'Not set';
 
   const tip = await generateDailyTip({ ...user, name } as AvaUser, 'current', memoryLogs);

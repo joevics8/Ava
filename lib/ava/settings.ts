@@ -114,7 +114,7 @@ export async function handleSettingsStep(
     });
 
     await updateUser(telegramId, { onboarding_step: 0 });
-    const nextStr = ns.toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
+    const nextStr = ns.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     await send(chatId, `Updated 🌸 Your next period is now estimated around *${nextStr}*.`);
     return;
   }

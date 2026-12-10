@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sendTelegram } from '@/lib/telegram';
 import { verifyWebhookSignature, verifyTransaction } from '@/lib/ava/paystack';
 import { supabaseAdmin } from '@/lib/supabase';
+import { BILLING_CURRENCY } from '@/lib/ava/pricing';
 
 async function sendMessage(chatId: number, text: string): Promise<boolean> {
   return (await sendTelegram(chatId, text, { markdown: true })).ok;
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    const { reference, metadata, authorization, amount } = event.data;
+    const { reference, metadata, authorization, amount, currency } = event.data;
     const telegramId = metadata?.telegram_id
       ? Number(metadata.telegram_id)
       : null;
@@ -48,6 +49,13 @@ export async function POST(req: NextRequest) {
     if (!telegramId) {
       console.error('No telegram_id in metadata');
       await notifyAdmin('missing telegram_id', `reference=${reference}`);
+      return NextResponse.json({ received: true });
+    }
+
+    // Premium is priced in USD. Anything else (e.g. a leftover NGN plan) is not a valid
+    // Premium payment: flag it instead of upgrading the user.
+    if (currency && currency !== BILLING_CURRENCY) {
+      await notifyAdmin('unexpected currency', `reference=${reference}, currency=${currency}, telegramId=${telegramId}`);
       return NextResponse.json({ received: true });
     }
 
@@ -130,7 +138,7 @@ export async function POST(req: NextRequest) {
       `• Morning digest every day at 8am\n` +
       `• Ovulation test strip reading\n` +
       `• Monthly cycle PDF report with /report\n\n` +
-      `Your subscription is active until *${expiresAt.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}* 🌸`
+      `Your subscription is active until *${expiresAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}* 🌸`
     );
 
     return NextResponse.json({ received: true });

@@ -80,7 +80,7 @@ Use clean glass or hard food-grade plastic containers with tight lids, or breast
 
 If you pump at work or travel, chill the milk as soon as you can. A small insulated bag with frozen ice packs works well for the journey, and the milk can then go straight into a fridge or freezer when you arrive. Carry frozen milk in the cooler as well, so it stays frozen. If you are giving milk to a childminder or nursery, send it in clearly labelled, single-feed containers with the date and time, and ask them to follow the thawed and leftover rules above. Tell them to offer the oldest milk first.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 In warm climates, a flask or cooler with ice from a clean source can bridge a gap during power cuts, but ice melts quickly in a hot room, so check it often. If you do not have a fridge at all, express only what the baby is likely to take in one feed, offer it within the cautious time above and discard the rest. Washing your hands and equipment with clean water and soap matters more than any gadget. Never store milk in a container that has held anything other than food or drink.
 

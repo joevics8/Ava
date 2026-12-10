@@ -118,7 +118,7 @@ They are good at detecting the surge when used correctly, and are more reliable 
 - You have signs of PCOS, such as irregular periods, excess facial or body hair or acne.
 - You have pelvic pain with periods or sex.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 Ovulation strips are sold in many pharmacies and online, and prices vary. Cheap strips work well if you follow the leaflet. Keep them dry and in a cool place, because heat and humidity can damage them. Check the expiry date. A clinic can run a progesterone blood test if you want to confirm ovulation.`,
     },

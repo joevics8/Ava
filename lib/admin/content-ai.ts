@@ -151,7 +151,7 @@ export function findPlaceholders(md: string): string[] {
 const LANGUAGE_NAMES: Record<string, string> = { en: 'English', es: 'Spanish' };
 export const languageName = (code: string) => LANGUAGE_NAMES[code] ?? code;
 
-const SITE_RULES = `SITE: Verm (Verm.app) is a free women's-health and wellness site (calculators and articles) for the general public. Write in plain, warm, direct language. The audience is global with a strong Nigerian base; use the reader's own wording where natural.
+const SITE_RULES = `SITE: Verm (Verm.app) is a free women's-health and wellness site (calculators and articles) for the general public. Write in plain, warm, direct language. The audience is worldwide, so avoid assuming a single country: use neutral wording, give metric and common alternative units where helpful, and name a country only when the SOURCE does.
 
 HARD RULES (these override everything else):
 1. Never invent facts. No statistics, percentages, study or journal names, guideline versions, quotes, product claims, dates or URLs that are not already in the SOURCE. You may add widely established general health explanation, framed as general guidance.

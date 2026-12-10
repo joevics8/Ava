@@ -107,7 +107,7 @@ This helps a midwife or doctor decide what is going on if you call.
 
 Lochia is not a period. It comes from the healing womb. A real period can return from around 6 weeks if you are not breastfeeding, and often much later if you are. Light bleeding after the first few weeks can be hard to tell apart from either. If you see fresh red bleeding after you thought lochia had finished, it is worth asking your midwife or doctor, particularly in the first 8 weeks. The period return timeline tool on this site explains what to expect.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 If you gave birth at home or in a clinic far from a hospital, keep the emergency number and the route to the nearest facility with blood available somewhere easy to find. Have someone with you in the first days who can call for help if you feel faint. Do not wait for the postnatal visit if you have any urgent signs above. If you have anaemia or low iron, ask about iron supplements and iron-rich foods, because blood loss can leave you more tired and breathless than you expect.
 

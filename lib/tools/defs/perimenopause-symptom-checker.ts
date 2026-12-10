@@ -121,7 +121,7 @@ A symptom diary is useful. Note period dates, flushes, sleep and mood for a few 
 
 Get help the same day for chest pain, fainting, or thoughts of harming yourself. Book an appointment soon for very heavy bleeding, bleeding between periods or after sex, any bleeding after 12 months without a period, periods that skip or stop before 40, or thyroid-type symptoms. Book a routine appointment if symptoms affect your sleep, mood, work or relationships.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 Menopause is a normal stage of life everywhere, but it is often not talked about. You can start with a general practitioner, a gynaecologist or a clinic you trust. Ask for a thyroid test and a blood count if you feel exhausted, and say clearly which symptoms bother you most. Take your symptom diary with you.`,
     },

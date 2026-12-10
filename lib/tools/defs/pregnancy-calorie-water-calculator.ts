@@ -10,7 +10,7 @@ export const tool: Tool = {
       title: 'Pregnancy Calories and Water Calculator',
       h1: 'Pregnancy Calorie and Water Calculator',
       description: 'How many extra calories and how much water do you need in pregnancy? Get your trimester, daily fluids, key nutrients, foods to avoid and food ideas.',
-      intro: 'Enter your week of pregnancy to see how many extra calories you may need, how much to drink, which nutrients matter and which foods to avoid. It also shows what the extra calories can look like in everyday foods, including Nigerian and African staples.',
+      intro: 'Enter your week of pregnancy to see how many extra calories you may need, how much to drink, which nutrients matter and which foods to avoid. It also shows what the extra calories can look like in everyday foods, including staples from many parts of the world.',
       faqs: [
         { q: 'How many extra calories do I need when pregnant?', a: 'None in the first trimester. US guidance adds about 340 calories a day in the second trimester and about 450 in the third. UK advice is lower, around 200 in the last trimester only. These are averages, so treat them as upper limits rather than targets.' },
         { q: 'Am I really eating for two?', a: 'No. The extra energy is about one small snack or a modest extra portion, not a second full meal. Quality matters more than quantity, so build meals around beans, eggs, fish, vegetables and a starchy food.' },
@@ -118,9 +118,9 @@ Talk to your midwife or doctor if you:
 - have diabetes, anaemia, a very high or low BMI or any condition that affects eating
 - are expecting twins and want a plan for eating
 
-## Nigeria and wherever you are
+## Wherever you live
 
-Everyday Nigerian and African foods meet pregnancy needs well. Beans, eggs, fish, groundnuts, leafy greens, pawpaw, yam and millet are affordable and nourishing. Boil unpasteurised milk or fresh milk products before use. Cook meat, fish and bush meat until well done. Wash vegetables in clean water. Ask your clinic about iron, folic acid and malaria prevention, as they are all offered in antenatal care. Choose an iodised salt where you can find it.`,
+Everyday foods from many cuisines meet pregnancy needs well. Beans and lentils, eggs, fish, nuts and groundnuts, leafy greens, fruit such as papaya, and staples such as yam, rice or millet are affordable and nourishing. Boil unpasteurised milk or fresh milk products before use. Cook meat, fish and bush meat until well done. Wash vegetables in clean water. Ask your clinic about iron, folic acid and malaria prevention, as they are all offered in antenatal care. Choose an iodised salt where you can find it.`,
     },
   },
 };

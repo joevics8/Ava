@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { PREMIUM_PRICE_CENTS, BILLING_CURRENCY } from './pricing';
 
 const PAYSTACK_BASE = 'https://api.paystack.co';
 const SECRET = process.env.PAYSTACK_SECRET_KEY!;
@@ -20,10 +21,10 @@ export async function createPaymentLink(
     },
     body: JSON.stringify({
       email,
-      amount: 200000, // ₦2,000 in kobo
+      amount: PREMIUM_PRICE_CENTS, // US cents
       reference,
-      currency: 'NGN',
-      plan: process.env.PAYSTACK_PLAN_CODE || undefined, // optional recurring plan
+      currency: BILLING_CURRENCY,
+      plan: process.env.PAYSTACK_PLAN_CODE || undefined, // optional recurring plan (must be a USD plan; it overrides amount)
       metadata: {
         telegram_id: telegramId,
         name,

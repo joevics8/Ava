@@ -108,7 +108,7 @@ describe('compactLogs', () => {
       logs.push(row('symptom', 'Experiencing persistent abdominal cramps', d, (d % 30) + 1));
       logs.push(row('mood', 'Morning mood: good', d, (d % 30) + 1));
     }
-    const verbose = logs.map(l => `[${l.category}] ${l.summary} — ${new Date(l.logged_at).toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`).join('\n');
+    const verbose = logs.map(l => `[${l.category}] ${l.summary} — ${new Date(l.logged_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`).join('\n');
     const compact = compactLogs(logs, { now });
     expect(compact.split('\n')).toHaveLength(151); // header + one line per day, all 150 days
     expect(approxTokens(compact)).toBeLessThan(approxTokens(verbose) / 2);

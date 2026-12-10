@@ -237,7 +237,7 @@ export async function generateWeeklyBriefing(
   }
 
   const nextPeriod = cycleData?.next_period_start
-    ? new Date(cycleData.next_period_start).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })
+    ? new Date(cycleData.next_period_start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
     : 'unknown';
 
   const prompt = `You are Ava. Write a warm, personal weekly health briefing for ${user.name}.

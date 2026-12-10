@@ -76,7 +76,7 @@ export function AiPanel({ kind, language, modes, defaultWords, current, onResult
         </Field>
       </div>
       <Field label="Extra instructions (optional)">
-        <input className={inputCls} value={instructions} onChange={e => setInstructions(e.target.value)} placeholder="e.g. mention Nigerian pharmacies; keep it under reading level 8" />
+        <input className={inputCls} value={instructions} onChange={e => setInstructions(e.target.value)} placeholder="e.g. mention local pharmacies or clinics; keep it under reading level 8" />
       </Field>
       <div className="flex flex-wrap gap-2">
         {modes.map(m => (

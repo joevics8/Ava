@@ -29,7 +29,7 @@ export async function generateCycleReport(
     doc.fillColor('white').fontSize(24).font('Helvetica-Bold')
       .text('Ava Cycle Report', 50, 25);
     doc.fontSize(11).font('Helvetica')
-      .text(`Prepared for ${user.name} · ${new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}`, 50, 52);
+      .text(`Prepared for ${user.name} · ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, 50, 52);
 
     doc.moveDown(3);
 
@@ -42,7 +42,7 @@ export async function generateCycleReport(
     const latestStr = latestPeriodStartStr(cycleData);
     const lastPeriod = latestStr
       ? new Date(latestStr)
-        .toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })
+        .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
       : 'Not recorded';
 
     const overviewRows = [
@@ -95,7 +95,7 @@ export async function generateCycleReport(
       doc.fillColor(GREY).fontSize(11).font('Helvetica').text('No activity in the last 30 days.');
     } else {
       const logRows = recent.map(l => [
-        new Date(l.logged_at).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' }),
+        new Date(l.logged_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
         capitalise(l.category),
         l.summary,
       ]);
@@ -120,8 +120,8 @@ export async function generateCycleReport(
 
 function formatDateRange(start?: string, end?: string): string {
   if (!start) return 'Not yet calculated';
-  const s = new Date(start).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
-  const e = end ? new Date(end).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' }) : '';
+  const s = new Date(start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const e = end ? new Date(end).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
   return e ? `${s} – ${e}` : s;
 }
 

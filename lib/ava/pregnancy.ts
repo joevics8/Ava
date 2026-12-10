@@ -72,7 +72,7 @@ export async function buildPregnancySummary(user: AvaUser): Promise<string> {
   const { week, trimesterName, daysUntilDue, dueDate } = getPregnancyWeek(startDate);
   const insight = getWeeklyInsight(week);
 
-  const dueDateStr = dueDate.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+  const dueDateStr = dueDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     `Good ${getGreeting()}, ${user.name}! 🌸\n\n` +
@@ -108,7 +108,7 @@ export async function activatePregnancyMode(
 
   const startDate = new Date(lastPeriodDate);
   const { week, trimesterName, dueDate } = getPregnancyWeek(startDate);
-  const dueDateStr = dueDate.toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+  const dueDateStr = dueDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   await send(chatId,
     `Congratulations, ${userName}! 🌸🤰\n\n` +

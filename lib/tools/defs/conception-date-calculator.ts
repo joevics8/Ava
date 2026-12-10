@@ -130,7 +130,7 @@ Your conception date helps in a few practical ways:
 - **Booking care.** Antenatal care is best started early. Take your last period date and any scan report with you.
 - **Making sense of weeks.** Your pregnancy is counted in weeks from your last period, so you are already about 2 weeks pregnant at conception. Our pregnancy weeks to months tool turns this into months.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 Keep your records together. Write down the first day of your last period as soon as you suspect a pregnancy, and keep every scan report, because the first scan is your best guide to dates and different clinics may ask for them. If you only know roughly when your last period began, give your clinician that range instead of a guess.
 

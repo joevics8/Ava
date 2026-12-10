@@ -110,7 +110,7 @@ Please speak to your midwife or doctor if:
 
 You do not need to wait for your next appointment if something feels wrong.
 
-## Nigeria and wherever you are
+## Wherever you live
 
 In many clinics you are weighed at your booking visit, so ask for that number if you did not weigh yourself before pregnancy. Use the same scale each time if you can, since scales differ. Routine weighing varies between clinics and countries. If you are underweight or struggle to eat enough, tell your midwife, as there is help with food and supplements. Balanced meals built around beans, eggs, fish, vegetables and a starchy food such as yam, rice or millet cover most needs, and you do not need special or expensive foods. A mid-pregnancy weight check at your clinic is a good moment to ask what your own range should be.
 

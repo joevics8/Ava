@@ -9,7 +9,7 @@ import { localizeEatTip, avoidFromProfile } from './food-data';
 import type { AvaUser } from '@/types';
 
 function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
 
 function getGreeting(): string {

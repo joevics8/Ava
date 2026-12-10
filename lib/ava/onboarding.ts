@@ -232,8 +232,8 @@ async function sendWelcomeInsight(ctx: Context, user: AvaUser): Promise<void> {
     phaseInfo = `${phaseEmoji[phase]} You're currently in your *${phase} phase*.`;
 
     if (cycleData.next_period_start && cycleData.next_period_end) {
-      const s = new Date(cycleData.next_period_start).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
-      const e = new Date(cycleData.next_period_end).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' });
+      const s = new Date(cycleData.next_period_start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      const e = new Date(cycleData.next_period_end).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
       nextPeriodInfo = `Your next period is likely between *${s} – ${e}* (${cycleData.confidence_pct}% confidence).`;
     }
   }
