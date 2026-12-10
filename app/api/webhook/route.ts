@@ -4,7 +4,7 @@ import { waitUntil } from '@vercel/functions';
 import { useUserTimezone } from '@/lib/ava/tz-context';
 import { hasRecentInsight, countOlderMatches, touchLastSeen } from '@/lib/ava/db';
 import { getUser, createUser, updateUser, getMemoryContext, addMemoryLog, getRecentChatMessages, addChatMessage, getCycleData } from '@/lib/ava/db';
-import { userPricePerMonth, REFERRAL_REWARD, usd } from '@/lib/ava/pricing';
+import { userPricePerMonth, userReferralReward, formatMoney } from '@/lib/ava/pricing';
 import { describeBodyContext, notYetReply, periodStartedReply } from '@/lib/ava/body-context';
 import {
   classifyMessage,
@@ -800,7 +800,7 @@ async function handleCommand(
         return;
       }
       if (user.onboarding_complete) {
-        await send(chatId, "Hey " + (user.name || 'there') + " 🌸\n\nAsk me anything about your body — \"is this normal?\", \"why am I so tired?\", \"could I be pregnant?\" — or use:\n\n/today — daily summary\n/foods — nutrition & meal ideas\n/affirmations — daily affirmations\n/meditate — short guided meditations\n/remedies — natural remedies\n/insights — what Ava knows about you\n/settings — update your info\n/referral — earn " + REFERRAL_REWARD + " per friend\n/premium — upgrade\n/help — all commands\n\nOr just talk to me anytime.");
+        await send(chatId, "Hey " + (user.name || 'there') + " 🌸\n\nAsk me anything about your body — \"is this normal?\", \"why am I so tired?\", \"could I be pregnant?\" — or use:\n\n/today — daily summary\n/foods — nutrition & meal ideas\n/affirmations — daily affirmations\n/meditate — short guided meditations\n/remedies — natural remedies\n/insights — what Ava knows about you\n/settings — update your info\n/referral — earn " + userReferralReward(user) + " per friend\n/premium — upgrade\n/help — all commands\n\nOr just talk to me anytime.");
       } else {
         await send(chatId, "Hi, I'm *Ava* 🌸 Let's get you set up — what's your name?", true);
       }
@@ -1014,7 +1014,7 @@ async function handleCommand(
         "/log — track symptoms\n" +
         "/settings — update your info\n" +
         "/premium — upgrade\n" +
-        "/referral — earn " + REFERRAL_REWARD + " per friend who goes Premium\n" +
+        "/referral — earn " + userReferralReward(user) + " per friend who goes Premium\n" +
         "/report — monthly PDF (Premium)\n\n" +
         "Or just talk to me naturally 🌸"
       );
@@ -1061,11 +1061,11 @@ async function handleCommand(
       const link = `https://t.me/${botName}?start=${stats.code}`;
       await send(chatId,
         `💸 *Refer & Earn*\n\n` +
-        `Share your link — you earn *${REFERRAL_REWARD}* for every friend who joins Premium:\n\n${link}\n\n` +
+        `Share your link — you earn *${userReferralReward(user)}* for every friend who joins Premium:\n\n${link}\n\n` +
         `📊 *Your stats:*\n` +
         `• ${stats.pending} joined, not yet Premium\n` +
         `• ${stats.qualified} qualified — payout pending\n` +
-        `• ${stats.paid} paid out (${usd(stats.totalEarned)} total)\n\n` +
+        `• ${stats.paid} paid out (${stats.totalEarned} total)\n\n` +
         `Payouts are reviewed and sent manually for now — reach out once someone's qualified 🌸`
       );
       return;
@@ -1085,10 +1085,10 @@ async function handleCommand(
         text += `Nothing owed right now.\n\n`;
       } else {
         text += summary.qualified
-          .map(q => `• ${q.referrerName} (${q.referrerTelegramId}) — referred ${q.referredName} — ${usd(q.amount)}`)
+          .map(q => `• ${q.referrerName} (${q.referrerTelegramId}) — referred ${q.referredName} — ${formatMoney(q.amount, q.currency)}`)
           .join('\n') + '\n\n';
       }
-      text += `*Totals:* ${usd(summary.totals.qualifiedAmount)} owed (${summary.totals.qualifiedCount}) · ${usd(summary.totals.paidAmount)} paid out (${summary.totals.paidCount})`;
+      text += `*Totals:* ${summary.totals.qualifiedAmount} owed (${summary.totals.qualifiedCount}) · ${summary.totals.paidAmount} paid out (${summary.totals.paidCount})`;
 
       if (summary.flagged.length > 0) {
         text += `\n\n⚠️ *Flagged for review:*\n` +

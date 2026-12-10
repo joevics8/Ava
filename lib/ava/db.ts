@@ -1,5 +1,5 @@
 import { compactLogs } from './memory';
-import { REFERRAL_REWARD_USD } from './pricing';
+import { REFERRAL_REWARDS, tierForUser, formatTotals } from './pricing';
 import { must, logged } from '@/lib/supabase-util';
 import { supabaseAdmin } from '@/lib/supabase';
 import type { AvaUser, CycleData, MemoryLog, LogCategory, ChatTurn } from '@/types';
@@ -50,11 +50,15 @@ export async function createUser(telegramId: number, referredByCode?: string): P
   // Flagging that as a known gap rather than solving it now: at current
   // scale, manual review before payout is the practical guard.
   if (referredBy) {
+    // The reward follows the referrer's own region: naira for Nigeria, dollars elsewhere.
+    const { data: referrer } = await supabaseAdmin.from('users').select('country, food_region, timezone').eq('id', referredBy).single();
+    const reward = REFERRAL_REWARDS[tierForUser(referrer)];
     await logged('referrals write', supabaseAdmin.from('referrals').insert({
       referrer_id: referredBy,
       referred_id: data.id,
       status: 'pending',
-      payout_amount: REFERRAL_REWARD_USD,
+      payout_amount: reward.amount,
+      payout_currency: reward.currency,
     }));
   }
 
@@ -80,16 +84,16 @@ export async function getReferralStats(userId: string): Promise<{
   pending: number;
   qualified: number;
   paid: number;
-  totalEarned: number;
+  totalEarned: string;
 }> {
   const { data: user } = await supabaseAdmin.from('users').select('referral_code').eq('id', userId).single();
-  const { data: referrals } = await supabaseAdmin.from('referrals').select('status, payout_amount').eq('referrer_id', userId);
+  const { data: referrals } = await supabaseAdmin.from('referrals').select('status, payout_amount, payout_currency').eq('referrer_id', userId);
 
   const rows = referrals || [];
   const pending = rows.filter(r => r.status === 'pending').length;
   const qualified = rows.filter(r => r.status === 'qualified').length;
   const paid = rows.filter(r => r.status === 'paid').length;
-  const totalEarned = rows.filter(r => r.status === 'paid').reduce((sum, r) => sum + (r.payout_amount || 0), 0);
+  const totalEarned = formatTotals(rows.filter(r => r.status === 'paid').map(r => ({ amount: r.payout_amount, currency: r.payout_currency })));
 
   return { code: user?.referral_code || null, pending, qualified, paid, totalEarned };
 }
@@ -194,13 +198,13 @@ export async function recordPayment(
 }
 
 export async function getAdminReferralSummary(): Promise<{
-  qualified: Array<{ referrerName: string; referrerTelegramId: number; referredName: string; amount: number }>;
+  qualified: Array<{ referrerName: string; referrerTelegramId: number; referredName: string; amount: number; currency: string }>;
   flagged: Array<{ referrerName: string; referredName: string; note: string }>;
-  totals: { qualifiedCount: number; qualifiedAmount: number; paidCount: number; paidAmount: number };
+  totals: { qualifiedCount: number; qualifiedAmount: string; paidCount: number; paidAmount: string };
 }> {
   const { data: rows } = await supabaseAdmin
     .from('referrals')
-    .select('status, payout_amount, fraud_note, referrer:referrer_id(name, telegram_id), referred:referred_id(name)')
+    .select('status, payout_amount, payout_currency, fraud_note, referrer:referrer_id(name, telegram_id), referred:referred_id(name)')
     .in('status', ['qualified', 'paid'])
     .order('created_at', { ascending: true });
 
@@ -212,6 +216,7 @@ export async function getAdminReferralSummary(): Promise<{
       referrerTelegramId: r.referrer?.telegram_id,
       referredName: r.referred?.name || 'Unknown',
       amount: r.payout_amount,
+      currency: r.payout_currency || 'USD',
     }));
   const flagged = all
     .filter(r => r.fraud_note)
@@ -224,9 +229,9 @@ export async function getAdminReferralSummary(): Promise<{
     flagged,
     totals: {
       qualifiedCount: qualified.length,
-      qualifiedAmount: qualified.reduce((s, r) => s + r.amount, 0),
+      qualifiedAmount: formatTotals(qualified),
       paidCount: paidRows.length,
-      paidAmount: paidRows.reduce((s, r) => s + (r.payout_amount || 0), 0),
+      paidAmount: formatTotals(paidRows.map(r => ({ amount: r.payout_amount, currency: r.payout_currency }))),
     },
   };
 }

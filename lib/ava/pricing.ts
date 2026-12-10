@@ -27,8 +27,28 @@ export const TIERS: Record<PriceTier, TierInfo> = {
 
 export const DEFAULT_TIER: PriceTier = 'global';
 
-export const REFERRAL_REWARD_USD = 1.5;
-export const REFERRAL_REWARD = '$1.50';
+// What a referrer earns when a friend they referred pays for Premium. Nigeria is paid in naira,
+// everyone else in dollars. The tier is the referrer's own.
+export const REFERRAL_REWARDS: Record<PriceTier, { currency: 'NGN' | 'USD'; amount: number }> = {
+  ng: { currency: 'NGN', amount: 1000 },
+  africa: { currency: 'USD', amount: 1.5 },
+  global: { currency: 'USD', amount: 1.5 },
+};
+
+/** formatMoney(1000,'NGN') -> "₦1,000"; formatMoney(1.5,'USD') -> "$1.50" */
+export function formatMoney(amount: number, currency: string): string {
+  const whole = Number.isInteger(amount);
+  const n = amount.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+  return (currency === 'NGN' ? '₦' : currency === 'USD' ? '$' : currency + ' ') + n;
+}
+
+/** Sum rows by currency and format, e.g. "₦3,000 + $4.50" ("$0" when empty). */
+export function formatTotals(rows: Array<{ amount: number | null; currency?: string | null }>): string {
+  const sums: Record<string, number> = {};
+  rows.forEach(r => { const c = r.currency || 'USD'; sums[c] = (sums[c] || 0) + (Number(r.amount) || 0); });
+  const parts = Object.keys(sums).sort().map(c => formatMoney(sums[c], c));
+  return parts.length ? parts.join(' + ') : '$0';
+}
 
 /** 3 -> "$3", 1.5 -> "$1.50", 1234.5 -> "$1,234.50" */
 export function usd(n: number): string {
@@ -58,6 +78,12 @@ export function tierForUser(user: { country?: string | null; food_region?: strin
   if ((user.timezone || '').startsWith('Africa/')) return 'africa';
   return DEFAULT_TIER;
 }
+
+export const referralRewardFor = (tier: PriceTier) => REFERRAL_REWARDS[tier];
+export const userReferralReward = (user: Parameters<typeof tierForUser>[0]) => {
+  const r = REFERRAL_REWARDS[tierForUser(user)];
+  return formatMoney(r.amount, r.currency);
+};
 
 export const priceLabel = (tier: PriceTier) => TIERS[tier].display;
 export const pricePerMonth = (tier: PriceTier) => `${TIERS[tier].display}/month`;

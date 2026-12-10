@@ -1,6 +1,6 @@
 'use client';
 
-import { REFERRAL_REWARD, tierForUser } from '@/lib/ava/pricing';
+import { userReferralReward, tierForUser } from '@/lib/ava/pricing';
 import { RegionalPrice } from '@/components/site/RegionalPrice';
 import { useEffect, useState } from 'react';
 import { latestPeriodStartStr } from '@/lib/ava/period';
@@ -235,9 +235,9 @@ export default function DashboardPage() {
               <section className={`${card} space-y-3`}>
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="font-display text-xl font-semibold">Refer and earn</h2>
-                  <span className="text-sm font-medium text-muted-ink">{REFERRAL_REWARD} per friend</span>
+                  <span className="text-sm font-medium text-muted-ink">{userReferralReward(user)} per friend</span>
                 </div>
-                <p className="text-muted-ink">Share your link. You earn {REFERRAL_REWARD} for every friend who joins Premium.</p>
+                <p className="text-muted-ink">Share your link. You earn {userReferralReward(user)} for every friend who joins Premium.</p>
                 <div className="flex items-center gap-2">
                   <input readOnly value={referralLink} aria-label="Your referral link"
                     className="h-11 min-w-0 flex-1 rounded-xl border border-input bg-wash px-3 text-sm text-ink" />

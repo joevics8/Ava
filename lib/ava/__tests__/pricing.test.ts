@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { TIERS, tierForCountryCode, tierForUser, userPricePerMonth, usd } from '../pricing';
+import { TIERS, tierForCountryCode, tierForUser, userPricePerMonth, usd, userReferralReward, formatTotals, formatMoney } from '../pricing';
 
 describe('pricing tiers', () => {
   it('has the agreed prices', () => {
@@ -28,5 +28,15 @@ describe('pricing tiers', () => {
     expect(userPricePerMonth({ country: 'Nigeria' })).toBe('₦2,000/month');
     expect(userPricePerMonth({ country: 'Canada' })).toBe('$5/month');
     expect(usd(1.5)).toBe('$1.50');
+  });
+  it('pays referral rewards by the referrer region', () => {
+    expect(userReferralReward({ country: 'Nigeria' })).toBe('₦1,000');
+    expect(userReferralReward({ country: 'Kenya' })).toBe('$1.50');
+    expect(userReferralReward({ country: 'France' })).toBe('$1.50');
+  });
+  it('totals mixed currencies', () => {
+    expect(formatTotals([])).toBe('$0');
+    expect(formatTotals([{ amount: 1000, currency: 'NGN' }, { amount: 1000, currency: 'NGN' }, { amount: 1.5, currency: 'USD' }])).toBe('₦2,000 + $1.50');
+    expect(formatMoney(1.5, 'USD')).toBe('$1.50');
   });
 });
