@@ -23,3 +23,15 @@ describe('health tools', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe('every tool has a full English article', () => {
+  it.each(TOOLS.map(t => [t.id, t] as const))('%s: 1,200-1,480 words, headings, no h1, no links', (_id, tool) => {
+    const a = tool.text.en?.article ?? '';
+    const words = a.split(/\s+/).filter(Boolean).length;
+    expect(words).toBeGreaterThanOrEqual(1200);
+    expect(words).toBeLessThanOrEqual(1480);
+    expect((a.match(/^## /gm) || []).length).toBeGreaterThanOrEqual(5);
+    expect(a).not.toMatch(/^# /m);
+    expect(a).not.toMatch(/https?:\/\/|www\./i);
+  });
+});
