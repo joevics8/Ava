@@ -119,6 +119,90 @@ If you want reminders instead of doing the counting yourself, Ava on Telegram ca
         h1: 'Calculadora de Periodo',
         description: 'Introduce la fecha de tu última regla y la duración de tu ciclo para ver cuándo vendrán tus próximas 3 reglas. Gratis, privada y sin registro.',
         intro: 'Indica el primer día de tu última regla y la duración habitual de tu ciclo. Verás tus próximas tres reglas previstas, cada una con una ventana normal de dos días antes y después.',
+        article: `## Cómo funciona la calculadora de periodo
+
+Esta calculadora de periodo te dice cuándo es probable que vengan tus próximas tres reglas. Solo necesitas dos datos: el primer día de tu última regla y la duración habitual de tu ciclo. La herramienta suma la duración del ciclo a ese primer día para obtener la fecha esperada de tu próxima regla, y repite el mismo paso dos veces más para las dos siguientes. Junto a cada fecha verás una ventana de dos días antes y dos días después, porque los ciclos reales casi nunca se cumplen al día exacto.
+
+Todo el cálculo se hace en tu navegador. Las fechas que escribes no se guardan, no se envían a ningún servidor y no aparecen en la dirección de la página.
+
+## Qué es un ciclo y qué es la regla
+
+El ciclo menstrual se cuenta desde el primer día de una regla hasta el día anterior al comienzo de la siguiente. El día uno es el primer día de sangrado real, no el de un manchado leve previo. Si manchas el lunes y el flujo empieza de verdad el martes, el martes es el día uno.
+
+La regla, también llamada menstruación, periodo o "la bajada", son los días de sangrado. En la mayoría de las personas dura entre dos y siete días. El ciclo es más largo que la regla porque incluye la fase previa a la ovulación y la posterior, durante las cuales el cuerpo prepara el útero para un posible embarazo y, si este no llega, elimina el revestimiento.
+
+## Duración normal del ciclo
+
+Se suele decir que el ciclo dura 28 días, pero es un promedio y no una norma. La mayoría de los ciclos de las personas adultas duran entre 21 y 35 días. En los primeros años después de la primera regla son frecuentes ciclos más largos, de hasta unos 45 días, mientras el cuerpo encuentra su ritmo. Años antes de la menopausia el patrón también suele cambiar de nuevo.
+
+Es normal que tu propio ciclo varíe unos días de un mes a otro. Una persona con un promedio de 29 días puede tener ciclos de 27, 30 y 28 días seguidos. Por eso la calculadora muestra una ventana y no una promesa de fecha única.
+
+## Ejemplo práctico
+
+Imagina que tu última regla empezó el 1 de marzo y tu ciclo habitual es de 28 días. La calculadora suma 28 días y marca el 29 de marzo como fecha esperada de la próxima regla, con una ventana normal del 27 al 31 de marzo. Las dos siguientes caen alrededor del 26 de abril y del 24 de mayo.
+
+Si tu ciclo fuera de 32 días, la primera fecha pasaría al 2 de abril, y las siguientes se desplazarían igual. Un cambio de pocos días en la duración del ciclo mueve todas las fechas posteriores, y por eso conviene que el dato de partida sea realista. Si no estás segura, mira las duraciones de tus últimos tres o cuatro ciclos y usa el promedio.
+
+## Cómo averiguar la duración de tu ciclo
+
+Anota el primer día de sangrado de varias reglas seguidas, ya sea en un calendario de papel, en las notas del móvil o con una aplicación. Después resta las fechas: los días que pasan entre el inicio de una regla y el inicio de la siguiente son la duración de ese ciclo. Con tres o cuatro ciclos ya tienes una idea fiable de tu promedio, y con seis o más tienes además una idea de cuánto varías.
+
+Si aún no has llevado ese registro, prueba con 28 días como punto de partida y ajusta después con datos reales. La calculadora te dará una fecha aproximada, y tus propios registros la irán afinando.
+
+## Por qué la regla se adelanta o se retrasa
+
+Una regla que llega unos días antes o después de lo previsto suele tener una causa corriente. Estas son las más habituales:
+
+- Estrés intenso o cambios importantes en la rutina.
+- Dormir poco, cambiar de turno o viajar entre zonas horarias.
+- Cambios de peso rápidos o un aumento fuerte del ejercicio.
+- Enfermedades, fiebre o algunos medicamentos.
+- Empezar o dejar un método anticonceptivo hormonal.
+- Embarazo, posparto y lactancia.
+- Los años previos a la menopausia.
+
+Ninguno de estos factores se puede conocer de antemano, y la calculadora no los incluye. Por eso conviene ver sus fechas como una guía para planificar y no como un dato médico.
+
+## Ciclos irregulares
+
+Si la duración de tu ciclo cambia mucho, por ejemplo de 24 a 40 días, la calculadora de periodo te dará una fecha menos fiable, porque se apoya en un único número. En ese caso es mejor anotar varios ciclos y trabajar con un rango. Un ciclo irregular puede deberse a la edad, al estrés, a ciertas condiciones hormonales o a otros motivos, y a veces es simplemente tu patrón normal. Si te preocupa, o si los cambios son nuevos para ti, coméntalo con un profesional sanitario.
+
+## Cómo registrar tu ciclo
+
+Un buen registro es la mejor herramienta de predicción. Además del primer día de cada regla, puedes anotar cuántos días dura el sangrado, si el flujo es ligero, moderado o abundante, y cualquier síntoma que se repita: dolor, hinchazón, cambios de ánimo, dolor de cabeza o manchado entre reglas. Con el tiempo verás patrones y podrás explicar tu ciclo con precisión si acudes a una consulta.
+
+## Errores y mitos frecuentes
+
+- Pensar que todos los ciclos duran 28 días. Es un promedio, y tu ciclo puede ser más corto o más largo y aun así ser normal.
+- Contar desde el último día de sangrado. El ciclo se cuenta desde el primer día.
+- Contar un manchado leve como día uno. Cuenta el primer día de sangrado real.
+- Creer que una regla puntual retrasada significa embarazo o una enfermedad. Muchas veces es una variación normal.
+- Usar la fecha de la calculadora para decidir cuándo es seguro mantener relaciones sin protección. Un calendario no evita el embarazo ni las infecciones de transmisión sexual.
+
+## Si tu regla se retrasa
+
+Un par de días de diferencia entra dentro de lo normal. Si pasan más de una o dos semanas de tu fecha más probable y podrías estar embarazada, una prueba de embarazo casera es fiable desde el primer día de retraso. Si sale negativa y la regla no llega, repítela pasados tres a siete días. Si los retrasos se repiten, o si dejas de tener la regla durante varios meses sin estar embarazada, consulta con tu médica o médico.
+
+## Cuándo consultar con un profesional
+
+Pide cita si ocurre alguna de estas situaciones:
+
+- Tu regla dura más de siete días o te obliga a cambiar la protección cada hora durante varias horas.
+- Tus ciclos son más cortos de 21 días o más largos de 35 de forma repetida.
+- Pasan tres meses sin regla y no estás embarazada.
+- Sientes un dolor tan fuerte que no te deja hacer tu vida normal.
+- Sangras entre reglas o después de mantener relaciones con frecuencia.
+- Has pasado la menopausia y vuelves a sangrar.
+
+Busca atención urgente si el sangrado es muy abundante, si te mareas o desmayas, o si tienes dolor intenso en el abdomen junto con un posible embarazo.
+
+## Límites de esta herramienta
+
+La calculadora de periodo es una estimación basada en el calendario. No mide tus hormonas, no confirma la ovulación y no puede saber si un mes concreto será distinto. No sirve para diagnosticar ninguna condición ni como método anticonceptivo. Es información general de bienestar y no sustituye la valoración de un profesional sanitario.
+
+## Tu privacidad
+
+Los datos que introduces se quedan en tu dispositivo mientras usas la herramienta. No pedimos tu nombre ni tu correo para hacer el cálculo, y no se colocan en la dirección de la página, de modo que no quedan en el historial compartido ni en los registros. Si quieres que alguien te avise antes de que empiece tu regla, puedes pedírselo a Ava en Telegram.`,
         faqs: [
           { q: '¿Cómo se calcula la fecha de la próxima regla?', a: 'Sumamos la duración de tu ciclo al primer día de tu última regla. La ventana es de dos días antes y después porque los ciclos varían de forma natural.' },
           { q: '¿Qué duración de ciclo es normal?', a: 'La mayoría de los ciclos adultos duran entre 21 y 35 días. Es habitual que varíe unos días de un mes a otro.' },
@@ -232,6 +316,80 @@ If you would like help tracking your cycle, Ava on Telegram can learn your patte
         h1: 'Calculadora de Ovulación',
         description: 'Calcula tu día de ovulación y tu ventana fértil de 7 días a partir de tu última regla y la duración del ciclo. Gratis, privada y sin registro.',
         intro: 'La ovulación suele producirse unos 14 días antes de tu próxima regla. Tu ventana fértil son los cinco días anteriores a la ovulación, el día de la ovulación y el día siguiente.',
+        article: `## Cómo funciona la calculadora de ovulación
+
+Esta calculadora de ovulación estima el día en que probablemente ovulas y tu ventana fértil, es decir, los días en los que un embarazo es posible. Le indicas el primer día de tu última regla y la duración habitual de tu ciclo. La herramienta calcula cuándo vendrá tu próxima regla y resta 14 días para situar la ovulación. Después marca como ventana fértil los cinco días anteriores a la ovulación, el día de la ovulación y el día siguiente: siete días en total.
+
+El cálculo se hace en tu navegador. Las fechas que escribes no se guardan ni se envían a ningún servidor.
+
+## Por qué se resta 14 días y no se cuenta desde el día 14
+
+Muchas personas creen que la ovulación ocurre siempre el día 14 del ciclo. Eso solo se acerca a la realidad en un ciclo de unos 28 días. Lo que se mantiene bastante estable es la fase que va desde la ovulación hasta la siguiente regla, que dura unos 12 a 16 días y suele rondar los 14. La parte que cambia de una persona a otra, y de un mes a otro, es la fase anterior a la ovulación. Por eso se calcula hacia atrás desde la próxima regla, y no hacia delante desde la última.
+
+## Por qué la ventana fértil dura siete días
+
+Los espermatozoides pueden sobrevivir en el aparato reproductor hasta cinco días, y el óvulo permanece disponible solo alrededor de un día después de salir del ovario. Un embarazo es posible, por tanto, si hay relaciones en los cinco días anteriores a la ovulación, el propio día de la ovulación o el día siguiente. Los días de mayor probabilidad son los dos o tres últimos antes de la ovulación y el día de la ovulación.
+
+## Ejemplos prácticos
+
+Con una última regla que empezó el 1 de marzo y un ciclo de 28 días, la próxima regla se espera el 29 de marzo. Restamos 14 días y la ovulación cae el 15 de marzo. La ventana fértil va del 10 al 16 de marzo.
+
+Con un ciclo de 32 días, la próxima regla sería el 2 de abril, la ovulación el 19 de marzo y la ventana fértil del 14 al 20 de marzo. Con un ciclo de 24 días, la próxima regla sería el 25 de marzo, la ovulación el 11 de marzo y la ventana del 6 al 12 de marzo.
+
+Fíjate en que la ovulación se desplaza varios días según la duración del ciclo: el 11, el 15 o el 19 de marzo en estos tres ejemplos. Por eso importa tanto usar tu duración real de ciclo.
+
+## Cómo averiguar la duración de tu ciclo
+
+Cuenta los días desde el primer día de sangrado de una regla hasta el día anterior al primer día de la siguiente. Hazlo con tres o cuatro ciclos y usa el promedio. Si tus ciclos son muy distintos entre sí, la calculadora te dará una estimación poco precisa y te conviene apoyarte en otras señales del cuerpo, que se describen a continuación.
+
+## Señales del cuerpo que acompañan a la ovulación
+
+La calculadora trabaja con el calendario, pero tu cuerpo da pistas que sirven para comprobar la estimación:
+
+- Flujo cervical. Cerca de la ovulación se vuelve más abundante, transparente y elástico, parecido a la clara de huevo cruda.
+- Temperatura basal. Sube ligeramente, unas décimas de grado, después de la ovulación y se mantiene alta hasta la regla. Confirma que ya ocurrió, pero no la anticipa.
+- Dolor o molestia en un lado del bajo vientre. Algunas personas lo notan durante un día o dos.
+- Aumento del deseo sexual, sensibilidad en los pechos o ligero manchado.
+- Pruebas de ovulación. Detectan el aumento de la hormona luteinizante en la orina, que suele preceder a la ovulación en uno o dos días.
+
+Ninguna de estas señales es perfecta. Las pruebas de ovulación pueden dar varios positivos en un mismo ciclo, y la temperatura basal se altera con el sueño, el alcohol o la enfermedad. Lo más útil es combinar varias.
+
+## Si buscas un embarazo
+
+Para quienes buscan un embarazo, lo habitual es mantener relaciones cada uno o dos días durante la ventana fértil, sin necesidad de acertar el día exacto de la ovulación. Así los espermatozoides ya están presentes cuando el óvulo sale. Con ovulación regular, muchas personas se quedan embarazadas en los primeros meses de intentarlo, pero es normal que lleve más tiempo.
+
+Consulta con un profesional si llevas un año intentándolo sin éxito, o seis meses si tienes 35 años o más. También conviene hacerlo antes si tus ciclos son muy irregulares, si no tienes regla, si tienes dolor intenso con las reglas o si conoces algún problema de fertilidad.
+
+## Si quieres evitar un embarazo
+
+La calculadora de ovulación no es un método anticonceptivo fiable. Los espermatozoides pueden sobrevivir varios días, la ovulación puede adelantarse o retrasarse por el estrés, la enfermedad o los viajes, y un solo ciclo distinto basta para que la estimación falle. Si necesitas evitar el embarazo, métodos como el preservativo, los anticonceptivos hormonales o el dispositivo intrauterino son mucho más fiables. Una farmacéutica o un médico pueden orientarte según tu caso. Y recuerda que el calendario no protege contra las infecciones de transmisión sexual.
+
+Si has mantenido relaciones sin protección y quieres evitar un embarazo, existe la anticoncepción de emergencia, que funciona mejor cuanto antes se toma. Pregunta en una farmacia o en tu centro de salud.
+
+## Ciclos irregulares, cortos o largos
+
+Si tu ciclo es irregular, la fecha de ovulación estimada puede equivocarse en una semana o más. En ciclos largos la ovulación ocurre más tarde, y en ciclos muy cortos puede coincidir con los últimos días de la regla. Una calculadora basada en un solo número no refleja bien esa variación. En esos casos, las pruebas de ovulación y el seguimiento del flujo cervical aportan información más directa, y un profesional puede estudiar la causa de la irregularidad.
+
+## Errores y mitos frecuentes
+
+- Creer que la ovulación siempre ocurre el día 14.
+- Pensar que el día de la ovulación es el único día fértil.
+- Confiar en la calculadora como anticonceptivo.
+- Tomar un único positivo de una prueba de ovulación como prueba de que se ha ovulado, cuando puede haber una subida de hormona sin que salga el óvulo.
+- Dar por hecho que un ciclo con regla es siempre ovulatorio. Algunos ciclos ocurren sin ovulación.
+- Esperar a ver la temperatura basal alta para mantener relaciones, cuando esa subida llega después de la ovulación y ya es tarde.
+
+## Cuándo consultar con un profesional
+
+Consulta si tus ciclos son más cortos de 21 días o más largos de 35 de forma repetida, si pasas tres meses sin regla sin estar embarazada, si sangras mucho o de forma imprevista, o si sientes un dolor pélvico intenso. Si tienes un retraso y una prueba de embarazo positiva junto con dolor fuerte en un lado del vientre o sangrado, busca atención urgente, porque puede tratarse de un embarazo ectópico.
+
+## Límites de esta herramienta
+
+La calculadora de ovulación estima, no mide. No detecta hormonas, no confirma que hayas ovulado y no puede prever los cambios de un mes concreto. No diagnostica ninguna condición ni sustituye una consulta médica. La información es general y de bienestar.
+
+## Tu privacidad
+
+Los datos que introduces se quedan en tu navegador. No se guardan, no se envían y no aparecen en la dirección de la página. Si quieres que te avisen cuando se acerque tu ventana fértil, puedes pedírselo a Ava en Telegram.`,
         faqs: [
           { q: '¿Qué tan precisa es una calculadora de ovulación?', a: 'Es una estimación basada en el calendario. La ovulación puede cambiar con el estrés, la enfermedad o los ciclos irregulares, así que úsala como guía, no como medición.' },
           { q: '¿Por qué la ventana fértil dura más de un día?', a: 'Los espermatozoides pueden sobrevivir hasta cinco días y el óvulo cerca de un día, por eso el embarazo es posible desde unos cinco días antes de la ovulación hasta el día siguiente.' },
@@ -351,6 +509,81 @@ If you would like to keep your dates in one place and ask pregnancy questions an
         h1: 'Calculadora de Fecha de Parto',
         description: 'Introduce el primer día de tu última regla para estimar tu fecha probable de parto, tus semanas de embarazo y cuándo empieza cada trimestre.',
         intro: 'Usa el método estándar: tu fecha probable de parto es 280 días (40 semanas) después del primer día de tu última regla.',
+        article: `## Cómo funciona la calculadora de fecha de parto
+
+Esta calculadora de fecha de parto estima cuándo es probable que nazca tu bebé. Solo necesitas el primer día de tu última regla. La herramienta suma 280 días, es decir, 40 semanas, a esa fecha y te muestra la fecha probable de parto (FPP), cuántas semanas y días de embarazo tienes hoy, en qué trimestre estás y cuánto falta para las 40 semanas.
+
+El cálculo se hace en tu navegador. La fecha que escribes no se guarda ni se envía a ningún servidor.
+
+## Por qué se cuenta desde la última regla
+
+Puede sorprender que el embarazo se date desde la última regla y no desde la concepción. La razón es práctica: casi nadie sabe el día exacto en que se produjo la fecundación, pero muchas personas recuerdan cuándo empezó su última regla. La ovulación y la concepción ocurren aproximadamente dos semanas después. Por eso, cuando dices que tienes cuatro semanas de embarazo, tu bebé tiene en realidad unas dos semanas desde la concepción. El recuento en semanas siempre parece adelantado dos semanas respecto a la edad real del bebé, y es la forma en que se cuenta en todo el mundo.
+
+## La regla de Naegele
+
+El método que usa la herramienta se conoce como regla de Naegele. Suma 280 días al primer día de la última regla, o bien suma siete días y resta tres meses. Parte de un ciclo de 28 días con ovulación hacia el día 14. Es el método más extendido porque es sencillo y funciona bien para la mayoría de las personas con ciclos regulares.
+
+## Ejemplo práctico
+
+Supón que tu última regla empezó el 10 de enero. Sumando 280 días llegamos al 17 de octubre, que sería tu fecha probable de parto en un año que no sea bisiesto. A las 20 semanas, que es la mitad del embarazo, estarías en torno al 30 de mayo. La calculadora te dice además que, a esa altura, estás en el segundo trimestre y que te quedan 20 semanas.
+
+Si tu ciclo suele durar 32 días, la ovulación se produce más tarde que el día 14, y la fecha real de parto podría ser unos cuatro días posterior. Con un ciclo de 24 días, sería unos cuatro días anterior. Cuando un ciclo es muy distinto de 28 días, los profesionales ajustan la fecha, y una ecografía temprana ayuda a confirmarla.
+
+## Semanas, meses y trimestres
+
+El embarazo dura 40 semanas, que equivalen a unos nueve meses y una semana. Un mes no son exactamente cuatro semanas, sino unas 4,35, y por eso la cuenta en semanas y la cuenta en meses no coinciden a la perfección. Los trimestres se reparten así:
+
+- Primer trimestre: hasta el final de la semana 12.
+- Segundo trimestre: de la semana 13 a la 26.
+- Tercer trimestre: de la semana 27 hasta el parto.
+
+La atención prenatal se organiza en torno a ellos: análisis y ecografía temprana en el primero, ecografía morfológica en el segundo y control del crecimiento y de la posición del bebé hacia el final.
+
+## Qué pasa si la ecografía da otra fecha
+
+Es frecuente que la ecografía del primer trimestre sugiera una fecha diferente de la que sale de tu última regla. Esa ecografía mide el tamaño del embrión, que en las primeras semanas crece de forma muy uniforme, y por eso se considera el método más preciso para datar el embarazo. Si la diferencia con tu fecha por regla es de pocos días, normalmente se mantiene la fecha de la regla. Si es mayor, tu equipo médico suele adoptar la fecha de la ecografía. En ese caso, usa la fecha que te dé tu profesional y no la de la calculadora.
+
+## Si no recuerdas tu última regla
+
+Si no estás segura de la fecha, o si tus ciclos son muy irregulares, la calculadora de fecha de parto será menos precisa. Una ecografía temprana resolverá la duda. Mientras tanto puedes usar una fecha aproximada y recordar que el resultado es una orientación.
+
+## Embarazo por fecundación in vitro
+
+Con una fecundación in vitro (FIV) el día de la concepción se conoce con exactitud, y la fecha de parto se calcula a partir de la transferencia del embrión, no de la última regla. Como orientación, una transferencia de un embrión de cinco días corresponde a unos 261 días hasta el parto, y una de tres días, a unos 263. Tu clínica te dará la fecha exacta, y esa fecha es la que debes seguir. Esta calculadora está pensada para el cálculo por última regla, y no para sustituir la fecha de tu clínica.
+
+## La fecha de parto es una estimación
+
+Muy pocos bebés nacen exactamente en la fecha prevista. La mayoría llega dentro de un margen de un par de semanas. Se considera que el embarazo está a término a partir de las 37 semanas, y el parto puede producirse con normalidad entre las semanas 37 y 42. Por eso es útil pensar en la fecha como el centro de un periodo, y no como una cita. Primeros embarazos, antecedentes familiares y otros factores influyen, y ninguna calculadora puede preverlos.
+
+## Por qué puede cambiar tu fecha
+
+Tu fecha probable de parto puede modificarse por varias razones:
+
+- La ecografía del primer trimestre da una edad gestacional diferente.
+- Tus ciclos no son de 28 días.
+- Recordaste mal la fecha de la última regla.
+- Concebiste con tratamiento de fertilidad.
+- Una ecografía posterior muestra un crecimiento distinto, aunque en ese caso lo habitual es vigilar al bebé y no cambiar la fecha.
+
+## Errores y mitos frecuentes
+
+- Contar desde el día de la relación sexual y no desde la última regla.
+- Pensar que 40 semanas son exactamente nueve meses.
+- Esperar que el parto llegue justo en la fecha prevista.
+- Cambiar la fecha de la calculadora a mano para que salga el resultado deseado.
+- Usar esta calculadora para decidir si es el momento de acudir al hospital. Para eso, sigue las indicaciones de tu equipo.
+
+## Cuándo consultar con un profesional
+
+Pide cita con una matrona o un médico en cuanto tengas una prueba de embarazo positiva, para confirmar la fecha y empezar el control prenatal. Busca atención urgente si tienes sangrado abundante, dolor intenso en el abdomen, fiebre alta, dolor de cabeza fuerte con alteraciones de la vista, pérdida repentina de líquido, o si notas que el bebé se mueve mucho menos de lo habitual. Si estás a punto de llegar a las 42 semanas, tu equipo médico te indicará cómo seguir.
+
+## Límites de esta herramienta
+
+La calculadora de fecha de parto es una estimación basada en el calendario. No confirma el embarazo, no mide al bebé y no puede detectar problemas. No sustituye la atención prenatal ni el consejo de tu profesional sanitario. La información es general y de bienestar.
+
+## Tu privacidad
+
+La fecha que introduces se queda en tu navegador. No se guarda, no se envía y no aparece en la dirección de la página. Si quieres que Ava guarde tus fechas y responda tus dudas sobre el embarazo en cualquier momento, puedes escribirle por Telegram.`,
         faqs: [
           { q: '¿Cómo se calcula la fecha de parto?', a: 'Sumamos 280 días al primer día de tu última menstruación (regla de Naegele). Supone un ciclo de 28 días con ovulación hacia el día 14.' },
           { q: '¿Cuántos bebés nacen en la fecha prevista?', a: 'Solo una pequeña parte. La mayoría llega en un margen de un par de semanas y una ecografía puede afinar la fecha.' },
