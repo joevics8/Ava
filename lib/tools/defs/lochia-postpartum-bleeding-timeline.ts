@@ -46,6 +46,16 @@ Most people stop bleeding at around 6 weeks, and some have light traces for up t
 
 Bleeding rarely falls in a straight line. It is normal to have a gush when you stand up after resting, after a feed, or after a lot of activity. Breastfeeding makes the womb contract, which can bring a little extra red blood for a short time. If it settles when you rest, that is usually fine.
 
+## Lochia by day: a quick reference
+
+These are typical patterns, and every body varies:
+
+- Days 1 to 3 or 4: lochia rubra, bright or dark red, like a heavy period, with small clots.
+- Days 4 to 10: lochia serosa, thinner and pink or brown.
+- From about day 10 to weeks 2 to 4: lochia alba, creamy, yellow or white, and often light.
+
+Bleeding can taper off and then come back lighter for a few days, and total postpartum bleeding commonly lasts up to six weeks. The stages of lochia look much the same after a vaginal birth and after a C-section, although some people bleed a little less after a caesarean. If you are soaking a pad every hour, passing large clots or smelling a foul odour, do not wait for the next stage. Call your midwife or doctor.
+
 ## Bleeding after a C-section
 
 Bleeding after a caesarean usually follows the same pattern and length as after a vaginal birth. Some people find it a little lighter, and others find it just as heavy, so do not worry if yours is different from a friend's. You may also have pain or tenderness around the wound, which is separate from the bleeding. Check the wound for redness, swelling or discharge too, and report anything unusual.

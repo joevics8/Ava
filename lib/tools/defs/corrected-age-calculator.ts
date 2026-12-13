@@ -56,6 +56,10 @@ Gestational age is how many weeks of pregnancy had passed at birth. The tool nam
 
 Only babies born before 37 weeks are called premature, and only they usually need correction. The other labels are descriptive.
 
+## Corrected age, adjusted age and gestational age
+
+You may hear corrected age called adjusted age. They mean the same thing. It is your baby's age counted from the due date and not from the birth date, so a baby born 8 weeks early is 8 weeks younger in corrected terms. Gestational age is different. It is how far along the pregnancy was at birth.
+
 ## What corrected age is used for
 
 Corrected age is the fairer age for comparing your baby with milestone charts, such as smiling, rolling, sitting, crawling, walking and first words. It is also often used when looking at growth, and premature babies are often plotted on special growth charts for early babies. Clinicians usually use corrected age until around the second birthday. After that, the few weeks of difference matter much less, although children who were born very early may be followed for longer.

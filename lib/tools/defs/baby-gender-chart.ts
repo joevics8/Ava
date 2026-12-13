@@ -73,6 +73,10 @@ Ask your midwife or doctor what is offered in your area and when.
 
 Take a mother whose lunar age at conception is 28, and suppose the lunar month of conception is the fifth month. The chart adds 28 and 5 to get 33. The total is odd, so the chart's guess is a boy. If the conception had been in the sixth lunar month, the total would be 34, which is even, so the guess would flip to a girl. A single lunar month either side changes the answer, which is one reason the table of 12 months is shown. It also shows how little is behind the method: the rule is only odd or even.
 
+## Using a last period date
+
+Some people search for a gender predictor that works from the last period date. The Chinese chart does not use that date directly. It needs your age and the month of conception. If you only know your last period, you can estimate conception at about two weeks after it, and the tool lets you enter that estimate. Treat the result as a game, since the chart is no better than a coin toss. Only a scan or a lab test can tell you your baby's sex.
+
 ## Why people enjoy it
 
 A gender chart is a harmless way to join a long tradition and a good conversation starter. Some families like to compare charts from different cultures, record guesses in a baby book, or play a guessing game at a baby shower. Used that way, it costs nothing and does no harm. The difficulty only starts when a guess is taken seriously, for example when a family is disappointed by a result, or someone makes a decision about the pregnancy because of a chart. If this happens in your family, remember that your baby's health matters far more than the baby's sex.

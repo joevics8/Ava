@@ -63,6 +63,22 @@ Another example is 36 weeks and 0 days, which is 252 days. That is about 8.3 mon
 
 These are approximations. Different websites divide the weeks in slightly different ways, so if your midwife's numbers differ slightly from the tool, follow your midwife.
 
+## Common weeks-to-months conversions
+
+People most often search for a handful of weeks. Using the same method as the calculator (days divided by 30.4), here is how they come out:
+
+- 12 weeks: about 2.8 months, so nearly 3 months
+- 20 weeks: about 4.6 months, or 140 days
+- 24 weeks: about 5.5 months
+- 28 weeks: about 6.4 months, or 6 months and 2 weeks
+- 30 weeks: about 6.9 months, or nearly 7 months
+- 32 weeks: about 7.4 months
+- 36 weeks: about 8.3 months
+- 39 weeks: about 9 months, just short of full term
+- 40 weeks: about 9.2 months, or 9 months and 1 week
+
+If you only know your days, divide them by 7 to get weeks first. For example, 140 days pregnant is exactly 20 weeks. If you know your due date, you can count back 40 weeks to find the start date, and the tool will do the rest.
+
 ## Trimesters
 
 Trimesters divide the pregnancy into three stages. The first runs to the end of week 12, the second covers weeks 13 to 26 and the third runs from week 27 until birth. Care is often planned around them: early scans and blood tests in the first, the detailed anatomy scan in the middle and monitoring of growth and position near the end. The tool shows your trimester next to the month.

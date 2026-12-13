@@ -74,6 +74,19 @@ The only inputs are the two genotypes, so the quality of those inputs decides ev
 - **Assuming a genotype from your blood group.** Blood group and genotype are not related.
 - **Relying on a rumour about your parents.** Your own test result is the only dependable source.
 
+## Which genotypes are compatible?
+
+People often ask which genotype pairs are compatible. The simplest way to see it is by what each partner can pass on:
+
+- AA with AA means no child will have the trait or the disease.
+- AA with AS means no child will have the disease, though about half may carry the trait.
+- AA with SS means every child will have the trait, AS, but none will have the disease.
+- AS with AS means each pregnancy has a 25 percent chance of SS, 50 percent of AS and 25 percent of AA.
+- AS with SS means each pregnancy has a 50 percent chance of SS.
+- SS with SS means every child will have SS.
+
+Compatible is a social word and not a medical verdict. Many couples with AS and AS have healthy families, and genetic counselling helps them understand testing and options.
+
 ## What can couples do with the result?
 
 Knowing your genotype before pregnancy gives you time and choices. A doctor or genetic counsellor can explain what the numbers mean for your family, discuss testing during pregnancy where it is available, and help you plan care. Some couples decide to go ahead with a pregnancy and prepare for specialist care. Others look at options such as prenatal testing or assisted reproduction with testing of embryos where it is available. These are personal decisions, and a counsellor can support you without pressure.

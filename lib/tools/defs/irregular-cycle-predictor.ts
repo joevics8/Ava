@@ -51,6 +51,10 @@ This estimate must not be used to prevent pregnancy. With irregular cycles, the 
 
 If you are trying for a pregnancy, the window shows when to focus. Having sex every day or every other day in the window gives the best chance. Ovulation predictor kits and watching changes in cervical mucus can help narrow the days. If you have been trying for a year without success, or six months if you are over 35, or if your periods are very infrequent, ask a clinician for advice earlier.
 
+## Longer cycles, such as 34 days
+
+A cycle of 34 days is longer than the textbook 28 but can still be regular if it repeats from month to month. In that case ovulation often falls later, around day 20, and not on day 14. If your cycle is regular at 34 days, the calculator will work with that length. If it swings from 28 to 40 days, a range is the honest answer, and the tool gives you one.
+
 ## Common causes of irregular cycles
 
 Many things can disturb a cycle. These include stress, big changes in weight, intense exercise, not eating enough, thyroid conditions, polycystic ovary syndrome (PCOS), recent hormonal contraception, breastfeeding, some medicines, high levels of the milk hormone prolactin and perimenopause. Illness, travel and shift work can also make a single cycle longer or shorter.

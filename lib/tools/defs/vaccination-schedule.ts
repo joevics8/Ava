@@ -50,6 +50,10 @@ Take a baby born on 1 June who is following the WHO-style schedule. The tool sho
 
 A schedule is based on your child's age since birth. Premature babies are vaccinated by their age since birth, not by their corrected age, and the tool follows that approach. Your clinic may also change the plan for a child with a health condition, a child who has a fever on the day, or a child who has already had a dose elsewhere. Brands differ, and some need fewer or more doses, so the number of doses listed here is a general guide only.
 
+## Vaccination or immunisation?
+
+Vaccination schedule, immunisation schedule and shots schedule all mean the same thing here: the ages at which a child is due each vaccine. Different countries use different names and slightly different timings, which is why the tool lets you pick a schedule.
+
 ## Late or missed doses
 
 If a dose is overdue, do not wait for the next routine visit. Contact your clinic. In most cases the dose is given as soon as possible and the series carries on from where it stopped, so there is usually no need to start again. A few vaccines have an upper age limit for the first dose, such as rotavirus, which is why it is worth asking early. If you have moved country or changed clinic, take the vaccination card with you so the new clinic can see which doses are done.

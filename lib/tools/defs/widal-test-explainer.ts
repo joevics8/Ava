@@ -52,6 +52,14 @@ Suppose your report shows an O titre of 1:160 and an H titre of 1:80, and you ha
 
 In a second example, the O titre is 1:40 and the H titre is 1:160, with no fever. The H titre is raised on its own, which often reflects an old infection or a vaccination, and the O titre is low. The tool shows a borderline band and explains that this combination is hard to read and often not a sign of current illness.
 
+## What is a titre in the Widal test?
+
+A titre is the highest dilution of your blood serum at which the test still shows clumping, called agglutination. A result of 1:80 means the serum still reacted after being diluted 80 times. A higher second number means more antibodies, so 1:320 is a stronger reaction than 1:80.
+
+There is no single significant titre. Many laboratories treat an O titre of 1:160 or higher as worth attention, but the cut-off depends on the lab and on how common typhoid is where you live. People in areas with a lot of typhoid often carry some antibodies already, which is why a single result can mislead. Rising titres on two samples taken days apart are more convincing.
+
+You may also see the phrase O positive. In this test, O means the O antigen of the Salmonella bacteria, not your blood group.
+
 ## How doctors confirm typhoid
 
 Blood culture, taken before antibiotics are started, is the more reliable test, because it finds the bacteria themselves. Stool, urine or bone marrow cultures and some newer rapid tests may also be used. A clinician combines these with your symptoms, how long you have had fever, any travel or exposure and the results of other blood tests. Typhoid usually causes a fever that rises slowly over days, with headache, tiredness, belly discomfort, constipation or diarrhoea, but symptoms vary and several other illnesses, including malaria, can look similar.

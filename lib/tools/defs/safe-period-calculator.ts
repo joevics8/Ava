@@ -100,6 +100,12 @@ Do not rely on this method if:
 - Sperm survive for up to 5 days, so sex before the fertile days can still cause pregnancy.
 - Cycle length from a few months ago may not predict the next one.
 
+## Safe days in plain terms
+
+When people search for safe days, they usually mean the days of the cycle when pregnancy is least likely. The calendar method estimates them from your past cycle lengths. It marks a fertile window of about six days around ovulation, and the days before and after are called safe days. Notice the word estimate. Ovulation can move, sperm can survive for several days, and one stressful month can shift everything.
+
+That is why a safe days calculator works best for people who have regular cycles, track every month and would accept a pregnancy if it happened. If you need strong protection, the calendar method on its own is a weak choice. A condom, a hormonal method or a coil is far more reliable, and a pharmacist can talk you through them.
+
 ## Better options
 
 If you want to avoid pregnancy, the most dependable choices are implants, IUDs and the injection. The pill, patch and ring also work well. Condoms protect against infections and can be combined with any other method. If you want to stay hormone-free, a copper IUD is an option, and a clinician can talk through every choice with you.
