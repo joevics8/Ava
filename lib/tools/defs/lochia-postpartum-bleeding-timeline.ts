@@ -125,5 +125,119 @@ If you gave birth at home or in a clinic far from a hospital, keep the emergency
 
 Go to your postnatal check at the time you are given, usually 6 to 8 weeks after birth, and mention your bleeding. Go sooner if bleeding is still heavy at 2 weeks, if you are still bleeding at 8 weeks, or if you feel unwell in any way. This page is general information and not medical advice.`,
     },
+    es: {
+      slug: 'loquios-sangrado-posparto-cronologia',
+      title: 'Loquios: Cronología del Sangrado Posparto',
+      h1: 'Loquios: ¿Cuánto Dura el Sangrado Después del Parto?',
+      description: 'Indica tu fecha de parto para ver en qué fase del sangrado posparto (loquios) estás, qué es normal y qué signos de alarma requieren atención urgente.',
+      intro: 'Indica la fecha de nacimiento de tu bebé y el tipo de parto para ver en qué fase de los loquios estás, con las fechas de cada etapa. También puedes marcar los signos de alarma que hayas notado.',
+      faqs: [
+        { q: '¿Cuánto dura el sangrado después del parto?', a: 'Los loquios suelen durar hasta unas 6 semanas, y algunas personas tienen restos ligeros hasta las 8. Deben ir haciéndose más ligeros y cambiar de color. Un sangrado que sigue abundante o rojo vivo necesita revisión.' },
+        { q: '¿Cuáles son las etapas de los loquios?', a: 'Los loquios rubra son rojos y más abundantes, más o menos los primeros 3 o 4 días. Los serosos son de rosados a marrones, del día 4 al 12 aproximadamente. Los alba son blanco amarillentos y pueden seguir hasta las 6 semanas.' },
+        { q: '¿Es distinto el sangrado después de una cesárea?', a: 'También sangras por el útero, normalmente con el mismo patrón y duración. Algunas personas lo notan más ligero. Usa compresas de maternidad y no tampones ni copa.' },
+        { q: '¿Cuándo es una urgencia el sangrado posparto?', a: 'Busca atención urgente si empapas una compresa cada hora, tienes mareos o desmayos, el corazón te late muy rápido o tienes fiebre con dolor de vientre. Pueden ser señales de hemorragia o infección.' },
+        { q: '¿Qué tamaño de coágulos es normal después del parto?', a: 'Los coágulos pequeños, menores que una moneda, pueden ser normales al principio. Los coágulos más grandes que una pelota de golf, o muchos coágulos, deben revisarse el mismo día con tu matrona o médico.' },
+        { q: '¿Por qué mi sangrado aumentó otra vez?', a: 'Un aumento breve tras mucha actividad, o al dar el pecho, puede ocurrir porque el útero se contrae. Si vuelve a ser rojo vivo tras haber disminuido, aumenta poco a poco u huele mal, llama a tu matrona o médico el mismo día.' },
+      ],
+      cta: 'Ava, el bot de Telegram, puede ayudarte a seguir tu recuperación y recordarte cuándo consultar con tu matrona.',
+      article: `## Qué son los loquios
+
+Los loquios son el sangrado y el flujo que tienes después del parto. Está formado por sangre, restos del revestimiento del útero y tejido del lugar donde estaba unida la placenta. Todas las personas que dan a luz los tienen, tanto tras un parto vaginal como después de una cesárea. Es la forma que tiene el cuerpo de limpiar el útero mientras se recupera. Esta cronología de los loquios te ayuda a saber en qué fase estás según los días que han pasado desde el parto y qué suele ser normal.
+
+Introduce la fecha de nacimiento de tu bebé y el tipo de parto. La herramienta te muestra las fechas aproximadas de cada fase. También puedes marcar los signos de alarma que hayas notado, para saber si conviene llamar hoy o buscar atención urgente.
+
+## Las etapas de los loquios: rubra, serosa y alba
+
+El sangrado posparto cambia de color y de cantidad con el tiempo:
+
+- **Loquios rubra (días 0 a 3 o 4).** Rojo oscuro o vivo. Es la fase más abundante, parecida a una regla fuerte, y necesitas una compresa gruesa que cambias cada pocas horas. Pueden salir coágulos pequeños, menores que una moneda.
+- **Loquios serosos (aproximadamente del día 4 al 11).** Rosados o marrones, más ligeros, finos y acuosos. El flujo es moderado y va disminuyendo.
+- **Loquios alba (aproximadamente del día 12 a la semana 6).** Blancos amarillentos o color crema. El flujo es ligero, a veces solo manchado, y suele bastar un salvaslip.
+- **Restos ligeros (hasta las 8 semanas).** Algunas personas siguen teniendo un manchado muy ligero hasta las 8 semanas.
+
+Estas fases son orientativas. Cada cuerpo es distinto, y que tu sangrado no siga exactamente la tabla no significa que algo vaya mal.
+
+## Cuánto dura el sangrado posparto
+
+Los loquios suelen durar hasta unas seis semanas después del parto. Algunas personas tienen restos ligeros hasta las ocho semanas. A lo largo de ese tiempo, el sangrado debe ir haciéndose más ligero y cambiando de color. Un sangrado que se mantiene abundante o rojo vivo necesita revisión.
+
+Es posible que el sangrado parezca irse y volver unos días, sobre todo si has hecho mucho esfuerzo o has estado mucho de pie. Si ese aumento es breve y vuelve a disminuir al descansar, suele ser normal.
+
+## Sangrado después de una cesárea
+
+Después de una cesárea también sangras por el útero, normalmente con el mismo patrón y la misma duración que tras un parto vaginal. Algunas personas notan que es algo más ligero, porque durante la cirugía se retira parte del contenido del útero. Usa compresas de maternidad y no tampones ni copa menstrual.
+
+## Qué es normal en las primeras semanas
+
+- Un sangrado abundante los primeros días, con compresa gruesa.
+- Pequeños coágulos al principio, sobre todo al levantarte tras estar tumbada o sentada.
+- Un chorrito de sangre más roja al dar el pecho, porque la lactancia hace que el útero se contraiga.
+- Un olor parecido al de la regla.
+- Calambres o "entuertos", sobre todo al dar el pecho, que suelen mejorar en pocos días.
+
+## Signos de alarma: cuándo pedir ayuda
+
+Busca atención urgente ahora, llamando a tu matrona, a la unidad de maternidad o al número de emergencias, si:
+
+- Empapas una compresa cada hora.
+- Tienes mareos, te desmayas o notas el corazón muy rápido.
+- Tienes fiebre, escalofríos o te sientes como con gripe, sobre todo con dolor en el abdomen.
+
+Llama a tu matrona o a tu médico el mismo día si:
+
+- Expulsas coágulos más grandes que una pelota de golf, o muchos coágulos.
+- El flujo huele mal.
+- El sangrado vuelve a ser rojo vivo después de haber disminuido, o aumenta poco a poco.
+
+Estos signos pueden indicar una hemorragia o una infección, y ambas se tratan mejor si se detectan pronto.
+
+## Cómo cuidarte mientras sangras
+
+Descansa cuando puedas y evita el esfuerzo intenso, porque un aumento del sangrado suele aparecer tras un día de mucha actividad. Cambia la compresa con frecuencia y lávate las manos antes y después. Bebe líquidos y come de forma equilibrada. No uses tampones ni copa menstrual hasta la revisión posparto, de las seis a las ocho semanas, porque el útero y el cuello del útero están cicatrizando y el riesgo de infección es mayor.
+
+## Qué fiabilidad tiene esta cronología
+
+La cronología se basa en los rangos habituales que dan las guías de salud para el posparto. Son ventanas típicas y no reglas. Tu sangrado puede ser más corto, más largo, más ligero o más abundante y seguir siendo normal. La herramienta no puede ver tu sangrado ni valorar tu estado, así que no sustituye a la matrona.
+
+## Qué conviene anotar
+
+- Cuántas compresas usas al día y si están empapadas.
+- El color del sangrado.
+- El tamaño de los coágulos.
+- Si notas olor, fiebre o dolor.
+- Si el sangrado aumenta después de moverte mucho.
+
+Estos datos ayudan a tu matrona o a tu médico a valorar cómo va tu recuperación.
+
+## Loquios y el regreso de la regla
+
+Los loquios no son lo mismo que la regla. Una regla verdadera puede volver a partir de las seis semanas si no das el pecho, o mucho más tarde si lo das. Si el sangrado vuelve a ser abundante y rojo vivo después de varias semanas de flujo ligero, comenta con tu profesional si es una regla o un problema.
+
+## Cuándo consultar con un profesional
+
+Habla con tu matrona o tu médico si pasas de las ocho semanas con sangrado, aunque sea ligero, si los loquios no cambian de color con el tiempo, si tienes dolor intenso en el abdomen o si algo te preocupa. En cualquier caso, acude a la revisión posparto.
+
+## Límites de esta herramienta
+
+La cronología es orientativa y no diagnostica. No puede detectar una hemorragia ni una infección. La información es general y de bienestar y no sustituye la atención de una profesional sanitaria.
+
+## Loquios por día: referencia rápida
+
+- Día 0 a 3 o 4: loquios rubra, rojos, como una regla fuerte, con coágulos pequeños.
+- Día 4 a 11: loquios serosos, rosados o marrones y más finos.
+- Día 12 hasta la semana 6: loquios alba, color crema o amarillento, con flujo ligero.
+- Semana 6 a 8: manchado muy ligero en algunas personas.
+- Más allá de las 8 semanas: conviene comentarlo con tu médico o matrona, aunque sea ligero.
+
+La duración de los loquios después de una cesárea es parecida: la mayoría de las personas los notan hasta las seis semanas. Si has tenido una cesárea y el sangrado se hace más abundante de repente, o aparece fiebre o dolor en la herida, llama a tu profesional.
+
+## Cómo hablar con tu matrona
+
+Cuando llames, es útil poder decir cuántos días han pasado desde el parto, cómo es el color y la cantidad del sangrado, si hay coágulos y de qué tamaño, y si tienes fiebre, mareos o dolor. La herramienta calcula el día posparto por ti, así que puedes tenerlo a mano. No esperes a que se te pase si te preocupa: las matronas reciben estas llamadas a diario y prefieren que consultes pronto.
+
+## Tu privacidad
+
+La fecha que escribes y los signos que marcas se quedan en tu dispositivo mientras usas la página. No se guardan, no se envían y no aparecen en la dirección de la página.`,
+    },
   },
 };

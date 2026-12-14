@@ -90,5 +90,95 @@ This tool estimates timing from dates. It cannot tell you whether you are pregna
 
 Your dates stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'cuando-hacerse-la-prueba-de-embarazo',
+      title: 'Cuándo Hacerse la Prueba de Embarazo: Calculadora',
+      h1: 'Cuándo Hacerse la Prueba de Embarazo',
+      description: 'Indica la fecha de una relación sin protección o de tu última regla para saber el día más temprano de un positivo y cuándo un negativo es fiable.',
+      intro: 'Hacerse la prueba demasiado pronto da falsos negativos. Indica la fecha de una relación sin protección, o tu última regla y la duración del ciclo, para saber cuándo hacerla.',
+      faqs: [
+        { q: '¿Cuántos días después de una relación puedo hacerme la prueba de embarazo?', a: 'Una prueba muy sensible puede dar positivo desde unos 10 días después de la relación, pero un negativo entonces no es fiable. El NHS recomienda esperar 3 semanas (21 días) tras una relación sin protección para un resultado de confianza.' },
+        { q: '¿Puedo hacerme la prueba antes del retraso?', a: 'Algunas pruebas detectan el embarazo unos días antes de la regla, pero pasan por alto muchos embarazos tempranos. Hacerla desde el primer día de retraso es más fiable.' },
+        { q: '¿Y si mis ciclos son irregulares?', a: 'Usa la duración de tu ciclo más largo reciente para calcular la fecha prevista de la regla. Si la prueba sale negativa pero la regla no llega, repítela pasados 3 a 7 días.' },
+        { q: '¿Puede fallar una prueba de embarazo?', a: 'Un falso negativo por hacerla demasiado pronto o con la orina diluida es frecuente. Un falso positivo es raro, pero puede ocurrir con algunos medicamentos, una pérdida reciente o ciertas condiciones médicas.' },
+        { q: '¿Qué hago si sale una línea muy tenue?', a: 'Repite la prueba pasados dos días con la primera orina de la mañana. Si la segunda línea se hace más intensa, es probable que estés embarazada, y conviene confirmarlo con tu médico o matrona.' },
+      ],
+      cta: 'Ava responde tus dudas sobre el embarazo temprano y guarda tus fechas en un solo lugar.',
+      article: `## Cómo funciona una prueba de embarazo
+
+Una prueba de embarazo casera busca la hCG, una hormona que tu cuerpo empieza a producir cuando el óvulo fecundado se fija en la pared del útero. Esa fijación se llama implantación y suele ocurrir entre 6 y 12 días después de la ovulación, casi siempre hacia los días 8 a 10. Solo a partir de ese momento la hCG aparece en la sangre y, un poco más tarde, en la orina. Los niveles se duplican más o menos cada dos días al principio del embarazo, y por eso una prueba negativa un día puede ser positiva unos días después.
+
+Esto explica la pregunta más habitual: cuándo hacerse la prueba de embarazo. Si la haces demasiado pronto, puede dar un falso negativo aunque estés embarazada, simplemente porque aún no hay hormona suficiente.
+
+## Qué hace la calculadora
+
+Hay dos formas de usarla, según los datos que tengas.
+
+**A partir de la fecha de una relación sin protección.** Los espermatozoides pueden sobrevivir hasta cinco días, así que la concepción puede ocurrir el mismo día o varios días después. La herramienta cuenta hacia delante en dos pasos. Unos 10 días después de la relación es lo más pronto en que una prueba muy sensible podría dar positivo, y un negativo antes de esa fecha no significa nada. Unos 21 días después, es decir, tres semanas, es la fecha en que un resultado negativo ya es fiable, siguiendo el consejo del sistema de salud británico (NHS).
+
+**A partir de tu última regla y la duración de tu ciclo.** La ovulación suele ocurrir unos 14 días antes de la siguiente regla. La herramienta calcula la fecha prevista de tu regla y cuenta hacia atrás para estimar la ovulación. Unos 10 días después de la ovulación, aproximadamente 4 días antes de la regla, una prueba muy sensible podría detectar el embarazo. Desde el primer día de retraso, la mayoría de las pruebas caseras son fiables.
+
+En ambos casos, la herramienta también te da una ventana para repetir la prueba. Si la primera sale negativa pero tu regla sigue sin llegar, repítela entre 3 y 7 días después de la fecha fiable. Te dice si hoy es demasiado pronto, si es pronto pero posible, o si un negativo ya es fiable.
+
+## Ejemplo práctico
+
+Supón que tu última regla empezó el 1 de marzo, que tu ciclo suele ser de 28 días y que hoy es 20 de marzo. La regla se espera para el 29 de marzo. La ovulación se estima hacia el 15 de marzo, así que lo más pronto en que una prueba sensible podría dar positivo es el 25 de marzo, y un negativo el 20 de marzo todavía no significa nada. El día fiable es el 29 de marzo. Si te haces la prueba el 29 y sale negativa pero la regla no llega, la ventana para repetirla va del 1 al 5 de abril.
+
+Con el método basado en la relación, imagina que fue el 10 de marzo. La herramienta marca el 20 de marzo como la fecha más temprana de un posible positivo y el 31 de marzo como el día en que un negativo se vuelve fiable. Un negativo el 24 de marzo es esperanzador, pero no definitivo.
+
+## Ciclos irregulares
+
+Si tus ciclos varían, puede que no sepas cuándo te toca la regla, y una prueba hecha el día equivocado puede confundirte. Usa la duración de tu ciclo más largo reciente para calcular la fecha prevista de la regla, de forma que un ciclo largo normal no se tome por un retraso. Otra opción es usar el método basado en la fecha de la relación, que no depende de tu ciclo. La calculadora de ciclo irregular de esta web te ayuda a ver el rango de tus últimos ciclos.
+
+## Cómo conseguir el mejor resultado
+
+- Usa la primera orina de la mañana, que suele estar más concentrada.
+- Lee las instrucciones de la caja, incluido el tiempo de espera.
+- No bebas grandes cantidades de líquido antes, porque diluye la muestra.
+- No leas el resultado después del tiempo indicado, porque una línea de evaporación puede parecer un positivo débil.
+- Comprueba la fecha de caducidad.
+- Si el resultado es dudoso o la línea es muy tenue, repite la prueba pasados dos días en lugar de adivinar.
+
+## Síntomas tempranos
+
+Mucha gente se hace la prueba porque nota cambios en el cuerpo. Los síntomas del embarazo temprano pueden incluir retraso de la regla, pechos sensibles o hinchados, cansancio, náuseas, ganas de orinar con más frecuencia, sabor metálico, calambres leves y cambios de humor. Ninguno de ellos demuestra el embarazo, porque los mismos síntomas pueden aparecer antes de la regla, con estrés o con una enfermedad. Y al revés: algunas personas no notan nada en las primeras semanas.
+
+Alrededor de la implantación pueden aparecer calambres leves y un poco de manchado, aunque muchas personas no notan ninguna de las dos cosas. Si tienes un manchado ligero y no sabes si es la implantación o la regla, el cuestionario de sangrado de implantación de esta web puede ayudarte a describir el patrón.
+
+Mientras esperas, es sensato evitar el alcohol y el tabaco, comer de forma equilibrada y consultar con un farmacéutico antes de tomar medicamentos nuevos si existe la posibilidad de que estés embarazada. Esperar a una prueba fiable no te perjudica.
+
+## Qué puede hacer que una prueba falle
+
+- Hacerla demasiado pronto, que es la causa más habitual de un falso negativo.
+- Diluir la orina con mucho líquido.
+- No respetar el tiempo de lectura.
+- Usar una prueba caducada o defectuosa.
+- Tener ovulación tardía en ese ciclo, de modo que la implantación y la hCG llegan más tarde de lo que calculas.
+- Un falso positivo es raro, pero puede ocurrir con algunos medicamentos de fertilidad que contienen hCG, tras una pérdida de embarazo reciente o con algunas condiciones médicas.
+
+## Después de un positivo
+
+Un resultado positivo casi siempre es correcto. Pide cita con tu médico o matrona para confirmarlo y empezar el control del embarazo. Mientras tanto, empieza con ácido fólico si no lo tomabas, evita el alcohol y el tabaco, y consulta antes de tomar cualquier medicamento. Si el resultado te sorprende o te preocupa, es normal sentir muchas emociones a la vez, y hablarlo con alguien de confianza o con un profesional puede ayudarte.
+
+## Errores y mitos frecuentes
+
+- Hacerse la prueba el día después de la relación. Es demasiado pronto para cualquier prueba.
+- Creer que una línea muy tenue siempre es una evaporación. A veces es un embarazo muy temprano, y repetirla dos días después lo aclara.
+- Pensar que un negativo a los pocos días del retraso descarta el embarazo sin más. Si la regla no llega, repite la prueba.
+- Fiarse de los síntomas en lugar de la prueba.
+- Comprar una prueba que dice detectar el embarazo "5 días antes" y tomarla como definitiva. Detectan menos embarazos tan pronto.
+
+## Cuándo buscar ayuda urgente
+
+Acude a urgencias si tienes dolor intenso en un lado del abdomen, sangrado abundante, desmayos o mareos intensos, sobre todo con una prueba positiva o un posible embarazo, porque puede tratarse de un embarazo ectópico, que necesita atención inmediata. Consulta con tu médico si tu regla se retrasa más de una o dos semanas con pruebas negativas.
+
+## Límites de esta herramienta
+
+La calculadora estima fechas a partir de patrones habituales. No confirma un embarazo ni lo descarta. Tu ovulación puede ocurrir en otro día, y por eso solo una prueba o un análisis de sangre dan una respuesta. La información es general y de bienestar, no un consejo médico.
+
+## Tu privacidad
+
+Las fechas que escribes se quedan en tu dispositivo mientras usas la página. No se guardan, no se envían y no aparecen en la dirección de la página.`,
+    },
   },
 };

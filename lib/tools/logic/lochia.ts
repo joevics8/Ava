@@ -74,13 +74,26 @@ export function buildTimeline(delivery: Date, type: DeliveryType, today: Date): 
   return { day, weeks: Math.floor(day / 7), stage, current, windows, typicalEnd: addDays(delivery, TYPICAL_END_DAY), longestTypicalEnd: addDays(delivery, LONGEST_TYPICAL_DAY), flowNote, headline };
 }
 
+export type ColourNoteKey = 'red-week' | 'red-late' | 'yellow-early';
+
+/** Which colour note applies, if any. Kept separate so the UI can word it in any language. */
+export function colourCheckKey(day: number, colour: Colour): ColourNoteKey | null {
+  if (colour === 'red' && day >= 7) return 'red-week';
+  if (colour === 'red' && day >= 4) return 'red-late';
+  if (colour === 'yellow' && day < 4) return 'yellow-early';
+  return null;
+}
+
+const COLOUR_NOTES: Record<ColourNoteKey, string> = {
+  'red-week': 'Red bleeding after the first week is worth mentioning to your midwife or doctor the same day or next. It can mean the womb is healing slowly or there is an infection.',
+  'red-late': 'Bright red blood after day 4 is a little later than usual. Rest, and call your midwife if it is not easing or is getting heavier.',
+  'yellow-early': 'Yellowish discharge this early is unusual. Mention it to your midwife.',
+};
+
 /** Optional check of what she is seeing now against the usual pattern. */
 export function colourCheck(day: number, colour: Colour): string | null {
-  if (colour === 'unsure') return null;
-  if (colour === 'red' && day >= 7) return 'Red bleeding after the first week is worth mentioning to your midwife or doctor the same day or next. It can mean the womb is healing slowly or there is an infection.';
-  if (colour === 'red' && day >= 4) return 'Bright red blood after day 4 is a little later than usual. Rest, and call your midwife if it is not easing or is getting heavier.';
-  if (colour === 'yellow' && day < 4) return 'Yellowish discharge this early is unusual. Mention it to your midwife.';
-  return null;
+  const k = colourCheckKey(day, colour);
+  return k ? COLOUR_NOTES[k] : null;
 }
 
 export type Level = 'none' | 'call' | 'urgent';
