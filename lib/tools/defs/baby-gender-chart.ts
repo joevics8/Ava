@@ -100,5 +100,99 @@ Share it with friends, compare it with your mother's guess, and enjoy the surpri
 
 Your birth date and dates are used only in your browser to work out the result. Nothing is saved or sent anywhere.`,
     },
+    es: {
+      slug: 'calendario-chino-sexo-del-bebe',
+      title: 'Calendario Chino: Predictor del Sexo del Bebé',
+      h1: 'Calendario Chino del Sexo del Bebé',
+      description: 'Introduce tu fecha de nacimiento y la de concepción para ver qué predice el calendario chino, un juego popular y no un método médico. Gratis y privado.',
+      intro: 'El calendario chino usa tu edad lunar y el mes lunar de la concepción para adivinar si será niño o niña. Es un juego: acierta tanto como lanzar una moneda.',
+      faqs: [
+        { q: '¿Cómo funciona el calendario chino del embarazo?', a: 'Se suman tu edad lunar en la concepción y el mes lunar de la concepción. Si el resultado es par, dice niña, y si es impar, niño.' },
+        { q: '¿Es fiable el predictor chino del sexo del bebé?', a: 'No. Comparado con nacimientos reales acierta más o menos la mitad de las veces, igual que lanzar una moneda. Solo un análisis de sangre prenatal o una ecografía pueden indicar el sexo.' },
+        { q: '¿Cómo puedo saber de verdad el sexo de mi bebé?', a: 'Con un análisis de sangre prenatal desde las 10 semanas aproximadamente o con la ecografía morfológica entre las semanas 18 y 22. Pregunta a tu profesional qué grado de certeza tiene.' },
+        { q: '¿Qué fecha introduzco si no sé cuándo concebí?', a: 'Usa el primer día de tu última regla: la herramienta suma 14 días para estimar la concepción. Con ciclos más largos o más cortos la fecha puede desplazarse unos días.' },
+        { q: '¿Por qué usa la edad lunar?', a: 'Porque el calendario tradicional chino cuenta la edad desde el nacimiento como un año y suma uno con cada Año Nuevo lunar, así que suele ser uno o dos años mayor que tu edad habitual.' },
+      ],
+      cta: 'Ava te acompaña durante el embarazo y responde tus preguntas cuando las tengas.',
+      article: `## Qué es el calendario chino del sexo del bebé
+
+El calendario chino, también llamado tabla china del embarazo o predictor chino del sexo, es una tradición popular que dice predecir si tendrás un niño o una niña. Se basa en dos datos: tu edad lunar en el momento de la concepción y el mes lunar en que concebiste. Esta calculadora aplica esa regla por ti. Es un juego, y no un método médico.
+
+## Cómo funciona el calendario
+
+La regla tradicional es sencilla. Se suman la edad lunar de la madre en la concepción y el mes lunar de la concepción. Si el resultado es par, el calendario dice niña, y si es impar, niño.
+
+La herramienta calcula por ti la edad lunar y el mes lunar a partir de tu fecha de nacimiento y de la fecha de concepción. Verás el resultado y una tabla con los próximos doce meses lunares, para que veas cómo cambia la predicción de un mes a otro.
+
+## Cómo encontrar tu fecha de concepción
+
+La concepción ocurre normalmente unos catorce días después del primer día de la última regla, si tu ciclo es de 28 días. Si no sabes cuándo concebiste, puedes introducir la fecha de tu última regla y la herramienta sumará catorce días para estimarla. Si tu ciclo es más largo o más corto, la fecha puede desplazarse varios días. También puedes partir de la fecha probable de parto y restar 266 días.
+
+Cuando buscas un predictor del sexo del bebé por fecha de la última regla, conviene saber que el calendario chino necesita la fecha de concepción y tu edad, y no la fecha de la regla directamente. Por eso la herramienta estima primero la concepción.
+
+## Una nota sobre los meses bisiestos
+
+El calendario lunar chino añade un mes extra, llamado mes bisiesto, unas siete veces cada diecinueve años para alinearse con el año solar. Si tu concepción cayó en uno de esos meses, las tablas lo tratan de formas distintas y el resultado es aún menos fiable de lo habitual. La herramienta te avisa cuando ocurre.
+
+## ¿Es fiable el calendario chino?
+
+No. Cuando se comprueba con nacimientos reales, el calendario acierta más o menos la mitad de las veces, igual que lanzar una moneda. Que a algunas personas les acierte es pura casualidad, y que a otras les falle también. Puede resultar entretenido, pero no debe usarse para tomar decisiones.
+
+Lo que determina el sexo del bebé es el cromosoma que aporta el espermatozoide: si lleva un X, será una niña, y si lleva un Y, será un niño. Ni la edad de la madre, ni el mes ni la luna influyen en eso.
+
+## Cómo saber de verdad el sexo de tu bebé
+
+Hay formas fiables de averiguarlo:
+
+- Un análisis de sangre prenatal no invasivo, que puede indicar el sexo desde las 10 semanas aproximadamente, normalmente cuando se hace para detectar condiciones cromosómicas.
+- La ecografía morfológica, entre las semanas 18 y 22, en la que a menudo se ve el sexo.
+- Pruebas invasivas, como la amniocentesis, que se hacen por razones médicas y no solo para saber el sexo.
+
+Incluso la ecografía puede equivocarse si el bebé no está bien colocado, así que pregunta siempre a tu profesional cuál es su grado de certeza.
+
+## Un ejemplo
+
+Supón que tienes una edad lunar de 28 años en la concepción y que el mes lunar es el 5. La suma es 33, que es impar, así que el calendario diría niño. Si el mes lunar fuera el 6, la suma sería 34, par, y diría niña. La edad lunar cuenta desde el nacimiento como un año, por eso suele ser uno o dos años mayor que tu edad habitual.
+
+## Por qué la gente disfruta con ella
+
+Esperar un bebé tiene mucho de ilusión y de curiosidad. Jugar con el calendario chino, los antojos o la forma de la barriga forma parte de la conversación con la familia. No hay nada malo en ello mientras se tome como un juego.
+
+## Errores y mitos frecuentes
+
+- Pensar que el calendario predice el sexo de verdad. Acierta la mitad de las veces.
+- Creer que los antojos de dulce o de salado, o llevar la barriga alta o baja, indican el sexo del bebé. No lo indican.
+- Mezclar la edad habitual con la edad lunar.
+- Introducir la fecha de la última regla como si fuera la de la concepción.
+- Tomar decisiones importantes a partir del resultado.
+
+## Cuándo hablar con una matrona o un médico
+
+Si tienes dudas sobre tu embarazo, o si quieres saber el sexo de tu bebé con seguridad, habla con tu matrona o con tu médico. Busca atención urgente si tienes sangrado abundante, dolor intenso en el abdomen, fiebre alta o notas que el bebé se mueve mucho menos de lo habitual.
+
+## Cómo usar el resultado con sentido común
+
+Toma el resultado con humor. Si te sale niña y esperas un niño, o al revés, no pasa nada: la predicción no significa nada médico. Lo importante es acudir a los controles prenatales y cuidar tu salud.
+
+## La edad lunar, explicada
+
+En el cómputo tradicional chino, una persona nace con un año de edad y suma un año más con cada Año Nuevo lunar. Por eso la edad lunar suele ser uno o dos años mayor que la edad en años cumplidos. En la tabla se usa la edad que tenías en el momento de la concepción, y no la de hoy. La herramienta lo calcula por ti a partir de tu fecha de nacimiento, así que no tienes que hacer cuentas.
+
+## Cómo leer la tabla de los próximos meses
+
+Debajo del resultado verás doce meses lunares seguidos, con las fechas de inicio y fin de cada uno, el número de mes, tu edad lunar y la predicción. Es una forma sencilla de ver que la predicción cambia con el mes y con la edad, lo que ya muestra que no hay ninguna lógica biológica detrás: un mes dice niño, el siguiente niña. Algunas personas la usan para planificar. No hay ninguna base científica para hacerlo, y planificar el sexo del bebé por este método no funciona.
+
+## Si quieres influir en el sexo del bebé
+
+No existe un método casero fiable para elegir el sexo. Ni la posición, ni la dieta, ni el momento de la relación lo determinan, aunque circulan muchos mitos. Solo algunas técnicas médicas especializadas, usadas por razones sanitarias concretas, permiten seleccionarlo, y se hacen bajo supervisión profesional.
+
+## Sobre la tradición
+
+Se cuenta que el calendario se conservaba en un palacio de la antigua China, y existen muchas versiones sobre su origen, ninguna demostrada. Lo que sí sabemos es que se ha difundido por todo el mundo como una curiosidad. Conviene recordar que una tradición larga no la convierte en un método fiable.
+
+## Tu privacidad
+
+Las fechas que escribes se quedan en tu dispositivo mientras usas la página. No se guardan, no se envían y no aparecen en la dirección de la página.`,
+    },
   },
 };

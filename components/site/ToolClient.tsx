@@ -5,6 +5,7 @@ import { Lang } from '@/lib/site';
 import { ui } from '@/lib/ui-strings';
 import type { ToolId } from '@/lib/tools/registry';
 import { TOOL_UI } from '@/components/tools';
+import { ToolLangContext } from '@/components/tools/ui';
 import {
   addDays, forecastDueDate, forecastOvulation, forecastPeriods, parseDate, validCycleLength, validPeriodLength,
 } from '@/lib/tools/calculators';
@@ -20,7 +21,7 @@ const input = 'h-12 w-full rounded-xl border border-input bg-white px-3 text-bas
 
 export function ToolClient({ toolId, lang }: { toolId: ToolId; lang: Lang }) {
   const Custom = TOOL_UI[toolId];
-  if (Custom) return <Custom />;
+  if (Custom) return <ToolLangContext.Provider value={lang === 'es' ? 'es' : 'en'}><Custom /></ToolLangContext.Provider>;
   return <CycleTool toolId={toolId} lang={lang} />;
 }
 

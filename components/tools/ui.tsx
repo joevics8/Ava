@@ -1,7 +1,16 @@
 'use client';
 // Shared building blocks for every tool UI. Inputs live in component state only:
 // never in the URL, never sent to a server, never logged (CLAUDE.md privacy rule).
-import { useId } from 'react';
+import { createContext, useContext, useId } from 'react';
+
+/** Language of the page the tool is on. Provided by ToolClient. */
+export const ToolLangContext = createContext<'en' | 'es'>('en');
+export function useLang(): 'en' | 'es' { return useContext(ToolLangContext); }
+/** Pick the string for the page language: t(en, es). */
+export function useT(): (en: string, es: string) => string {
+  const lang = useLang();
+  return (en, es) => (lang === 'es' ? es : en);
+}
 
 export const inputCls = 'h-12 w-full rounded-xl border border-input bg-white px-3 text-base text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30';
 
@@ -78,19 +87,22 @@ export function Notice({ tone = 'info', title, children }: { tone?: 'info' | 'ca
 
 export const PRIVACY = 'Private: calculated in your browser, nothing is saved.';
 export const NOT_MEDICAL = 'General information, not medical advice or a diagnosis. Talk to a clinician about your own situation.';
+export const PRIVACY_ES = 'Privado: se calcula en tu navegador y no se guarda nada.';
+export const NOT_MEDICAL_ES = 'Información general, no es un consejo médico ni un diagnóstico. Consulta con un profesional sanitario sobre tu caso.';
 
 /** Wrapper: form + result + privacy line. */
 export function ToolShell({ onSubmit, children, result, error }: { onSubmit: () => void; children: React.ReactNode; result?: React.ReactNode; error?: string }) {
+  const t = useT();
   return (
     <Card>
       <form onSubmit={e => { e.preventDefault(); onSubmit(); }} className="space-y-4" noValidate>{children}</form>
       <ErrorText>{error}</ErrorText>
       <Result>{result}</Result>
-      <p className="mt-4 text-sm text-muted-ink">{PRIVACY} {NOT_MEDICAL}</p>
+      <p className="mt-4 text-sm text-muted-ink">{t(PRIVACY, PRIVACY_ES)} {t(NOT_MEDICAL, NOT_MEDICAL_ES)}</p>
     </Card>
   );
 }
 
-export function fmtDate(d: Date): string {
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export function fmtDate(d: Date, lang: 'en' | 'es' = 'en'): string {
+  return d.toLocaleDateString(lang === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }

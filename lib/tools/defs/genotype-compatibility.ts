@@ -105,5 +105,97 @@ The tool covers the A, S and C genes only. Other inherited conditions, such as b
 
 The genotypes you choose stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'calculadora-de-compatibilidad-de-genotipos',
+      title: 'Compatibilidad de Genotipos: AA, AS, SS y AC',
+      h1: 'Calculadora de Compatibilidad de Genotipos',
+      description: 'Elige el genotipo de cada persona (AA, AS, AC, SS) y mira la probabilidad de anemia falciforme en cada hijo. Gratis, privada y sin registro.',
+      intro: 'Elige el genotipo de hemoglobina de cada persona para ver qué genotipos podría tener un hijo y con qué probabilidad. Es información general, no un diagnóstico.',
+      faqs: [
+        { q: '¿Qué significa que las dos personas sean AS?', a: 'Que cada embarazo tiene un 25 % de probabilidad de anemia falciforme (SS), un 50 % de que el hijo sea portador (AS) y un 25 % de que sea AA. Es la misma probabilidad en cada embarazo.' },
+        { q: '¿Puede una pareja AA y AS tener un hijo con anemia falciforme?', a: 'No. La persona AA solo transmite el gen A, así que ningún hijo puede tener SS. Alrededor de la mitad de los hijos serán AS, portadores.' },
+        { q: '¿Tener el rasgo AS es lo mismo que tener anemia falciforme?', a: 'No. Quien es AS suele estar sano y no tiene síntomas. La enfermedad aparece cuando se heredan dos genes alterados, por ejemplo SS o SC.' },
+        { q: '¿Cómo puedo saber mi genotipo?', a: 'Con un análisis de sangre llamado electroforesis de hemoglobina, que pide un médico. No se deduce del grupo sanguíneo.' },
+        { q: '¿Cuáles son los genotipos compatibles?', a: 'Las combinaciones sin probabilidad de enfermedad falciforme son AA con AA, AA con AS y AA con AC. Compatible no es un veredicto médico: muchas parejas AS y AS tienen familias sanas, y un asesor genético puede explicar las opciones.' },
+      ],
+      cta: 'Ava puede ayudarte a resolver dudas sobre el embarazo y a preparar las preguntas para tu médico.',
+      article: `## Qué es el genotipo y por qué importa
+
+El genotipo de la hemoglobina indica qué tipos de hemoglobina lleva una persona. La mayoría tiene el tipo AA y la hemoglobina normal. Algunas personas heredan un gen distinto, el S (falciforme) o el C, de uno de sus progenitores. Quien tiene un solo gen S, es decir, el genotipo AS, es portadora del rasgo drepanocítico y normalmente está sana. Quien hereda dos genes S, o un S y un C, puede tener una enfermedad: anemia falciforme (SS) o enfermedad HbSC.
+
+Esta calculadora de compatibilidad de genotipos muestra, para cada embarazo de una pareja, qué probabilidad hay de que el hijo o la hija tenga cada genotipo. Elige el genotipo de cada persona y pulsa el botón. Es una herramienta informativa, no un diagnóstico.
+
+## Cómo funciona la calculadora
+
+Cada progenitor transmite a su hijo uno de sus dos genes de hemoglobina, al azar. La herramienta combina las posibilidades de ambos y calcula los porcentajes de cada resultado. Por ejemplo, una persona AS puede transmitir el gen A o el gen S, cada uno con un 50 % de probabilidad.
+
+Los porcentajes se aplican a cada embarazo por separado. Que un hijo tenga un genotipo concreto no cambia la probabilidad del siguiente, como al lanzar una moneda.
+
+## Ejemplos prácticos
+
+Si ambas personas son AS, cada embarazo tiene un 25 % de probabilidad de AA, un 50 % de AS y un 25 % de SS. Es decir, uno de cada cuatro embarazos podría dar lugar a un hijo con anemia falciforme.
+
+Si una persona es AA y la otra AS, no hay probabilidad de anemia falciforme. Cada hijo tiene un 50 % de ser AA y un 50 % de ser AS, es decir, portador.
+
+Si una persona es AS y la otra SS, cada embarazo tiene un 50 % de probabilidad de AS y un 50 % de SS.
+
+## Combinaciones frecuentes y qué significan
+
+- AA con AA: ningún hijo tendrá el rasgo ni la enfermedad.
+- AA con AS: ningún hijo tendrá la enfermedad, y alrededor de la mitad serán portadores del rasgo.
+- AA con SS: todos los hijos serán AS, portadores, y ninguno tendrá la enfermedad.
+- AS con AS: en cada embarazo, un 25 % de probabilidad de SS.
+- AS con SS: en cada embarazo, un 50 % de probabilidad de SS.
+- SS con SS: todos los hijos serán SS.
+- AS con AC: en cada embarazo, un 25 % de probabilidad de SC, una forma de enfermedad falciforme.
+
+Cuando hablamos de genotipos compatibles, lo que se quiere decir es que la pareja no tiene probabilidad de tener un hijo con enfermedad falciforme. La palabra compatible no es un veredicto médico, y muchas parejas con AS y AS tienen familias sanas. La calculadora te ayuda a entender el riesgo para tomar decisiones informadas.
+
+## Qué puede cambiar el resultado
+
+La herramienta solo considera los genes A, S y C. Otras condiciones hereditarias, como la betatalasemia, pueden combinarse con estos genes y cambiar el cuadro clínico. Además, el genotipo que conoces debe haberse confirmado con una prueba de laboratorio, normalmente una electroforesis de hemoglobina. Un resultado dado de memoria, o por la familia, puede no ser exacto.
+
+## Cómo saber tu genotipo
+
+La forma de saber tu genotipo es con un análisis de sangre llamado electroforesis de hemoglobina. Lo pide un médico y se hace en un laboratorio. No se deduce del grupo sanguíneo ni de cómo te encuentras. Muchas personas portadoras del rasgo no han tenido nunca síntomas. Si no conoces tu genotipo y estás planeando tener hijos, pregunta en tu centro de salud.
+
+## Errores y mitos frecuentes
+
+- Pensar que el rasgo AS es una enfermedad. Por lo general, las personas AS no tienen síntomas.
+- Creer que los genotipos incompatibles impiden tener hijos. No afectan a la fertilidad, solo a la probabilidad de que un hijo tenga la enfermedad.
+- Pensar que el grupo sanguíneo y el genotipo son lo mismo. Son pruebas distintas.
+- Dar por hecho que, si ya tienes un hijo sano, el siguiente también lo estará. Cada embarazo es independiente.
+- Usar la calculadora en lugar de una prueba de laboratorio.
+
+## Qué pueden hacer las parejas con el resultado
+
+Si el resultado muestra un riesgo, hay varias opciones y ninguna es obligatoria. Muchas parejas hablan con un asesor genético para entender el riesgo con calma. Existen pruebas prenatales, como la biopsia de vellosidades coriales o la amniocentesis, que permiten saber si un embarazo concreto está afectado. En algunos países también se ofrece el diagnóstico genético preimplantacional junto con la fecundación in vitro. Algunas parejas deciden seguir adelante con el embarazo con el apoyo de un equipo especializado, y otras buscan otras opciones, como la adopción. Es una decisión personal que corresponde a la pareja.
+
+Si ya tienes un hijo con anemia falciforme, el seguimiento especializado mejora la calidad de vida: vacunas, antibióticos preventivos en los primeros años, buena hidratación y vigilancia médica regular.
+
+## Cuándo hablar con un profesional
+
+Habla con tu médico o con un asesor genético si tu pareja y tú tenéis riesgo de transmitir una enfermedad falciforme, si estáis planeando un embarazo, si no conocéis vuestro genotipo o si hay antecedentes familiares. Busca atención urgente si una persona con anemia falciforme tiene fiebre, dolor intenso, dificultad para respirar o debilidad repentina.
+
+## Límites de esta herramienta
+
+La calculadora trabaja con probabilidades y solo con los genes A, S y C. No sustituye una prueba de laboratorio ni el consejo de un profesional. La información es general y de bienestar, no un diagnóstico.
+
+## Los genotipos AC, SC y CC
+
+Además del gen S existe el gen C, que produce otra hemoglobina variante. Una persona AC es portadora del rasgo de hemoglobina C y normalmente no tiene síntomas. La enfermedad por hemoglobina C (CC) suele ser leve y puede causar un poco de anemia. Una persona SC tiene una forma de enfermedad falciforme, la enfermedad HbSC, que puede ser más leve que la SS pero que también necesita seguimiento médico. Para una pareja formada por AS y AC, el riesgo está en que el hijo reciba un S de un progenitor y un C del otro, y ese resultado tiene un 25 % de probabilidad en cada embarazo.
+
+## Vivir con el rasgo AS
+
+Tener el rasgo AS es muy común en muchas regiones del mundo, en particular en África, el Mediterráneo, Oriente Medio, la India y entre las personas de ascendencia africana en América. Quien lo tiene suele hacer una vida completamente normal. En situaciones extremas, como un esfuerzo físico muy intenso en un calor fuerte o a gran altitud, puede ser conveniente beber mucho y tomarse las cosas con calma. Si tienes dudas sobre tu caso, pregunta a tu médico.
+
+## Cómo hablar del resultado en pareja
+
+Conocer el riesgo no tiene por qué ser una fuente de tensión. Una conversación tranquila, mejor con ayuda de un profesional, sirve para entender qué significa cada resultado y cuáles son las opciones. Tener el rasgo no es culpa de nadie, y ninguna de las dos personas es responsable de lo que transmite.
+
+## Tu privacidad
+
+Los genotipos que eliges se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

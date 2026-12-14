@@ -122,5 +122,112 @@ This tool converts dates only. It does not estimate a due date from a scan, it d
 
 The dates you enter stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'calculadora-de-semanas-a-meses-de-embarazo',
+      title: 'Calculadora de Semanas a Meses de Embarazo',
+      h1: 'Calculadora de Semanas a Meses de Embarazo',
+      description: 'Convierte las semanas de embarazo a meses. Indica tus semanas o la fecha de tu última regla y verás tu mes, tu trimestre y cuánto falta para el parto.',
+      intro: 'El embarazo se cuenta en semanas, pero casi todo el mundo piensa en meses. Indica tus semanas, o la fecha de tu última regla, para ver en qué punto estás.',
+      faqs: [
+        { q: '¿Cuántos meses son 20 semanas de embarazo?', a: '20 semanas son unos 4 meses y 3 semanas, así que estás en el quinto mes. Es el punto medio de un embarazo de 40 semanas.' },
+        { q: '¿Por qué el embarazo dura nueve meses si son 40 semanas?', a: 'Un mes del calendario tiene de media unas 4,35 semanas. Cuarenta semanas entre 4,35 dan 9,2, es decir, nueve meses y una semana aproximadamente. Si cuentas en bloques de cuatro semanas, salen diez, y por eso a veces parece que son diez meses.' },
+        { q: '¿Cuántas semanas tiene cada trimestre?', a: 'El primer trimestre va de la semana 1 al final de la semana 12, el segundo de la semana 13 a la 26 y el tercero desde la semana 27 hasta el parto.' },
+        { q: '¿En qué mes estoy a las 36 semanas?', a: '36 semanas son 8 meses y 1 semana, así que estás en el noveno mes. Un bebé nacido a partir de las 37 semanas se considera a término.' },
+        { q: '¿Cuántos meses son 39 semanas y 30 semanas?', a: '39 semanas son unos 9 meses, justo antes del término completo, y 30 semanas son unos 6,9 meses, casi 7 meses.' },
+      ],
+      cta: 'Ava guarda las fechas de tu embarazo en un solo lugar y responde tus dudas semana a semana.',
+      article: `## Semanas o meses
+
+Los médicos y las matronas cuentan el embarazo en semanas, empezando por el primer día de la última regla. Un embarazo a término dura 40 semanas, es decir, 280 días. Las amistades, la familia y el trabajo, en cambio, suelen preguntar de cuántos meses estás. Esta calculadora de semanas a meses de embarazo hace la conversión por ti. Puedes escribir directamente tus semanas y días, o indicar el primer día de tu última regla y dejar que la herramienta calcule las semanas a partir de la fecha de hoy.
+
+Verás cuántos meses has cumplido, cuántas semanas sobran, en qué mes estás, en qué trimestre te encuentras y cuánto falta para las 40 semanas.
+
+## Por qué 40 semanas son nueve meses y una semana
+
+Un mes del calendario no equivale exactamente a cuatro semanas. Los meses tienen entre 28 y 31 días y, de media, unos 30,4 días, o sea, unas 4,35 semanas. Para pasar de semanas a meses, la herramienta cuenta los días de embarazo y los divide entre 30,4. A las 40 semanas, que son 280 días, sale alrededor de 9,2 meses: nueve meses y aproximadamente una semana.
+
+Mucha gente dice que el embarazo dura nueve meses, y es más o menos cierto. La razón por la que a veces parece que dura diez es que, si se cuenta en bloques de cuatro semanas, 40 semanas son diez bloques. Ninguna de las dos cuentas es errónea: simplemente usan unidades distintas.
+
+Hay otro detalle importante. El embarazo se data desde el primer día de la última regla, unas dos semanas antes de la concepción. Por eso, cuando estás de cuatro semanas, acabas de tener el primer retraso y el bebé tiene unas dos semanas desde la concepción. El recuento en semanas siempre va dos semanas por delante de la edad real del bebé.
+
+## Cómo funciona la calculadora
+
+La herramienta convierte tus datos en un número total de días. Después:
+
+1. Divide entre 30,4 para obtener los meses exactos.
+2. Toma los meses completos y convierte lo que sobra en semanas.
+3. Suma uno para saber en qué mes estás, hasta el mes 9.
+4. Determina el trimestre: el primero llega hasta el final de la semana 12, el segundo va de la semana 13 a la 26 y el tercero desde la semana 27 hasta el parto.
+5. Cuenta las semanas y los días que faltan para las 40 semanas.
+6. Te avisa si has llegado a las 40 semanas y de nuevo si llegas a las 42 o más.
+
+## Ejemplos prácticos
+
+Supón que estás de 20 semanas y 0 días. Son 140 días. Divididos entre 30,4 dan unos 4,6 meses: has cumplido 4 meses y sobran unas dos semanas y media, y estás en el quinto mes. Te encuentras en el segundo trimestre y te quedan 20 semanas. Es el punto medio del embarazo.
+
+Otro ejemplo: 36 semanas y 0 días son 252 días, es decir, unos 8,3 meses. Has cumplido 8 meses y algo más de una semana, estás en el noveno mes, en el tercer trimestre, y te faltan 4 semanas.
+
+## Conversiones más buscadas
+
+Estas son las equivalencias que más se consultan, calculadas con el mismo método (días entre 30,4):
+
+- 12 semanas: unos 2,8 meses, casi 3 meses.
+- 20 semanas: unos 4,6 meses, o 140 días.
+- 24 semanas: unos 5,5 meses.
+- 28 semanas: unos 6,4 meses, es decir, 6 meses y 2 semanas.
+- 30 semanas: unos 6,9 meses, casi 7 meses.
+- 32 semanas: unos 7,4 meses.
+- 36 semanas: unos 8,3 meses.
+- 39 semanas: unos 9 meses, justo antes del término completo.
+- 40 semanas: unos 9,2 meses, es decir, 9 meses y 1 semana.
+
+Si solo conoces los días, divídelos entre 7 para obtener las semanas. Por ejemplo, 140 días de embarazo son exactamente 20 semanas. Si conoces tu fecha probable de parto, puedes restar 40 semanas para encontrar la fecha de inicio.
+
+## Guía rápida
+
+- Semanas 1 a 4: mes 1
+- Semanas 5 a 8: mes 2
+- Semanas 9 a 13: mes 3
+- Semanas 14 a 17: mes 4
+- Semanas 18 a 21: mes 5, con la semana 20 como punto medio
+- Semanas 22 a 26: mes 6
+- Semanas 27 a 30: mes 7
+- Semanas 31 a 35: mes 8
+- Semanas 36 a 40: mes 9
+
+Son aproximaciones. Cada página y cada profesional reparte las semanas de forma algo distinta, así que si tu matrona o tu médico te da otras cifras, sigue las suyas.
+
+## Los trimestres
+
+Los trimestres dividen el embarazo en tres etapas. El primero llega hasta el final de la semana 12, el segundo abarca de la semana 13 a la 26 y el tercero va de la semana 27 hasta el nacimiento. La atención se organiza a menudo en torno a ellos: análisis y ecografía temprana en el primero, ecografía morfológica a mitad del embarazo y control del crecimiento y de la posición del bebé al final. La herramienta muestra tu trimestre junto al mes.
+
+## Cómo hablar de tu embarazo con otras personas
+
+Para quienes no cuentan en semanas, decir que estás de "ocho meses" es más cómodo. Lo útil es saber que, al decir "estoy de siete meses", estás hablando de entre las semanas 27 y 30 aproximadamente. Si necesitas dar una fecha exacta, por ejemplo a tu trabajo o en una consulta, usa las semanas. Si hablas con familia o amistades, los meses bastan.
+
+## Por qué pueden cambiar tus fechas
+
+Las semanas que calculas desde tu última regla pueden diferir de las que te dé la ecografía. Es frecuente que la ecografía del primer trimestre ajuste la fecha unos días, sobre todo si tus ciclos no duran 28 días o si no recuerdas bien la fecha de tu última regla. Cuando eso ocurre, tu equipo médico adopta una fecha de referencia nueva, y ese es el dato que debes usar en adelante. La calculadora te sirve para orientarte, y tu profesional te da la fecha definitiva.
+
+## Errores y mitos frecuentes
+
+- Pensar que cada mes tiene exactamente cuatro semanas. Un mes tiene unas 4,35 semanas.
+- Creer que 40 semanas son nueve meses justos. Son nueve meses y una semana aproximadamente.
+- Contar desde el día de la relación sexual en lugar de desde la última regla.
+- Dar por hecho que estar de nueve meses significa estar a punto de dar a luz. Se considera embarazo a término desde las 37 semanas, y el parto puede ocurrir entre las semanas 37 y 42.
+- Comparar tus semanas con las de otra persona sin tener en cuenta que cada una puede datar el embarazo de forma distinta.
+
+## Cuándo hablar con un profesional
+
+Pide cita con una matrona o un médico en cuanto tengas una prueba de embarazo positiva, para confirmar las semanas y empezar el control prenatal. Busca atención urgente si tienes sangrado abundante, dolor intenso en el abdomen, fiebre alta, dolor de cabeza fuerte con alteraciones de la vista, pérdida repentina de líquido o notas que el bebé se mueve mucho menos de lo habitual. Si llegas a las 40 semanas o más, tu equipo te indicará cómo seguir.
+
+## Límites de esta herramienta
+
+La calculadora hace una conversión matemática de tus semanas a meses. No confirma el embarazo, no mide al bebé y no sustituye la atención prenatal. La información es general y de bienestar, no un consejo médico.
+
+## Tu privacidad
+
+Las semanas, los días o la fecha que escribes se quedan en tu dispositivo mientras usas la página. No se guardan, no se envían a ningún servidor y no aparecen en la dirección de la página.`,
+    },
   },
 };
