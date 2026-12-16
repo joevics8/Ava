@@ -72,6 +72,10 @@ export interface PerimenopauseInput {
   flags: FlagId[];
 }
 
+export type AgeKey = 'under-40' | '40-44' | '45-55' | 'over-55';
+export type CaveatKey = 'not-applicable' | 'contraception' | 'pregnancy-test';
+export type AdviceKey = 'urgent' | 'soon-under-40' | 'soon' | 'routine' | 'none';
+
 export type Pattern = 'low' | 'partial' | 'close' | 'menopause-reached';
 export type Urgency = 'urgent' | 'soon' | 'routine' | 'none';
 
@@ -88,6 +92,10 @@ export interface PerimenopauseResult {
   doctorAdvice: string;
   /** Extra caveats (contraception, pregnancy, age). */
   caveats: string[];
+  /** Stable keys so the UI can word the same advice in another language. */
+  ageKey: AgeKey;
+  caveatKeys: CaveatKey[];
+  adviceKey: AdviceKey;
 }
 
 export const MIN_AGE = 18;
@@ -107,6 +115,13 @@ function agePoints(age: number): number {
   if (age <= 55) return 2;
   if (age <= 60) return 1;
   return 0;
+}
+
+export function ageContextKey(age: number): AgeKey {
+  if (age < 40) return 'under-40';
+  if (age < 45) return '40-44';
+  if (age <= 55) return '45-55';
+  return 'over-55';
 }
 
 export function ageContext(age: number): string {
@@ -139,6 +154,10 @@ export function assessPerimenopause(input: PerimenopauseInput): PerimenopauseRes
   symptoms.forEach(s => fits.push(s.label.split(' (')[0]));
 
   const caveats: string[] = [];
+  const caveatKeys: CaveatKey[] = [];
+  if (periods === 'not-applicable') caveatKeys.push('not-applicable');
+  if (age < 55 && periods !== 'not-applicable') caveatKeys.push('contraception');
+  if (input.flags.includes('could-be-pregnant')) caveatKeys.push('pregnancy-test');
   if (periods === 'not-applicable') caveats.push('Hormonal contraception, a hormonal coil, a hysterectomy, pregnancy or breastfeeding can hide period changes or cause similar symptoms, so your periods are not a useful guide. A doctor can help work out what is going on.');
   if (age < 55 && periods !== 'not-applicable') caveats.push('You can still get pregnant while periods are irregular. Keep using contraception until a doctor tells you it is safe to stop (usually 2 years after your last period if you are under 50, or 1 year if you are over 50).');
   if (input.flags.includes('could-be-pregnant')) caveats.push('Take a pregnancy test before putting symptoms down to perimenopause.');
@@ -149,17 +168,21 @@ export function assessPerimenopause(input: PerimenopauseInput): PerimenopauseRes
   const under45Stopped = age >= 40 && age < 45 && (periods === 'skipping' || periods === 'stopped-under-12' || periods === 'stopped-12-plus');
 
   let urgency: Urgency = 'none';
+  let adviceKey: AdviceKey = 'none';
   let doctorAdvice = 'Nothing here suggests you need to rush. If symptoms, period changes or your mood start to worry you or affect daily life, book a routine appointment.';
   if (flagUrgent) {
     urgency = 'urgent';
+    adviceKey = 'urgent';
     doctorAdvice = 'You ticked something that needs help today. Please contact a doctor, an urgent care service or an emergency line now, or tell someone you trust. If you are in immediate danger, call your local emergency number.';
   } else if (flagSoon || underFortyConcern) {
     urgency = 'soon';
+    adviceKey = underFortyConcern && !flagSoon ? 'soon-under-40' : 'soon';
     doctorAdvice = underFortyConcern && !flagSoon
       ? 'Periods that skip or stop before 40 need a proper check. Book an appointment in the next few days or weeks rather than waiting.'
       : 'Please book an appointment with a doctor soon, rather than waiting to see how things go. These features are not explained by perimenopause alone, and most causes are treatable.';
   } else if (under45Stopped || pattern === 'partial' || pattern === 'close' || pattern === 'menopause-reached' || symptoms.length > 0) {
     urgency = 'routine';
+    adviceKey = 'routine';
     doctorAdvice = 'Consider a routine appointment, especially if symptoms disturb your sleep, mood, work or relationships. Treatments exist, including hormone therapy and options without hormones, and you do not need to wait until periods stop.';
   }
 
@@ -180,5 +203,6 @@ export function assessPerimenopause(input: PerimenopauseInput): PerimenopauseRes
     pattern, headline: headlines[pattern], summary: summaries[pattern], agePoints: ageContext(age),
     fits, notExplained: flagged.map(f => ({ id: f.id, label: f.label, why: f.why })),
     urgency, doctorAdvice, caveats,
+    ageKey: ageContextKey(age), caveatKeys, adviceKey,
   };
 }

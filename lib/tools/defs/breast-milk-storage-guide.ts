@@ -98,5 +98,104 @@ The time is simply the start time you enter plus the storage limit. It assumes y
 
 See a healthcare professional if your baby has diarrhoea, vomiting, a fever or is unusually sleepy or not feeding well after a feed from stored milk. Call a lactation consultant, midwife or health visitor if you are worried about your supply, pumping, or storage. This guide is general information, not medical advice, and does not replace advice for your baby's own situation.`,
     },
+    es: {
+      slug: 'conservar-leche-materna-guia',
+      title: 'Cuánto dura la leche materna: guía de conservación',
+      h1: 'Conservar leche materna: ¿cuánto tiempo es segura?',
+      description: '¿Cuánto dura la leche materna fuera, en la nevera o en el congelador, y tras descongelarla? Elige tu leche y dónde la guardas y obtén una hora límite.',
+      intro: 'Elige el estado de tu leche y dónde la guardas para ver cuánto tiempo es segura, con una hora límite desde que la extrajiste. Usa la cifra prudente de los CDC, el NHS, La Leche League y la Academy of Breastfeeding Medicine.',
+      faqs: [
+        { q: '¿Cuánto tiempo puede estar la leche materna fuera de la nevera?', a: 'La leche recién extraída es segura hasta 4 horas a 25 °C o menos, y alguna guía admite 6 a 8 horas. En una habitación calurosa se estropea antes, así que refrigérala cuanto antes.' },
+        { q: '¿Cuánto dura la leche materna en la nevera?', a: 'Hasta 4 días es la cifra prudente (CDC, ABM). El NHS indica hasta 5 días a 4 °C o menos, y La Leche League admite más tiempo en condiciones muy limpias. Guárdala al fondo, no en la puerta.' },
+        { q: '¿Cuánto dura la leche materna en el congelador?', a: 'Lo mejor son 6 meses (CDC, NHS, ABM) y hasta 12 meses es aceptable. La leche sigue siendo segura más tiempo, pero puede perder algo de calidad. Etiqueta cada bolsa con la fecha.' },
+        { q: '¿Cuánto dura la leche materna descongelada?', a: 'En la nevera, úsala en 24 horas desde que está del todo descongelada, no desde que se extrajo. Si ya ha llegado a temperatura ambiente, úsala en unas 2 horas.' },
+        { q: '¿Se puede volver a congelar la leche materna?', a: 'No. No vuelvas a congelar nunca leche que se haya descongelado del todo. La que aún tiene cristales de hielo puede volver al congelador, por ejemplo tras un corte de luz.' },
+        { q: '¿Qué hago con la leche que sobra de una toma?', a: 'Úsala en 1 a 2 horas desde el final de la toma (usamos 1 hora por prudencia) y luego tírala. La saliva del bebé aporta bacterias, así que no puede guardarse de nuevo.' },
+        { q: '¿Cómo sé si la leche materna se ha estropeado?', a: 'Un olor agrio o a jabón puede indicar que está estropeada. Que se separe en una capa de crema y otra acuosa es normal. Si dudas, tírala.' },
+      ],
+      cta: 'Ava, el bot de Telegram, puede recordarte cuándo usar la leche y ayudarte con tu rutina de extracción.',
+      article: `## Qué hace esta guía para conservar leche materna
+
+Elige el estado de tu leche y dónde la guardas. La guía te dice cuánto tiempo es segura y, si añades una hora, te da la hora límite para usarla o desecharla. También recoge las normas para descongelar, calentar y volver a congelar.
+
+Los cuatro estados son: recién extraída, descongelada, ya calentada y sobrante de una toma. Los cuatro lugares son: temperatura ambiente, nevera portátil con bloques de hielo congelados, nevera y congelador.
+
+## De dónde salen los tiempos
+
+Cada organización da cifras algo distintas. Hemos revisado los CDC, el NHS (que sigue a NICE), La Leche League y la Academy of Breastfeeding Medicine, y usamos el tiempo razonable más corto para cada situación. Se muestran los rangos para que veas dónde difieren las guías.
+
+## Tiempos de conservación de un vistazo
+
+| Leche | Ambiente (25 °C o menos) | Nevera portátil con hielo | Nevera | Congelador |
+|---|---|---|---|---|
+| Recién extraída | 4 horas (hasta 6 a 8 horas en algunas guías) | Hasta 24 horas | 4 días (hasta 5 días según el NHS) | 6 meses (hasta 12 es aceptable) |
+| Descongelada | Unas 2 horas | Trátala como a temperatura ambiente | 24 horas desde que está del todo descongelada | No la vuelvas a congelar |
+| Ya calentada | Unas 2 horas | Unas 2 horas | No la guardes | No la guardes |
+| Sobrante de una toma | 1 a 2 horas | 1 a 2 horas | No la guardes | No la guardes |
+
+Si te preguntas cuánto dura la leche materna en la nevera, la cifra prudente son 4 días, y el NHS admite hasta 5 días a 4 °C o menos. La leche fresca que pasa más de 4 horas a temperatura ambiente no se vuelve dañina de golpe, pero las bacterias se multiplican con el tiempo y los bebés pequeños son más vulnerables. Por eso se usa la cifra prudente.
+
+## Calor y cortes de luz
+
+Muchas guías de conservación se escribieron pensando en casas frescas. Las habitaciones de más de 25 °C, la falta de aire acondicionado o un suministro eléctrico poco fiable cambian el panorama. El calor hace que la leche se estropee antes, de modo que ninguna guía da más de las 4 horas a temperaturas cálidas. Si hace calor, usamos una cifra prudente de 2 horas. Es una precaución propia, no una cifra publicada, así que refrigera o enfría la leche en cuanto puedas.
+
+Si sufres cortes de luz con frecuencia:
+
+- Mantén cerradas las puertas de la nevera y del congelador. Según los CDC, un congelador lleno se mantiene congelado unas 48 horas y uno medio lleno, unas 24. Una nevera conserva el frío unas 4 horas.
+- Usa una bolsa o nevera portátil con bloques de hielo congelados para la leche extraída. Es segura hasta 24 horas mientras los bloques sigan congelados.
+- La leche que aún tiene cristales de hielo puede volver al congelador. La que se ha descongelado pero sigue fría debe ir a la nevera y usarse en un día, o tirarse.
+- Extrae la leche en recipientes limpios y cerrados, y llena cantidades pequeñas para desperdiciar menos si tienes que tirar alguna.
+
+## Descongelar, calentar y volver a congelar
+
+Si quieres congelar leche materna, hazlo en cantidades pequeñas y con fecha. Y al descongelarla, ten en cuenta lo siguiente:
+
+- Descongela en la nevera durante la noche, en un recipiente con agua tibia o bajo el grifo con agua tibia.
+- No uses el microondas ni el fuego: calientan de forma desigual y pueden quemar la boca del bebé.
+- Calentarla es opcional. El bebé puede tomar la leche fría o a temperatura ambiente.
+- Si la calientas, mantén el recipiente cerrado en agua tibia unos minutos y prueba unas gotas en la muñeca.
+- Mézclala con suavidad para integrar la grasa. No la agites con fuerza.
+- No vuelvas a congelar leche que se haya descongelado del todo.
+- Usa primero la leche más antigua.
+
+La leche descongelada tiene un reloj que empieza cuando está del todo descongelada, no cuando se extrajo. Es lo que más suele confundirse. Una bolsa que se congeló hace 3 meses cuenta igualmente como 24 horas una vez descongelada en la nevera.
+
+## Leche sobrante y leche calentada
+
+Cuando el bebé toma del biberón, la saliva pasa a la leche. Al terminar la toma, la leche sobrante debe usarse en 1 a 2 horas y después desecharse. Es duro cuando la leche cuesta tanto de conseguir, así que guárdala en cantidades pequeñas (60 a 120 ml) y calienta solo lo que vayas a necesitar.
+
+La leche que se ha calentado pero no se ha ofrecido puede usarse en unas 2 horas. No debe volver a la nevera ni al congelador.
+
+## Recipientes y etiquetas
+
+Usa recipientes limpios de vidrio o de plástico duro apto para alimentos, con tapa hermética, o bolsas para leche materna pensadas para congelar. Lávate las manos antes de extraer. Etiqueta cada recipiente con la fecha y la hora. Deja un poco de espacio arriba, porque la leche se expande al congelarse. Puedes añadir leche enfriada a un recipiente que ya esté en la nevera el mismo día, cuando haya alcanzado la misma temperatura.
+
+## Viajes, trabajo y guardería
+
+Si te extraes leche en el trabajo o viajas, enfríala en cuanto puedas. Una bolsa isotérmica pequeña con bloques de hielo congelados funciona bien durante el trayecto, y al llegar la leche puede pasar directamente a una nevera o a un congelador. Transporta también la leche congelada en la bolsa para que siga congelada. Si la dejas con una cuidadora o en una guardería, envíala en recipientes de una sola toma, bien etiquetados con la fecha y la hora, y pídeles que sigan las reglas de leche descongelada y sobrante que has leído arriba y que ofrezcan primero la más antigua.
+
+## En cualquier lugar donde vivas
+
+En climas cálidos, un termo o una nevera portátil con hielo de una fuente limpia puede ayudar durante un corte de luz, pero el hielo se derrite rápido en una habitación calurosa, así que revísalo a menudo. Si no tienes nevera, extrae solo lo que el bebé probablemente tomará en una toma, ofrécelo dentro del tiempo prudente indicado y desecha el resto. Lavar las manos y el material con agua limpia y jabón importa más que cualquier aparato. No guardes nunca leche en un recipiente que haya contenido algo que no sea comida o bebida.
+
+## Qué tan exacta es la hora límite
+
+La hora límite es simplemente la hora de inicio que escribes más el tiempo máximo de conservación. Supone que tu nevera está a 4 °C o menos y tu congelador a -18 °C o menos, y que la leche se extrajo con las manos y el material limpios. Si tu nevera está templada o se abre mucho, el tiempo seguro real es menor. Por ejemplo, si extraes leche a las 08:00 y la dejas en la nevera, 4 días son 96 horas, así que el límite sería las 08:00 del cuarto día siguiente. La guía no se aplica a leche de donante ni a leche para bebés prematuros o enfermos: los hospitales y los bancos de leche tienen normas más estrictas y debes seguir sus indicaciones.
+
+## Qué es normal en la leche guardada
+
+- La leche se separa en una capa cremosa y otra más fina. Mézclala con suavidad.
+- El color puede ser azulado, amarillento o ligeramente anaranjado.
+- La leche congelada puede oler un poco a jabón o a metal por la descomposición de la grasa. Suele seguir siendo segura, pero si el bebé la rechaza puedes probar con lotes más pequeños que se usen antes.
+- Un olor agrio puede indicar que está estropeada. Si dudas, tírala.
+
+## Cuándo acudir al médico
+
+Consulta con un profesional sanitario si tu bebé tiene diarrea, vómitos, fiebre, está muy somnoliento o come mal después de tomar leche guardada. Habla con una asesora de lactancia, una matrona o la enfermera pediátrica si te preocupa tu producción, la extracción o la conservación. Esta guía es información general, no consejo médico, y no sustituye las indicaciones para la situación concreta de tu bebé.
+
+## Tu privacidad
+
+Los datos que escribes se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

@@ -93,6 +93,36 @@ export const PHASE_EXPECT: Record<CyclePhase, string[]> = {
   ],
 };
 
+export const PHASE_LABEL_ES: Record<CyclePhase, string> = {
+  menstrual: 'Fase menstrual (tu regla)',
+  follicular: 'Fase folicular',
+  ovulation: 'Fase de ovulación',
+  luteal: 'Fase lútea',
+};
+
+export const PHASE_EXPECT_ES: Record<CyclePhase, string[]> = {
+  menstrual: [
+    'El sangrado es el endometrio (el revestimiento del útero) que se desprende. Suele ser más abundante los 2 primeros días.',
+    'Los estrógenos y la progesterona están en su nivel más bajo, por eso son frecuentes el cansancio, los cólicos, el dolor de espalda y el ánimo bajo.',
+    'El movimiento suave, una bolsa de calor, alimentos ricos en hierro y el descanso pueden ayudar. Un analgésico como ibuprofeno o paracetamol sirve a la mayoría de las personas, si puedes tomarlo.',
+  ],
+  follicular: [
+    'Tu regla ya terminó y los estrógenos suben poco a poco mientras crece un folículo con un óvulo.',
+    'Muchas personas notan más energía y mejor ánimo. El flujo suele ser seco o pegajoso al principio y luego se vuelve más cremoso.',
+    'Es la fase que más varía de un ciclo a otro, así que una ovulación tardía aquí es un motivo frecuente de ciclos largos.',
+  ],
+  ovulation: [
+    'Es tu momento más fértil. El óvulo se libera unos 14 días antes de la siguiente regla, y los espermatozoides pueden sobrevivir hasta 5 días antes.',
+    'Puedes notar flujo transparente, elástico y resbaladizo, más deseo sexual, molestias leves en un lado de la pelvis o un poco de manchado.',
+    'Es una estimación. El estrés, las enfermedades y los viajes pueden mover la ovulación varios días.',
+  ],
+  luteal: [
+    'La progesterona sube después de la ovulación y baja si no hay embarazo. La temperatura corporal se mantiene algo más alta.',
+    'En la última semana más o menos son frecuentes los síntomas premenstruales: hinchazón, pechos sensibles, antojos, cambios de ánimo y sueño de peor calidad.',
+    'El flujo se vuelve más espeso y seco. Tu regla suele llegar de 10 a 16 días después de la ovulación.',
+  ],
+};
+
 const wholeDays = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / DAY);
 
 export function cycleDayInfo(i: CycleDayInput): CycleDayResult {

@@ -138,5 +138,127 @@ Keep your records together. Write down the first day of your last period as soon
 
 This is a general estimate based on averages. It does not replace a scan or advice from your midwife or doctor. It cannot tell you who the father is, and it cannot confirm that you are pregnant. A pregnancy test can.`,
     },
+    es: {
+      slug: 'calcular-fecha-de-concepcion',
+      title: 'Calcular Fecha de Concepción: ¿Cuándo Concebí?',
+      h1: 'Calculadora de fecha de concepción',
+      description: 'Calcula tu fecha de concepción a partir de la fecha de parto, la última regla o una ecografía. Ve el rango probable, la ventana fértil y su precisión.',
+      intro: 'Elige tu fecha probable de parto, el primer día de tu última regla o la datación de tu ecografía y obtén la fecha de concepción más probable con un rango realista. También muestra los días en que una relación pudo originar el embarazo, porque los espermatozoides sobreviven hasta 5 días.',
+      faqs: [
+        { q: '¿Cómo se calcula la fecha de concepción a partir de la fecha de parto?', a: 'Se cuentan 266 días hacia atrás desde la fecha probable de parto, que es la duración habitual del embarazo desde la concepción (38 semanas). Se llega al mismo resultado retrocediendo 280 días hasta la última regla y sumando 14 días.' },
+        { q: '¿Puedo saber el día exacto en que concebí?', a: 'No con una calculadora ni con una ecografía. La concepción ocurre después de la relación, y los espermatozoides pueden esperar hasta 5 días en el cuerpo antes de que se libere el óvulo. Aunque conozcas las fechas de las relaciones, el óvulo pudo fecundarse varios días después.' },
+        { q: '¿Qué precisión tiene la fecha de concepción?', a: 'Tómala como un rango de aproximadamente una semana a cada lado. Una ecografía de las primeras 8 semanas suele acertar con unos 5 días de margen, y la fecha calculada desde la última regla vale tanto como la regularidad de tu ciclo.' },
+        { q: '¿La concepción es lo mismo que el día de la relación sexual?', a: 'No. La concepción es el momento en que un espermatozoide fecunda el óvulo, lo que sucede en las 24 horas posteriores a la ovulación. Una relación hasta 5 días antes de la ovulación, o ese mismo día, puede dar lugar a un embarazo.' },
+        { q: '¿Por qué la ecografía da una fecha de concepción distinta a la de mi última regla?', a: 'Tu ciclo puede ser más largo o más corto que 28 días, o puedes haber ovulado antes o después del día 14. En el primer trimestre la ecografía suele ser mejor guía, por eso el profesional puede cambiar la fecha de parto cuando ambas difieren en más de una semana aproximadamente.' },
+        { q: '¿Cómo cambia la fecha de concepción con un ciclo más largo o más corto?', a: 'La ovulación suele ocurrir unos 14 días antes de la siguiente regla, no el día 14. En un ciclo de 35 días cae hacia el día 21 y en uno de 24 días hacia el día 10. La calculadora se ajusta a la duración de tu ciclo.' },
+        { q: '¿Cuándo se produce la implantación después de la concepción?', a: 'Normalmente de 6 a 12 días después de la ovulación. La prueba de embarazo es más fiable desde el primer día de retraso de la regla.' },
+        { q: '¿Puedo calcular la fecha de concepción después de una FIV?', a: 'Sí, y con mucha más precisión. Tu clínica data el embarazo desde el día de la punción de óvulos o de la transferencia del embrión, así que usa esas fechas en lugar de esta estimación. La calculadora está pensada para la concepción natural.' },
+      ],
+      cta: 'Ava puede ayudarte a llevar las fechas de tu embarazo y resolver tus dudas por el camino.',
+      article: `## Qué hace esta calculadora de fecha de concepción
+
+Si quieres calcular la fecha de concepción, esta herramienta te da el día más probable y un rango realista a su alrededor. Puedes partir de tres datos:
+
+- **Tu fecha probable de parto.** Es el caso de quien busca la fecha de concepción por fecha de parto: la calculadora cuenta 266 días hacia atrás, que es el tiempo habitual entre la concepción y el parto.
+- **El primer día de tu última regla (FUR).** La ovulación se sitúa unos 14 días antes de la siguiente regla prevista, así que puedes indicar la duración habitual de tu ciclo.
+- **Una ecografía.** Escribe las semanas y los días que figuran en el informe y la fecha en que se hizo.
+
+También muestra los días en que una relación pudo originar el embarazo, la ventana de implantación y la fecha probable de parto.
+
+## Cómo usarla
+
+1. Elige lo que sabes: fecha de parto, última regla o ecografía.
+2. Escribe la fecha. En el caso de la regla, usa el primer día de sangrado completo e indica la duración habitual de tu ciclo; si no la sabes, usa 28.
+3. En el caso de la ecografía, copia las semanas y los días tal como aparecen en el informe, junto con la fecha del estudio.
+4. Interpreta el resultado como un rango, no como un día exacto.
+
+## Cómo funciona el cálculo
+
+El embarazo se cuenta desde el primer día de la última regla, no desde la concepción. Un embarazo a término dura unas 40 semanas (280 días) desde esa fecha. Como la concepción ocurre aproximadamente dos semanas después, dura unas 38 semanas (266 días) desde la concepción.
+
+La suposición estándar es un ciclo de 28 días con ovulación el día 14. Por eso la concepción se estima como:
+
+- **fecha de parto menos 266 días**, o
+- **última regla más 14 días**, ajustado a la duración del ciclo.
+
+La duración del ciclo importa, porque la ovulación suele ocurrir unos 14 días antes de la siguiente regla:
+
+| Ciclo habitual | Ovulación probable (día del ciclo) |
+|---|---|
+| 24 días | Día 10 |
+| 28 días | Día 14 |
+| 32 días | Día 18 |
+| 35 días | Día 21 |
+
+En el caso de la ecografía, la herramienta toma la edad gestacional del informe, calcula la fecha de última regla que implica y suma 14 días. Eso indica la edad del embarazo, que es lo que usan los profesionales, pero no demuestra el día exacto de la concepción.
+
+## Concepción no es el día de la relación sexual
+
+Mucha gente espera una única fecha clara, pero en realidad hay dos hechos distintos:
+
+- **La relación sexual.** Los espermatozoides pueden sobrevivir hasta 5 días en el aparato reproductor, así que una relación en cualquiera de los 5 días previos a la ovulación puede dar lugar a un embarazo.
+- **La fecundación.** El óvulo vive unas 12 a 24 horas tras la ovulación, de modo que la fecundación ocurre cerca de la ovulación y no cerca de la relación.
+
+Por eso el resultado muestra una ventana que va desde 5 días antes hasta 1 día después del día de concepción estimado. Si tuviste relaciones varios días, ni una ecografía ni una calculadora pueden decir cuál originó el embarazo.
+
+## Ejemplos con números
+
+**Desde la fecha de parto.** Si tu fecha probable de parto es el 15 de marzo de 2027, restamos 266 días y obtenemos el 22 de junio de 2026 como día más probable de concepción. El rango de unos 7 días a cada lado va del 15 al 29 de junio. Las relaciones que pudieron originar el embarazo irían del 17 de junio (5 días antes) al 23 de junio (1 día después). Contando 280 días atrás, la última regla habría sido el 8 de junio, y 8 de junio más 14 días también da el 22 de junio.
+
+**Desde la última regla con un ciclo de 32 días.** Si tu última regla empezó el 10 de junio, la ovulación se sitúa 14 días antes de la siguiente regla, es decir, 18 días después del inicio de la anterior: el 28 de junio.
+
+- Concepción estimada: 28 de junio, con un rango de unos 3 días a cada lado, del 25 de junio al 1 de julio.
+- Relaciones que pudieron dar lugar al embarazo: del 23 al 29 de junio.
+- Implantación, entre 6 y 12 días después de la ovulación: del 4 al 10 de julio.
+- Fecha de parto: el 21 de marzo del año siguiente, 266 días después de la concepción.
+
+Fíjate en que es unos días posterior al 17 de marzo que saldría de sumar 280 días a la última regla. La regla simple de los 280 días supone un ciclo de 28 días; como este ciclo es más largo, la ovulación fue más tarde y la fecha de parto se desplaza.
+
+## Qué precisión tiene
+
+Piensa en la respuesta como un rango de aproximadamente una semana a cada lado, según el punto de partida.
+
+- **Desde la fecha de parto:** el rango es de unos 7 días. Si esa fecha salió de una ecografía del primer trimestre, solo es tan exacta como esa ecografía.
+- **Desde la última regla:** es razonablemente buena si tus ciclos son regulares y conoces su duración. Es bastante menos segura con ciclos irregulares, porque la ovulación puede moverse una semana o más.
+- **Desde una ecografía:** las más tempranas son las más precisas. Antes de las 9 semanas el margen ronda los 5 días, entre las 9 y las 15 semanas unos 7 días, y a mitad del embarazo llega a 10 días o más, porque los bebés crecen a ritmos distintos y la ecografía mide sobre todo el tamaño.
+
+Si la ecografía y la regla no coinciden, la fecha oficial la decide tu matrona o tu médico, y esa es la que debes usar.
+
+## Fecha de concepción con FIV
+
+Si buscas una calculadora de concepción FIV, la respuesta es que esta herramienta está pensada para la concepción natural. Tras un tratamiento de fertilidad, tu clínica data el embarazo con precisión a partir del día de la punción de óvulos o de la transferencia del embrión. Usa siempre esas fechas en lugar de esta estimación.
+
+## Errores frecuentes
+
+- **Tomar el día de la relación como fecha de concepción.** La fecundación puede ocurrir días después.
+- **Escribir mal la fecha de la regla.** Usa el primer día de sangrado completo, no el de un manchado ni el último día de la regla.
+- **Dejar el ciclo en 28 días cuando el tuyo no lo es.** Puede desplazar el resultado una semana o más.
+- **Decidir tú sola entre la fecha de la ecografía y la de la regla.** Es una decisión de tu profesional sanitario.
+
+## Qué se considera normal
+
+- Los ciclos de entre 24 y 35 días son habituales y se consideran regulares.
+- La ovulación rara vez cae exactamente el día 14, ni siquiera en un ciclo de 28 días.
+- Entre las 37 y las 42 semanas se considera embarazo a término; pocos bebés nacen justo en la fecha probable.
+- La implantación suele ocurrir de 6 a 12 días después de la ovulación, y un manchado muy leve en esas fechas es frecuente.
+
+## Cuándo consultar con un profesional
+
+Pide cita si crees que estás embarazada y aún no tienes una primera consulta ni ecografía, si tus fechas no cuadran (por ejemplo, una ecografía con un tamaño muy distinto del esperado) o si tus reglas son muy irregulares y no sabes cuándo ovulaste.
+
+Busca atención urgente si en las primeras semanas del embarazo tienes dolor intenso en un lado del abdomen, sangrado abundante o sensación de desmayo, porque puede ser una señal de embarazo ectópico.
+
+## Usar tu resultado
+
+La fecha de concepción sirve para saber cuándo hacerte una prueba de embarazo: es más fiable desde el primer día de retraso, unos 14 días después de la ovulación. Y recuerda que el embarazo se cuenta en semanas desde la última regla, por lo que en el momento de la concepción ya figuras con unas 2 semanas.
+
+## Límites de la herramienta
+
+Es una estimación general basada en promedios. No sustituye una ecografía ni el consejo de tu matrona o tu médico, no puede indicar quién es el padre y no confirma que estés embarazada: eso lo hace una prueba de embarazo.
+
+## Privacidad
+
+Las fechas que escribes se quedan en tu navegador mientras usas la página. No se guardan, no se envían a ningún servidor y no aparecen en la dirección web.`,
+    },
   },
 };

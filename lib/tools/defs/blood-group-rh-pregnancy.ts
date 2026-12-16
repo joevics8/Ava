@@ -83,5 +83,83 @@ This tool helps you understand inheritance. It is not for planning your care. It
 
 The groups you choose stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'calculadora-grupo-sanguineo-bebe-rh-embarazo',
+      title: 'Grupo sanguíneo del bebé y Rh en el embarazo',
+      h1: 'Calculadora del grupo sanguíneo del bebé y del Rh',
+      description: 'Elige el grupo sanguíneo y el Rh de ambos progenitores y verás qué grupos puede tener el bebé y si la incompatibilidad Rh importa en el embarazo.',
+      intro: 'Elige el grupo ABO y el factor Rh de la madre y del padre. Verás qué grupos sanguíneos son posibles para el bebé y si una madre Rh negativo necesita cuidados adicionales.',
+      faqs: [
+        { q: '¿Qué grupo sanguíneo tendrá mi bebé?', a: 'El bebé recibe un gen ABO de cada progenitor, así que el grupo depende de los genes que hay detrás de vuestros grupos. Esta calculadora muestra todos los grupos posibles y no una única respuesta.' },
+        { q: '¿Qué significa ser Rh negativo en el embarazo?', a: 'Significa que tus glóbulos rojos no llevan la proteína Rh. Si tu bebé es Rh positivo, tu cuerpo puede formar anticuerpos tras entrar en contacto con su sangre. Las inyecciones de anti-D que pone tu equipo de maternidad ayudan a prevenirlo.' },
+        { q: '¿La incompatibilidad Rh es un problema en el primer embarazo?', a: 'Normalmente no. Los anticuerpos suelen formarse durante el parto o después, por lo que el riesgo afecta sobre todo a los embarazos siguientes. El tratamiento preventivo se ofrece ya en el primero para proteger el siguiente.' },
+        { q: '¿Dos progenitores de grupo A pueden tener un bebé de grupo O?', a: 'Sí, si los dos llevan un gen O oculto. Un progenitor de grupo A puede ser AA o AO. Si ambos son AO, hay 1 posibilidad entre 4 de que el bebé sea de grupo O.' },
+        { q: '¿Hay tipos sanguíneos que no pueden tener hijos juntos?', a: 'No. Ninguna combinación de grupos ABO impide tener hijos. Lo que cambia son los grupos posibles del bebé. Lo que conviene vigilar es que la madre sea Rh negativo y el bebé pueda ser Rh positivo.' },
+        { q: '¿Puedo saber el grupo de mi bebé antes de que nazca?', a: 'Esta herramienta solo indica los grupos posibles según los de los progenitores. El grupo real se confirma con un análisis de sangre; pregunta a tu matrona o médico.' },
+      ],
+      cta: 'Ava puede explicarte tus pruebas prenatales con palabras sencillas y reunir tus fechas en un solo lugar.',
+      article: `## Los grupos sanguíneos en un minuto
+
+Todas las personas tienen dos etiquetas en los glóbulos rojos. La primera es el **grupo ABO**, que puede ser A, B, AB u O. La segunda es el **factor Rh**, que es positivo o negativo. Juntos forman nombres como A positivo u O negativo. Ambos se heredan de los progenitores, un conjunto de genes de cada uno.
+
+El grupo ABO depende de tres versiones posibles de un gen: A, B y O. Cada persona tiene dos copias. A y B dominan sobre O, de modo que una persona de grupo A puede tener los genes A y A, o bien A y O. Una persona de grupo B puede tener B y B, o B y O. El grupo AB lleva A y B. El grupo O lleva dos genes O. Lo importante es que el grupo sanguíneo no muestra los genes ocultos que hay detrás. Por eso dos progenitores de grupo A pueden tener un hijo de grupo O si los dos llevan un gen O oculto.
+
+El factor Rh funciona de forma parecida. El Rh positivo es dominante, así que una persona Rh positivo puede tener dos genes positivos o uno positivo y otro negativo. Una persona Rh negativo tiene dos genes negativos.
+
+## Cómo funciona la calculadora
+
+Eliges el grupo ABO y el factor Rh de la madre y del padre. Como el grupo sanguíneo por sí solo no revela qué genes lleva cada progenitor, la herramienta recorre todas las combinaciones que se podrían transmitir y enumera todos los grupos sanguíneos que podría tener el bebé. Si te preguntas qué grupo sanguíneo tendrá mi bebé, la respuesta honesta es una lista de posibilidades. La herramienta no da porcentajes exactos, porque para eso habría que saber, por ejemplo, si un progenitor de grupo A es AA o AO, y un resultado de grupo sanguíneo no lo muestra.
+
+Obtienes tres resultados:
+
+1. Los grupos ABO posibles para el bebé.
+2. Los tipos de Rh posibles. Dos progenitores Rh negativo solo pueden tener un hijo Rh negativo. Si alguno de los dos es Rh positivo, el bebé podría ser positivo o negativo.
+3. Una nota sencilla sobre el Rh y el embarazo, y una segunda nota si la madre es de grupo O y el bebé podría ser A, B o AB.
+
+## Ejemplos con cuentas
+
+Supón que la madre es de grupo A y el padre de grupo B. La madre puede llevar A y A, o A y O. El padre, B y B, o B y O. Al combinar todas las opciones, el bebé podría ser de grupo A (si recibe A y O), B (B y O), AB (A y B) u O (O y O). Los cuatro grupos son posibles, algo que sorprende a muchas parejas que esperan que el bebé se parezca a uno de los dos.
+
+Otro caso: los dos son de grupo A y los dos llevan un gen O oculto (AO y AO). Cada uno transmite A o O con la misma probabilidad. Hay cuatro combinaciones igual de probables: AA, AO, OA y OO. Tres dan grupo A y una da grupo O, por lo que el riesgo de un bebé de grupo O es de 1 entre 4. Si en cambio uno de ellos es AA, ningún hijo podrá ser O.
+
+Si ambos son de grupo O, cada uno solo puede transmitir un gen O y todos sus hijos serán de grupo O. Y si ambos son Rh negativo, todos sus hijos serán Rh negativo. En cuanto a la pregunta sobre qué tipos sanguíneos no pueden tener hijos juntos, en el sistema ABO no existe ninguna pareja que no pueda tener hijos: lo que cambia es qué grupos son posibles. Lo que sí merece atención es la combinación de madre Rh negativo y bebé Rh positivo.
+
+## El factor Rh y el embarazo
+
+El Rh es una proteína de la superficie de los glóbulos rojos. En muchas poblaciones la mayoría de las personas son Rh positivo, aunque la proporción varía por el mundo. Surge una preocupación solo cuando la madre es Rh negativo y el bebé podría ser Rh positivo, lo que es posible si el padre es Rh positivo o lleva un gen positivo.
+
+Durante el embarazo, y sobre todo en torno al parto, puede pasar una pequeña cantidad de sangre del bebé a la de la madre. Si el bebé es Rh positivo y la madre Rh negativo, el sistema inmunitario de ella puede fabricar anticuerpos contra las células Rh positivo. Estos anticuerpos suelen no causar problemas en un primer embarazo, porque se forman tarde. En un embarazo posterior pueden atravesar la placenta y atacar los glóbulos rojos de un bebé Rh positivo, causando anemia e ictericia que pueden ser graves.
+
+Esto se puede prevenir en gran medida. Los equipos de maternidad ponen una inyección de inmunoglobulina anti-D en momentos fijados durante el embarazo y después del parto si el bebé es Rh positivo, y también tras sucesos que pueden mezclar sangre, como un sangrado, una caída o un golpe en el abdomen, un procedimiento o un aborto espontáneo. Pregunta a tu matrona o médico cuándo te corresponden las inyecciones. Si eres Rh negativo, avisa pronto a tu equipo ante cualquier sangrado o golpe durante el embarazo.
+
+## Madres de grupo O e ictericia del recién nacido
+
+Si la madre es de grupo O y el bebé es de grupo A, B o AB, aumenta un poco la probabilidad de una ictericia leve del recién nacido, porque los anticuerpos de la madre pueden pasar al bebé. Es frecuente y suele ser leve; el equipo que atiende al bebé lo vigilará y lo tratará si hace falta. Es la segunda nota que puede mostrar la herramienta.
+
+## Cómo saber tu grupo sanguíneo
+
+Si no conoces tu grupo sanguíneo, hay varias formas sencillas de averiguarlo. Revisa tu historia clínica de embarazo o del hospital, un carné de donante de sangre, un informe de una cirugía anterior o una cartilla de un embarazo previo. Si no tienes nada de eso, un análisis de sangre sencillo en un centro o laboratorio te lo dirá. Conocer tu grupo, y sobre todo tu Rh, antes de quedarte embarazada evita sorpresas en la primera visita prenatal.
+
+## Errores y mitos frecuentes
+
+- **Esperar que el bebé tenga el grupo de uno de los progenitores.** Son posibles todas las combinaciones que permitan los genes.
+- **Creer que dos progenitores de grupo A no pueden tener un bebé de grupo O.** Sí pueden, si ambos llevan un gen O oculto.
+- **Pensar que ser Rh negativo es una enfermedad.** Es una variación normal, pero requiere cuidados en el embarazo.
+- **Pensar que los problemas de Rh afectan al primer embarazo.** Afectan sobre todo a los siguientes, y la inyección los protege.
+- **Usar el grupo sanguíneo para determinar la paternidad.** Los grupos solo pueden descartar algunas combinaciones y no prueban quién es el padre.
+- **Saltarse la inyección porque te encuentras bien.** El anti-D solo funciona si se pone en el momento adecuado.
+
+## Cuándo hablar con un profesional
+
+El grupo sanguíneo y el factor Rh se comprueban normalmente en la primera visita prenatal. Si no sabes tu grupo, pide a tu centro que te lo analice al principio del embarazo. Habla con tu matrona o médico si eres Rh negativo y tienes un sangrado, una caída, dolor abdominal o un golpe. Busca atención urgente ante cualquier sangrado abundante durante el embarazo, sea cual sea tu grupo. Si estáis buscando un embarazo, también podéis pedir una comprobación del grupo sanguíneo.
+
+## Límites de esta herramienta
+
+Esta herramienta ayuda a entender la herencia. No sirve para planificar tu atención médica, no sustituye un análisis de sangre de laboratorio y no incluye los grupos sanguíneos raros. Tu equipo de maternidad decide qué pruebas e inyecciones necesitas.
+
+## Tu privacidad
+
+Los grupos que eliges se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

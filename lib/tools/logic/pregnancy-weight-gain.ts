@@ -39,6 +39,13 @@ export const BMI_LABEL: Record<BmiCategory, string> = {
   obese: 'Obese (BMI 30 or more)',
 };
 
+export const BMI_LABEL_ES: Record<BmiCategory, string> = {
+  underweight: 'Bajo peso (IMC menor de 18,5)',
+  normal: 'Peso saludable (IMC de 18,5 a 24,9)',
+  overweight: 'Sobrepeso (IMC de 25 a 29,9)',
+  obese: 'Obesidad (IMC de 30 o más)',
+};
+
 export const lbToKg = (lb: number) => lb / LB_PER_KG;
 export const kgToLb = (kg: number) => kg * LB_PER_KG;
 export const ftInToCm = (ft: number, inches: number) => (ft * 12 + inches) * 2.54;
@@ -68,15 +75,16 @@ export interface WeightGainInput {
   fetuses: Fetuses;
 }
 
-export type ValidationResult = { ok: true } | { ok: false; error: string };
+export type ValidationCode = 'missing' | 'height' | 'start' | 'current' | 'week';
+export type ValidationResult = { ok: true } | { ok: false; error: string; code: ValidationCode };
 
 export function validateWeightGainInput(i: WeightGainInput): ValidationResult {
   const finite = [i.heightCm, i.startKg, i.currentKg, i.week].every(Number.isFinite);
-  if (!finite) return { ok: false, error: 'Please fill in every box with a number.' };
-  if (i.heightCm < 120 || i.heightCm > 220) return { ok: false, error: 'Please check your height. This tool accepts 120 to 220 cm (about 3 ft 11 in to 7 ft 3 in).' };
-  if (i.startKg < 30 || i.startKg > 250) return { ok: false, error: 'Please check your pre-pregnancy weight. This tool accepts 30 to 250 kg (66 to 551 lb).' };
-  if (i.currentKg < 30 || i.currentKg > 300) return { ok: false, error: 'Please check your current weight. This tool accepts 30 to 300 kg (66 to 661 lb).' };
-  if (i.week < 4 || i.week > 42 || !Number.isInteger(i.week)) return { ok: false, error: 'Please enter whole weeks of pregnancy, from 4 to 42.' };
+  if (!finite) return { ok: false, code: 'missing', error: 'Please fill in every box with a number.' };
+  if (i.heightCm < 120 || i.heightCm > 220) return { ok: false, code: 'height', error: 'Please check your height. This tool accepts 120 to 220 cm (about 3 ft 11 in to 7 ft 3 in).' };
+  if (i.startKg < 30 || i.startKg > 250) return { ok: false, code: 'start', error: 'Please check your pre-pregnancy weight. This tool accepts 30 to 250 kg (66 to 551 lb).' };
+  if (i.currentKg < 30 || i.currentKg > 300) return { ok: false, code: 'current', error: 'Please check your current weight. This tool accepts 30 to 300 kg (66 to 661 lb).' };
+  if (i.week < 4 || i.week > 42 || !Number.isInteger(i.week)) return { ok: false, code: 'week', error: 'Please enter whole weeks of pregnancy, from 4 to 42.' };
   return { ok: true };
 }
 
@@ -115,6 +123,9 @@ export function classifyGain(gainKg: number, expected: Range): GainStatus {
   return gainKg <= expected.max + MARGIN_KG ? 'slightly-high' : 'high';
 }
 
+export type GainHeadlineKey = 'no-twin-underweight' | 'on-track' | 'slightly-low-early' | 'slightly-low' | 'slightly-high' | 'low-early' | 'low' | 'high';
+export type GainNoteKey = 'bmi' | 'population' | 'bmi-end' | 'twins' | 'early';
+
 export interface WeightGainResult {
   bmi: number;
   category: BmiCategory;
@@ -131,13 +142,18 @@ export interface WeightGainResult {
   headline: string;
   message: string;
   notes: string[];
+  /** Stable keys for headline, message and notes, so the UI can word them in other languages. */
+  headlineKey: GainHeadlineKey;
+  /** True when the message also carries the "lighter than before pregnancy" sentence. */
+  lighterThanBefore: boolean;
+  noteKeys: GainNoteKey[];
   /** True when she should be encouraged to mention it to her midwife or doctor. */
   mentionToClinician: boolean;
 }
 
-export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error: string } {
+export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error: string; code: ValidationCode } {
   const v = validateWeightGainInput(i);
-  if (!v.ok) return { error: v.error };
+  if (!v.ok) return { error: v.error, code: v.code };
 
   const value = bmi(i.startKg, i.heightCm);
   const category = bmiCategory(value);
@@ -151,6 +167,10 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
     'BMI is a rough screen. It does not account for muscle, body shape or ethnic differences, and the pregnancy ranges use the same cut-offs for everyone.',
     'These are population guides. Your midwife or doctor may set a different goal for you, for example if you have diabetes, high blood pressure, or have had a lot of nausea.',
   ];
+  const noteKeys: GainNoteKey[] = ['bmi', 'population'];
+  if (value < 18.5 || value >= 40) noteKeys.push('bmi-end');
+  if (i.fetuses === 'twins') noteKeys.push('twins');
+  if (i.week < 8) noteKeys.push('early');
   if (value < 18.5 || value >= 40) notes.push('Your BMI is at one end of the range. Ask your midwife or doctor for a plan that suits you.');
   if (i.fetuses === 'twins') notes.push('Twin ranges are provisional. Gain depends on when your babies are expected to arrive, so ask your care team what is right for you.');
   if (i.week < 8) notes.push('Very early in pregnancy, weight changes tell you little. Weight often stays level or dips slightly in the first trimester.');
@@ -158,8 +178,10 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
   let headline: string;
   let message: string;
   let mention = false;
+  let headlineKey: GainHeadlineKey = 'on-track';
 
   if (!expected || !status) {
+    headlineKey = 'no-twin-underweight';
     headline = 'No standard twin range for an underweight start';
     message = 'Guidelines do not give a twin weight gain range when you start pregnancy underweight. Your care team will advise a goal for you.';
     mention = true;
@@ -167,10 +189,12 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
     const early = i.week <= FIRST_TRIMESTER_END_WEEK;
     switch (status) {
       case 'on-track':
+        headlineKey = 'on-track';
         headline = 'Your gain looks on track';
         message = 'Your weight gain so far is within the usual range for this stage of pregnancy.';
         break;
       case 'slightly-low':
+        headlineKey = early ? 'slightly-low-early' : 'slightly-low';
         headline = 'A little below the usual range';
         message = early
           ? 'Weight is often slow or even dips in the first trimester, especially with nausea. This is usually nothing to worry about. Mention it at your next check.'
@@ -178,10 +202,12 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
         mention = !early;
         break;
       case 'slightly-high':
+        headlineKey = 'slightly-high';
         headline = 'A little above the usual range';
         message = 'You are slightly over the usual range. This is common and not harmful in itself. Weights vary, so recheck in a week or two and mention it at your next antenatal visit.';
         break;
       case 'low':
+        headlineKey = early ? 'low-early' : 'low';
         headline = 'Below the usual range';
         message = early
           ? 'Weight loss or slow gain can happen with morning sickness. Tell your midwife or doctor, especially if you cannot keep food or fluids down.'
@@ -189,6 +215,7 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
         mention = true;
         break;
       case 'high':
+        headlineKey = 'high';
         headline = 'Above the usual range';
         message = 'Your gain is above the usual range for this stage. Please mention it at your next antenatal visit. Do not start a diet while pregnant. Your care team can talk through balanced eating and activity with you.';
         mention = true;
@@ -196,12 +223,13 @@ export function assessWeightGain(i: WeightGainInput): WeightGainResult | { error
     }
   }
 
-  if (i.week > FIRST_TRIMESTER_END_WEEK && gainKg < 0) {
+  const lighterThanBefore = i.week > FIRST_TRIMESTER_END_WEEK && gainKg < 0;
+  if (lighterThanBefore) {
     mention = true;
     message += ' You are lighter than before pregnancy, so please contact your midwife or doctor soon.';
   }
 
-  return { bmi: round1(value), category, fetuses: i.fetuses, week: i.week, gainKg, total, weekly, expected, status, headline, message, notes, mentionToClinician: mention };
+  return { bmi: round1(value), category, fetuses: i.fetuses, week: i.week, gainKg, total, weekly, expected, status, headline, message, notes, headlineKey, lighterThanBefore, noteKeys, mentionToClinician: mention };
 }
 
 export function fmtKgLb(kg: number): string {

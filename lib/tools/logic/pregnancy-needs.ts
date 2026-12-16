@@ -180,3 +180,92 @@ export function kcalLabel(e: { low: number; high: number }): string {
   if (e.low === 0) return `Up to ${e.high} extra calories a day`;
   return `About ${e.low} to ${e.high} extra calories a day`;
 }
+
+// ---- Spanish text (same order and keys as the English tables above) ----
+
+export const NEEDS_ERROR_ES = 'Indica semanas completas de embarazo, de 1 a 42.';
+
+export const NUTRIENTS_ES: Nutrient[] = [
+  {
+    name: 'Ácido fólico (folato)', amount: '400 microgramos al día, desde antes de la concepción hasta la semana 12',
+    why: 'Reduce la probabilidad de defectos del tubo neural, como la espina bífida.',
+    sources: 'Suplemento, además de verduras de hoja verde, legumbres y alimentos enriquecidos.',
+    note: 'Si tienes mayor riesgo se receta una dosis más alta (5 mg), por ejemplo con diabetes, medicamentos para la epilepsia, un IMC de 30 o más, o un embarazo anterior afectado.',
+  },
+  {
+    name: 'Vitamina D', amount: '10 microgramos (400 UI) al día según el consejo del Reino Unido; no superes los 100 microgramos (4.000 UI) al día',
+    why: 'Favorece los huesos de tu bebé y los tuyos.',
+    sources: 'Luz solar sobre la piel, pescado azul, huevos, alimentos enriquecidos o un suplemento.',
+    note: 'La piel más oscura, la ropa que cubre mucho y pasar poco tiempo al aire libre reducen tu producción de vitamina D, por lo que a menudo se aconseja un suplemento.',
+  },
+  {
+    name: 'Hierro', amount: 'La OMS aconseja hierro diario con ácido fólico en el control prenatal (30 a 60 mg de hierro elemental); toma solo la dosis que te indiquen',
+    why: 'Tu volumen de sangre aumenta y el hierro ayuda a prevenir la anemia.',
+    sources: 'Carne magra, pescado, legumbres, hojas verde oscuro, cacahuetes y fruta seca. Los alimentos con vitamina C (naranja, tomate, pimiento) ayudan a absorberlo.',
+    note: 'El té y el café con las comidas pueden reducir la absorción. En tu centro de salud revisarán tu hemoglobina.',
+  },
+  {
+    name: 'Yodo', amount: 'Las necesidades aumentan en el embarazo (la OMS sugiere unos 250 microgramos al día en total)',
+    why: 'Es necesario para el desarrollo del cerebro de tu bebé y para tu tiroides.',
+    sources: 'Sal yodada, pescado, huevos y lácteos.',
+    note: 'Mira en la etiqueta que la sal sea yodada. Los productos de algas pueden contener demasiado, así que no te apoyes en ellos.',
+  },
+  {
+    name: 'Proteína', amount: 'Aproximadamente 1,1 g por kg de peso corporal al día en la segunda mitad del embarazo (guía de EE. UU.)',
+    why: 'Forma los tejidos de tu bebé y los tuyos.',
+    sources: 'Legumbres, huevos, pescado, carne y aves bien cocinadas, lácteos, cacahuetes y soja.',
+    note: 'La mayoría de las mujeres con una dieta mixta normal llegan a esta cantidad sin proponérselo.',
+  },
+];
+
+export const AVOID_ES: { title: string; detail: string }[] = [
+  { title: 'Alcohol', detail: 'No se ha demostrado una cantidad segura, por eso se aconseja evitarlo por completo.' },
+  { title: 'Carne, aves y huevos crudos o poco cocinados', detail: 'Cocínalos hasta que estén muy calientes y sin partes rosadas. Si tienes dudas con los huevos, cuécelos hasta que estén duros.' },
+  { title: 'Leche sin pasteurizar y quesos blandos', detail: 'Incluye la leche cruda y los productos lácteos frescos tradicionales que no se han hervido ni pasteurizado, como el queso fresco de granja.' },
+  { title: 'Hígado y derivados, y suplementos de vitamina A (retinol)', detail: 'Un exceso de vitamina A preformada puede dañar a tu bebé. Revisa los multivitamínicos y evita el aceite de hígado de bacalao.' },
+  { title: 'Pescado y marisco crudos', detail: 'Incluido el sushi con pescado crudo. Cocina bien el pescado y el marisco.' },
+  { title: 'Pescado con mucho mercurio', detail: 'Evita el tiburón, el pez espada y el marlín. Limita el atún y limita el pescado azul a 2 raciones por semana.' },
+  { title: 'Demasiada cafeína', detail: 'Mantente en 200 mg al día o menos: unas 2 tazas de café instantáneo, o 2 a 3 tazas de té, contando también los refrescos de cola y las bebidas energéticas.' },
+  { title: 'Mezclas de hierbas y tónicos sin etiquetar', detail: 'No se ha demostrado que sean seguros en el embarazo las infusiones con raíz de regaliz ni los preparados de hierbas caseros o de mercado. Consúltalo antes con tu matrona o tu médico.' },
+  { title: 'Fruta, verdura y ensaladas sin lavar', detail: 'Lávalas bien. Pela la fruta que no puedas lavar bien y evita las ensaladas ya cortadas que hayan estado fuera de la nevera.' },
+  { title: 'Arroz recalentado y comidas cocinadas dejadas a temperatura ambiente', detail: 'Enfríalas y guárdalas en la nevera pronto, y recaliéntalas hasta que estén muy calientes.' },
+];
+
+export const FOOD_IDEAS_ES: FoodIdea[] = [
+  { group: 'starch', label: 'Alimentos con almidón', examples: 'Un puñado más de arroz integral o vaporizado, una rebanada de pan integral, una porción mediana de ñame, boniato o plátano macho cocido, un cuenco pequeño de avena, o una porción de mijo o de maíz.' },
+  { group: 'protein', label: 'Alimentos con proteína', examples: 'Un huevo cocido, una porción de legumbres (frijoles, lentejas o garbanzos), un trozo de pescado o pollo a la plancha, un puñado de cacahuetes o una cucharada de crema de cacahuete.' },
+  { group: 'veg-fruit', label: 'Fruta y verdura', examples: 'Papaya, plátano, naranja, mango, aguacate, o más espinacas, acelgas u otras verduras de hoja en tus guisos. Aportan poca energía pero muchas vitaminas y fibra.' },
+  { group: 'dairy-fats', label: 'Lácteos y grasas saludables', examples: 'Un yogur natural pasteurizado o un vaso de leche, un poco de aceite vegetal al cocinar o un trozo de aguacate.' },
+];
+
+export const EXTRA_MEAL_EXAMPLES_ES: Record<Trimester, string[]> = {
+  1: ['Todavía no necesitas energía extra. Come según tu apetito; las comidas pequeñas y frecuentes pueden ayudar con las náuseas.'],
+  2: [
+    'Aproximadamente un tentempié pequeño extra al día: por ejemplo, un huevo cocido con una rebanada de pan y una pieza de fruta.',
+    'O una ración algo mayor en una comida: por ejemplo, un poco más de legumbres con tu arroz o tu ñame.',
+    'O un yogur natural con un puñado de cacahuetes.',
+  ],
+  3: [
+    'Aproximadamente un tentempié extra más una ración algo mayor en una comida: por ejemplo, un cuenco de avena con cacahuetes y una cucharada más de legumbres en la cena.',
+    'O dos tentempiés pequeños: por ejemplo, un plátano con crema de cacahuete y un huevo cocido con pan.',
+    'O una porción de pescado a la plancha con un poco más de ñame o plátano macho y verduras.',
+  ],
+};
+
+export const NEEDS_TEXT_ES = {
+  twinNote: 'Con gemelos tus necesidades de energía son mayores, pero las guías no fijan una cifra exacta. Pide a tu matrona, tu médico o un dietista un plan para ti.',
+  fluidNote: 'Todas las bebidas cuentan, incluidos la leche, el té, las sopas y el zumo diluido, pero lo mejor es el agua. La orina de color amarillo pálido es buena señal.',
+  totalWaterNote: 'Contando el agua de los alimentos, las guías sugieren en total entre unos 2,3 litros (EFSA) y 3 litros (Instituto de Medicina de EE. UU.). Aproximadamente del 70 al 80 por ciento procede de las bebidas.',
+  foodNote: 'La energía de la comida casera depende del tamaño de la ración, del aceite y de la receta, así que toma esto como ideas, no como cuentas. Elige variedad en lugar de extras vacíos como bebidas azucaradas y fritos.',
+  notes: [
+    'Son promedios para una mujer sana con un solo bebé. Tus necesidades dependen de tu talla, tu actividad, tu salud y cómo te encuentres.',
+    'Comer bien importa más que contar calorías. El aumento de peso es mejor guía que los números, y tu matrona puede ayudarte si te preocupa.',
+  ],
+  extraFluidNote: 'Los vómitos, el calor y mucha actividad aumentan tus necesidades de líquido. Bebe sorbos poco a poco y a menudo, y pide ayuda a tu matrona o a tu médico si no consigues retener líquidos.',
+};
+
+export function kcalLabelEs(e: { low: number; high: number }): string {
+  if (e.high === 0) return 'No necesitas calorías extra';
+  if (e.low === 0) return `Hasta ${e.high} calorías extra al día`;
+  return `Entre ${e.low} y ${e.high} calorías extra al día`;
+}

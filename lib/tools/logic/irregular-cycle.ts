@@ -10,16 +10,18 @@ export const MAX_CYCLES = 12;
 export const MIN_LENGTH = 15;
 export const MAX_LENGTH = 90;
 
-/** Parse "28, 31 27 35" (commas, spaces or new lines). */
-export function parseCycleLengths(text: string): { values: number[]; error?: string } {
+export type ParseErrorCode = 'too-few' | 'too-many' | 'not-number' | 'out-of-range';
+
+/** Parse "28, 31 27 35" (commas, spaces or new lines). `errorCode`/`errorToken` let the UI word the error in another language. */
+export function parseCycleLengths(text: string): { values: number[]; error?: string; errorCode?: ParseErrorCode; errorToken?: string } {
   const parts = text.split(/[\s,;]+/).filter(Boolean);
-  if (parts.length < MIN_CYCLES) return { values: [], error: `Enter at least ${MIN_CYCLES} cycle lengths, separated by commas.` };
-  if (parts.length > MAX_CYCLES) return { values: [], error: `Enter no more than ${MAX_CYCLES} cycle lengths (your most recent).` };
+  if (parts.length < MIN_CYCLES) return { values: [], errorCode: 'too-few', error: `Enter at least ${MIN_CYCLES} cycle lengths, separated by commas.` };
+  if (parts.length > MAX_CYCLES) return { values: [], errorCode: 'too-many', error: `Enter no more than ${MAX_CYCLES} cycle lengths (your most recent).` };
   const values: number[] = [];
   for (const p of parts) {
-    if (!/^\d+$/.test(p)) return { values: [], error: `"${p}" is not a whole number of days.` };
+    if (!/^\d+$/.test(p)) return { values: [], errorCode: 'not-number', errorToken: p, error: `"${p}" is not a whole number of days.` };
     const n = Number(p);
-    if (n < MIN_LENGTH || n > MAX_LENGTH) return { values: [], error: `Each cycle should be between ${MIN_LENGTH} and ${MAX_LENGTH} days. Count from the first day of one period to the first day of the next.` };
+    if (n < MIN_LENGTH || n > MAX_LENGTH) return { values: [], errorCode: 'out-of-range', error: `Each cycle should be between ${MIN_LENGTH} and ${MAX_LENGTH} days. Count from the first day of one period to the first day of the next.` };
     values.push(n);
   }
   return { values };
@@ -48,7 +50,11 @@ export interface CycleAnalysis {
   wideWindow: boolean;
   /** Reasons to mention seeing a clinician. */
   clinicNotes: string[];
+  /** Same notes as stable keys, so the UI can word them in another language. */
+  clinicNoteKeys: ClinicNoteKey[];
 }
+
+export type ClinicNoteKey = 'short' | 'long' | 'varies';
 
 export function analyseCycles(lengths: number[], lastStart: Date): CycleAnalysis {
   const count = lengths.length;
@@ -66,9 +72,10 @@ export function analyseCycles(lengths: number[], lastStart: Date): CycleAnalysis
   const sensible = fertileStartDay >= 1;
 
   const clinicNotes: string[] = [];
-  if (hasShortCycle) clinicNotes.push('One or more of your cycles was shorter than 21 days.');
-  if (hasLongCycle) clinicNotes.push('One or more of your cycles was longer than 35 days.');
-  if (regularity === 'irregular') clinicNotes.push('Your cycle length varies by 10 days or more.');
+  const clinicNoteKeys: ClinicNoteKey[] = [];
+  if (hasShortCycle) { clinicNotes.push('One or more of your cycles was shorter than 21 days.'); clinicNoteKeys.push('short'); }
+  if (hasLongCycle) { clinicNotes.push('One or more of your cycles was longer than 35 days.'); clinicNoteKeys.push('long'); }
+  if (regularity === 'irregular') { clinicNotes.push('Your cycle length varies by 10 days or more.'); clinicNoteKeys.push('varies'); }
 
   return {
     count, average, shortest, longest, variation, regularity, hasShortCycle, hasLongCycle,
@@ -79,6 +86,6 @@ export function analyseCycles(lengths: number[], lastStart: Date): CycleAnalysis
     fertileEnd: sensible ? addDays(lastStart, fertileEndDay - 1) : null,
     fertileStartDay, fertileEndDay,
     wideWindow: variation >= 10,
-    clinicNotes,
+    clinicNotes, clinicNoteKeys,
   };
 }

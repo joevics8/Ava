@@ -107,5 +107,105 @@ This tool is a guide to dates. It cannot assess your baby's health or developmen
 
 Your baby's dates stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'calculadora-edad-corregida-bebe-prematuro',
+      title: 'Calculadora de edad corregida de bebé prematuro',
+      h1: 'Calculadora de edad corregida para bebés prematuros',
+      description: 'Indica la fecha de nacimiento y las semanas al nacer de tu bebé y calcula su edad corregida, útil para comparar su desarrollo tras un parto prematuro.',
+      intro: 'Un bebé nacido antes de tiempo se mide desde el día en que debía nacer, no desde el día en que nació. Introduce la fecha de nacimiento y las semanas al nacer para ver la edad corregida.',
+      faqs: [
+        { q: '¿Qué es la edad corregida?', a: 'Es la edad de tu bebé contada desde la fecha prevista de parto y no desde la de nacimiento. Un bebé que nació 8 semanas antes de tiempo y tiene 5 meses tiene una edad corregida de unos 3 meses.' },
+        { q: '¿Hasta qué edad se usa la edad corregida?', a: 'La mayoría de los profesionales la usan hasta los 2 años aproximadamente. Después, la diferencia entre las dos edades influye mucho menos en el desarrollo.' },
+        { q: '¿Se usa la edad corregida para las vacunas?', a: 'No. Las vacunas se ponen normalmente según la edad desde el nacimiento, también en los bebés prematuros. Si tienes dudas, pregunta en el centro de salud de tu hijo.' },
+        { q: '¿Qué se considera un bebé prematuro?', a: 'El nacido antes de las 37 semanas. Prematuro tardío es de 34 a 36 semanas, prematuro moderado de 32 a 33, muy prematuro de 28 a 31 y prematuro extremo por debajo de las 28 semanas.' },
+        { q: '¿La edad ajustada y la edad corregida son lo mismo?', a: 'Sí. Edad ajustada y edad corregida son dos nombres para la misma idea: contar la edad del bebé prematuro desde la fecha en que debía haber nacido.' },
+        { q: '¿Qué hago si mi bebé prematuro va más lento que otros bebés?', a: 'Compáralo con las tablas de desarrollo usando su edad corregida y recuerda que el margen de lo normal es amplio. Si te preocupa su desarrollo, pierde habilidades que ya tenía o come mal, consulta con su pediatra.' },
+      ],
+      cta: 'Ava puede resolver tus dudas sobre alimentación, sueño y desarrollo a medida que crece tu bebé.',
+      article: `## Qué es la edad corregida
+
+Un bebé que nace a las 40 semanas ha tenido un embarazo completo para crecer y madurar. Un bebé que nace a las 32 semanas ha tenido 8 semanas menos. No va "retrasado" en un sentido preocupante: simplemente empezó su vida fuera del útero antes, de modo que su cuerpo y su cerebro tienen 8 semanas menos de desarrollo que los de un bebé nacido en la fecha prevista. La edad corregida, también llamada edad ajustada, compensa esa diferencia: cuenta la edad del bebé desde la fecha en que debía haber nacido y no desde el día en que nació.
+
+Esta calculadora de edad corregida para bebé prematuro hace justo eso. Es una de las ideas más útiles para las familias de bebés prematuros, porque explica por qué un bebé que nació antes de tiempo puede sonreír, girarse, sentarse o balbucear algo más tarde que otros bebés con la misma fecha de nacimiento, y por qué muchas veces es algo totalmente esperable.
+
+## Cómo funciona la calculadora
+
+Indicas la fecha de nacimiento del bebé y las semanas y días de embarazo que se habían cumplido al nacer, lo que se llama edad gestacional. Después la herramienta hace cuatro cosas:
+
+1. Decide si el bebé fue prematuro, es decir, nacido antes de las 37 semanas.
+2. Calcula cuántos días antes de tiempo llegó, comparando el nacimiento con un embarazo a término de 40 semanas, o 280 días.
+3. Suma esos días a la fecha de nacimiento para obtener la fecha prevista de parto original.
+4. Muestra la edad desde el nacimiento y, si el bebé fue prematuro, la edad corregida contada desde la fecha prevista, en meses, semanas y días.
+
+Si tu bebé nació a las 37 semanas o más, no hace falta corrección y la herramienta solo muestra su edad real. Si todavía no ha llegado a la fecha prevista de parto, la edad corregida aún no es un número de meses, así que la herramienta indica cuántos días faltan para esa fecha.
+
+## Ejemplos con cuentas
+
+Primer ejemplo. Tu bebé nació a las 32 semanas y 0 días. Un embarazo a término son 40 semanas, así que llegó 8 semanas, o 56 días, antes de tiempo. Si ahora tiene 20 semanas de vida, restas esas 8 semanas: 20 menos 8 son 12. Su edad corregida es de 12 semanas, algo menos de 3 meses. Cuando leas en una tabla de hitos del desarrollo lo que suelen hacer los bebés de 3 meses, esa es la edad con la que debes comparar.
+
+Segundo ejemplo. Nació a las 35 semanas y 3 días. De 40 semanas y 0 días a 35 semanas y 3 días hay 4 semanas y 4 días, es decir, 32 días. La fecha prevista cae 32 días después del nacimiento. Si ahora tiene 10 semanas de vida (70 días), restas 32 días: quedan 38 días, unas 5 semanas y media de edad corregida.
+
+## Categorías de prematuridad
+
+La edad gestacional es el número de semanas de embarazo que habían pasado al nacer. La herramienta indica en qué grupo se encuentra tu bebé:
+
+- **Prematuro extremo:** menos de 28 semanas.
+- **Muy prematuro:** de 28 a 31 semanas y 6 días.
+- **Prematuro moderado:** de 32 a 33 semanas y 6 días.
+- **Prematuro tardío:** de 34 a 36 semanas y 6 días.
+- **Término temprano:** de 37 a 38 semanas y 6 días.
+- **A término:** de 39 a 40 semanas y 6 días.
+- **Término tardío:** 41 semanas a 41 semanas y 6 días.
+- **Postérmino:** 42 semanas o más.
+
+Solo se considera prematuro al bebé nacido antes de las 37 semanas, y solo ese suele necesitar corrección. Las demás etiquetas son descriptivas.
+
+## Edad corregida, edad ajustada y edad gestacional
+
+Quizá oigas hablar de edad ajustada en lugar de edad corregida. Significan lo mismo: la edad del bebé contada desde la fecha prevista de parto y no desde la de nacimiento, de modo que un bebé nacido 8 semanas antes es 8 semanas más joven en términos corregidos. La edad gestacional es otra cosa: es lo avanzado que estaba el embarazo cuando nació.
+
+## Para qué sirve la edad corregida
+
+La edad corregida es la referencia más justa para comparar a tu bebé con las tablas de hitos del desarrollo: sonreír, girarse, sentarse, gatear, caminar o decir las primeras palabras. También se usa a menudo al valorar el crecimiento, y los bebés prematuros suelen representarse en curvas de crecimiento específicas para prematuros. Los profesionales suelen usarla hasta cerca del segundo cumpleaños. Después, las pocas semanas de diferencia importan mucho menos, aunque los niños que nacieron muy pronto pueden seguir en revisiones durante más tiempo.
+
+## Para qué no sirve
+
+La edad corregida no cambia el momento de las vacunas. Las vacunas se ponen normalmente según la edad desde el nacimiento, también en los bebés prematuros, porque los bebés que nacen pronto pueden estar más expuestos a ciertas infecciones. Si tienes dudas sobre una vacuna concreta, pregunta en el centro de salud o a tu pediatra.
+
+Tampoco es una regla fija para empezar con los alimentos sólidos. Muchos servicios de salud sugieren empezar hacia los 6 meses, y algunos bebés prematuros empiezan entre los 4 y los 6 meses de edad corregida según su madurez. Tu pediatra debe guiarte, porque las señales de que el bebé está listo importan más que un número.
+
+## Qué puede cambiar el resultado
+
+Los únicos datos son la fecha de nacimiento y la edad gestacional, así que la exactitud depende de ellos. Consulta la edad gestacional en el informe de alta o en la cartilla de salud de tu bebé en lugar de fiarte de la memoria. Si la fecha prevista se modificó tras una ecografía temprana, usa las semanas y días que figuren en los registros del hospital. Una semana de diferencia puede mover bastante la edad corregida en los primeros meses.
+
+## Cómo usar la edad corregida en el día a día
+
+Muchas familias preguntan cómo aplicar este número en la práctica. Algunas ideas sencillas:
+
+- **Tablas de hitos:** busca la edad corregida de tu bebé, no la del calendario, al leer lo que hacen la mayoría de los bebés a cada edad. Trata la tabla como un margen amplio, no como una fecha límite.
+- **Comentarios de la familia:** algunos parientes comparan a tu bebé con un primo nacido el mismo mes. Puede ayudarte explicar que tu bebé debía nacer más tarde y que hay que compararlo desde la fecha prevista.
+- **Citas médicas:** en las historias clínicas suelen constar las dos edades. Pregunta cuál se aplica en cada revisión para no confundirte con dos cifras.
+
+## Errores y mitos frecuentes
+
+- **Usar la edad corregida para las vacunas.** Las vacunas siguen la edad desde el nacimiento.
+- **Corregir a bebés nacidos a las 37 semanas o más.** La corrección es para los prematuros.
+- **Corregir para siempre.** La mayoría de los profesionales dejan de hacerlo hacia los 2 años.
+- **Pensar que un hito tardío siempre indica un problema.** En los bebés prematuros es frecuente una diferencia de unas semanas, pero consulta si te preocupa.
+- **Compararlo solo con otros niños.** Cada bebé avanza a su ritmo y el margen de lo normal es amplio.
+- **Contar las semanas de adelanto desde la 38 o la 39.** La herramienta toma 40 semanas, o 280 días, como embarazo a término.
+
+## Cuándo consultar con un profesional
+
+Pide consejo si tu bebé tiene problemas para alimentarse, no gana peso, parece inusualmente flojo o rígido, no responde a los sonidos o a las caras de las personas, o si te preocupa su desarrollo. A los bebés prematuros se les suele hacer un seguimiento en consulta, y esas visitas son un buen momento para resolver dudas. Si tu bebé tiene dificultad para respirar, fiebre, está muy dormido o no se alimenta, busca atención urgente de inmediato.
+
+## Límites de esta herramienta
+
+Esta herramienta es una guía de fechas. No puede valorar la salud ni el desarrollo de tu bebé y no es un diagnóstico. Tu pediatra puede usar un enfoque algo distinto en bebés con otras condiciones de salud.
+
+## Tu privacidad
+
+Las fechas de tu bebé se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

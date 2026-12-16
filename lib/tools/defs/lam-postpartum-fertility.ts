@@ -103,5 +103,107 @@ This tool applies the standard LAM criteria. It cannot measure how fertile you a
 
 Your answers stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: "metodo-amenorrea-lactancia-mela-embarazo",
+      title: "MELA: ¿puedo quedar embarazada dando el pecho?",
+      h1: "Comprobador de fertilidad en la lactancia (MELA)",
+      description: "Comprueba si el método de amenorrea de la lactancia (MELA) te protege tras el parto y cuándo puede volver la fertilidad. Gratis, privado y según la OMS.",
+      intro: "Introduce la fecha de nacimiento de tu bebé y cómo lo alimentas. Verás si se cumplen las tres condiciones del MELA y la fecha límite para tener un método anticonceptivo listo.",
+      faqs: [
+        { q: "¿Puedo quedar embarazada dando el pecho?", a: "Sí. La fertilidad puede volver antes de la primera regla, desde unas 3 semanas tras el parto si no das el pecho de forma exclusiva. Dar el pecho por sí solo no es un método fiable salvo que se cumplan las tres condiciones del MELA." },
+        { q: "¿Cuáles son las condiciones del MELA?", a: "Que tu bebé tenga menos de 6 meses, que solo le des leche materna, de día y de noche y sin intervalos largos, y que tu regla no haya vuelto. Si las tres se cumplen, el MELA es eficaz en torno al 98 %." },
+        { q: "¿Cuándo debo empezar a usar anticonceptivos tras el parto?", a: "Ten un método preparado hacia las 3 semanas tras el parto si mantienes relaciones, porque la ovulación puede ocurrir antes de la primera regla. Pregunta a tu matrona o médico qué método te conviene." },
+        { q: "¿Qué anticonceptivos son seguros durante la lactancia?", a: "Suelen ser adecuados el preservativo, la píldora solo de progestágeno, el implante, la inyección y el DIU hormonal o de cobre, entre otros. Las píldoras combinadas con estrógenos suelen retrasarse. Consúltalo con tu profesional." },
+        { q: "¿El sangrado después del parto cuenta como regla?", a: "No. El sangrado de las primeras 8 semanas, los loquios, es normal y no cuenta como regla para el MELA. Una regla de verdad después de ese punto sí significa que la condición ya no se cumple." },
+        { q: "¿Y si saco la leche con un sacaleches?", a: "La leche extraída puede no tener el mismo efecto sobre la ovulación que el bebé mamando directamente. Si sustituyes tomas por extracción, el MELA es menos fiable y conviene usar otro método." },
+      ],
+      cta: "Ava puede responder tus dudas del posparto y recordarte la anticoncepción y las revisiones.",
+      article: `## Qué es el MELA
+
+El método de amenorrea de la lactancia, conocido como MELA (o LAM, por sus siglas en inglés), es una forma de aprovechar la lactancia para retrasar la vuelta de la ovulación después del parto. Amenorrea significa simplemente ausencia de regla. Cuando un bebé mama con frecuencia y solo toma leche materna, las hormonas que producen la leche tienden también a frenar las que desencadenan la ovulación. El MELA convierte ese efecto natural en un método de planificación familiar de corta duración.
+
+Es temporal y estricto. Solo funciona cuando se cumplen las tres condiciones a la vez. Si deja de cumplirse una sola, la protección baja y necesitas otro método. Esta herramienta comprueba las tres condiciones con tus respuestas y te dice si el MELA se aplica ahora mismo. Es la pregunta de fondo de quien busca si puede quedar embarazada dando el pecho.
+
+## Las tres condiciones
+
+1. **Tu bebé tiene menos de 6 meses.** La herramienta cuenta desde la fecha de nacimiento que introduces y muestra el día en que tu bebé cumple 6 meses.
+2. **Solo le das leche materna, de día y de noche.** Esto significa sin fórmula habitual, sin agua ni alimentos sólidos de forma regular y sin intervalos largos entre tomas. Importa dar el pecho a demanda, también por la noche.
+3. **Tu regla no ha vuelto.** El sangrado de las primeras 8 semanas tras el parto, los loquios, no cuenta como regla. Es la secreción normal mientras el útero se recupera. Una regla de verdad después de ese punto significa que la condición ya no se cumple.
+
+Cuando se cumplen las tres y el método se usa correctamente, el MELA es eficaz en torno al 98 % durante los seis primeros meses. En la vida real los resultados pueden ser menores porque los patrones de alimentación cambian, por eso mucha gente añade un método de apoyo, como el preservativo.
+
+## Cómo funciona la calculadora
+
+Introduces la fecha de nacimiento de tu bebé, eliges cómo lo alimentas (solo leche materna, sobre todo lactancia con algo de fórmula o alimentos, o sin lactancia) e indicas si tu regla ha vuelto. Después la herramienta:
+
+- calcula la edad de tu bebé en días y semanas,
+- comprueba cada una de las tres condiciones y la marca como cumplida o no cumplida,
+- te dice si el MELA se aplica ahora,
+- muestra la fecha en que tu bebé cumple 6 meses, cuando el método deja de ser fiable, y
+- muestra una fecha de "anticoncepción antes de", que es 21 días después del parto.
+
+Esa última fecha es una señal de seguridad. La ovulación puede llegar antes de la primera regla y, si no das el pecho, puede ocurrir desde aproximadamente las tres semanas tras el parto. Si tienes relaciones sexuales, conviene tener un método preparado para entonces.
+
+## Un ejemplo con fechas
+
+Tu bebé nació el 3 de marzo y hoy es 12 de mayo. De ese 3 de marzo al 31 de marzo hay 28 días, abril aporta 30 y mayo 12, en total 70 días, es decir, 10 semanas. Das solo leche materna a demanda, también de noche, y no has tenido regla desde que cesó el sangrado inicial. Se cumplen las tres condiciones, así que la herramienta indica que el MELA se aplica.
+
+El día 21 tras el parto fue el 24 de marzo (3 + 21), una fecha ya pasada, lo que recuerda que el MELA es el método en el que te apoyas. Tu bebé cumple 6 meses el 3 de septiembre. Desde el 12 de mayo faltan 19 + 30 + 31 + 31 + 3 = 114 días, unas 16 semanas.
+
+Ahora cambia una respuesta: empiezas a dar fórmula en algunas tomas. La segunda condición deja de cumplirse, la herramienta indica que el MELA no se aplica y lo sensato es elegir otro método enseguida, sin esperar a que baje la regla.
+
+## Por qué la fertilidad puede volver antes de la regla
+
+La ovulación ocurre aproximadamente dos semanas antes de la regla. Eso significa que la primera ovulación tras el parto llega primero y la regla viene después. Una mujer puede quedar embarazada antes de tener cualquier señal de que su ciclo vuelve. Por eso no tener regla no demuestra por sí solo que estés protegida, y el MELA necesita también las otras dos condiciones.
+
+## Qué acorta el período de protección
+
+Cada persona es distinta y el efecto de la lactancia varía mucho. Suelen reducir el retraso de la ovulación:
+
+- empezar fórmula o alimentos sólidos,
+- intervalos más largos entre tomas, por ejemplo cuando el bebé empieza a dormir toda la noche,
+- sustituir tomas por leche extraída, que quizá no tenga el mismo efecto que el bebé mamando directamente,
+- un chupete que sustituye tomas,
+- volver al trabajo con menos tomas.
+
+Nada de esto significa que vayas a ovular seguro, pero cada cambio hace el método menos fiable.
+
+## Anticonceptivos compatibles con la lactancia
+
+Muchos métodos son adecuados durante la lactancia: el preservativo, la píldora solo de progestágeno, el implante anticonceptivo, la inyección anticonceptiva y el DIU de cobre o el hormonal. Las píldoras combinadas, con estrógenos, suelen evitarse en las primeras semanas y a veces durante toda la lactancia, así que consulta con un profesional antes de empezar una. La herramienta enumera las opciones habituales como punto de partida, pero tu historial de salud cuenta y la decisión final es tuya y de tu profesional.
+
+## Cómo preparar el paso siguiente
+
+Como el MELA tiene fecha de fin, conviene pensar en el siguiente paso con tiempo y no cuando una condición falla.
+
+- **Elige un método antes de necesitarlo.** Muchas personas piden cita de anticoncepción en la revisión posparto de las seis semanas, un buen momento para hablar de opciones compatibles con la lactancia.
+- **Usa un método de apoyo si dudas.** Si tu patrón de tomas cambia, el preservativo es un puente sencillo mientras decides algo a más largo plazo.
+- **Vigila las señales.** Un bebé que duerme mucho más por la noche, la primera toma de fórmula o un sangrado que parece una regla son señales de que el MELA ya no te cubre.
+- **Recuerda la fecha que muestra la herramienta.** Los seis meses son el límite máximo, y el método puede terminar antes.
+- **Si quieres otro bebé pronto,** habla con tu profesional sobre un espaciado saludable entre embarazos, porque tu cuerpo necesita tiempo para recuperarse.
+
+Quien amamanta más de seis meses, o combina leche materna con sólidos, no hace nada mal. Simplemente el MELA deja de ser un método fiable en ese momento, aunque la lactancia continúe en beneficio del bebé.
+
+## Errores y mitos frecuentes
+
+- **"No tengo regla, así que no puedo quedar embarazada."** Sí puedes, porque la ovulación llega primero.
+- **"Dar el pecho a veces equivale al MELA."** Solo cuenta la lactancia exclusiva con las tres condiciones.
+- **"El MELA funciona un año."** La evidencia respalda solo los seis primeros meses.
+- **"Los loquios son mi regla."** No lo son. Es el sangrado normal tras el parto.
+- **"Notaré cuándo ovulo."** Muchas mujeres no notan la primera ovulación.
+- **"Sacarme leche es lo mismo que dar el pecho."** Puede no tener el mismo efecto sobre la ovulación.
+
+## Cuándo hablar con un profesional
+
+Habla con tu médico o matrona sobre anticoncepción en la revisión posparto o antes, sobre todo si quieres evitar un embarazo pronto. Consulta antes si crees que podrías estar embarazada, si tu regla no ha vuelto varios meses después de dejar del todo la lactancia, o si tienes sangrado abundante, fiebre, dolor intenso o flujo con mal olor después del parto, porque pueden necesitar atención rápida.
+
+## Límites de esta herramienta
+
+La herramienta aplica los criterios estándar del MELA. No mide tu fertilidad ni puede tener en cuenta todos los patrones de alimentación. El MELA termina a los 6 meses, o antes si falla una condición, por lo que conviene elegir el siguiente método antes de esa fecha. No sustituye el consejo de un profesional sanitario.
+
+## Tu privacidad
+
+Tus respuestas se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ninguna parte.`,
+    },
   },
 };

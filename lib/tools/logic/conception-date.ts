@@ -134,3 +134,38 @@ export function estimateConception(i: ConceptionInput): ConceptionEstimate {
     notes,
   };
 }
+
+/** Spanish versions of the validation messages, keyed by the English message. */
+export const CONCEPTION_ERRORS_ES: Record<string, string> = {
+  'That due date is more than two weeks ago. Please check the date.': 'Esa fecha de parto fue hace más de dos semanas. Revisa la fecha.',
+  'That due date is too far ahead for a pregnancy. Please check the date.': 'Esa fecha de parto queda demasiado lejos para un embarazo. Revisa la fecha.',
+  'The first day of your last period cannot be in the future.': 'El primer día de tu última regla no puede ser futuro.',
+  'That date is more than 42 weeks ago. Please check the date.': 'Esa fecha fue hace más de 42 semanas. Revisa la fecha.',
+  'Cycle length should be a whole number from 21 to 45 days.': 'La duración del ciclo debe ser un número entero de 21 a 45 días.',
+  'Enter the weeks and days from your scan report as whole numbers.': 'Indica las semanas y los días del informe de tu ecografía como números enteros.',
+  'Weeks at the scan should be between 4 and 41.': 'Las semanas en la ecografía deben estar entre 4 y 41.',
+  'Days should be between 0 and 6.': 'Los días deben estar entre 0 y 6.',
+  'The scan date cannot be in the future.': 'La fecha de la ecografía no puede ser futura.',
+  'These dates add up to more than 42 weeks of pregnancy. Please check them.': 'Con estas fechas el embarazo superaría las 42 semanas. Revísalas.',
+};
+
+/** Spanish version of the notes that estimateConception() produces for the same input. */
+export function conceptionNotesEs(i: ConceptionInput, e: ConceptionEstimate): string[] {
+  const notes: string[] = [];
+  if (i.method === 'due-date') {
+    notes.push('Contar 266 días hacia atrás desde la fecha de parto da el día de concepción más probable. Si tu fecha de parto salió de una ecografía temprana, se aplica el margen de unos días propio de esa ecografía.');
+    notes.push('Si hiciste FIV u otro tratamiento de fertilidad, usa mejor la fecha de la punción de óvulos o de la transferencia del embrión con la datación de tu clínica: es mucho más exacta que esta estimación.');
+  } else if (i.method === 'lmp') {
+    const c = e.cycleLength ?? 28;
+    notes.push(c === 28
+      ? 'Esto supone ovulación el día 14 de un ciclo de 28 días. Si tus ciclos son más largos o más cortos, indica tu duración habitual.'
+      : `La ovulación se sitúa 14 días antes de tu próxima regla prevista, que en un ciclo de ${c} días es el día ${c - 14} del ciclo.`);
+    if (c < 24 || c > 35) notes.push('Los ciclos de menos de 24 o más de 35 días hacen la estimación menos segura.');
+    notes.push('Si tus ciclos son irregulares, amplía tú el rango: la ovulación puede moverse una semana o más de un ciclo a otro.');
+  } else {
+    notes.push('La datación por ecografía trata el embarazo como si hubieras ovulado el día 14, así que esto es la edad del bebé, no la prueba del día exacto en que concebiste.');
+    const ga = (i.weeks as number) * 7 + (i.days as number);
+    if (ga > 13 * 7 + 6) notes.push('Las ecografías posteriores al primer trimestre datan el embarazo con menos precisión, por eso el rango es más amplio.');
+  }
+  return notes;
+}

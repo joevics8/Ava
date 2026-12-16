@@ -170,3 +170,85 @@ export function interpretLhPattern(p: LhPattern): LhInterpretation {
       };
   }
 }
+
+/** Spanish versions of LH_PATTERNS labels (same order and values). */
+export const LH_PATTERNS_ES: { value: LhPattern; label: string }[] = [
+  { value: 'positive', label: 'Línea de prueba tan oscura como la línea de control, o más' },
+  { value: 'faint', label: 'Línea de prueba tenue, más clara que la línea de control' },
+  { value: 'continued', label: 'Positiva o casi positiva varios días seguidos, o que va y viene' },
+  { value: 'pcos', label: 'Tengo SOP o ciclos muy irregulares y mis tiras me confunden' },
+  { value: 'none-once', label: 'Sin positivo este ciclo (línea de prueba ausente o muy tenue todos los días)' },
+  { value: 'none-repeated', label: 'Sin positivo durante 2 o más ciclos seguidos' },
+];
+
+/** Spanish version of interpretLhPattern. */
+export function interpretLhPatternEs(p: LhPattern): LhInterpretation {
+  switch (p) {
+    case 'positive':
+      return {
+        headline: 'Una prueba positiva indica que ha empezado tu pico de LH.',
+        points: [
+          'La ovulación suele llegar en unas 24 a 36 horas, y a veces hasta en 48 horas.',
+          'Si buscas un embarazo, el día del positivo y el día siguiente son tus mejores días. Tener relaciones cada día o día por medio en esas fechas te cubre.',
+          'Sigue el prospecto de tu kit para saber qué cuenta como positivo: normalmente una línea de prueba tan oscura como la línea de control o más, o una carita sonriente en una prueba digital.',
+          'Una vez que tienes un positivo, no hace falta seguir haciendo pruebas este ciclo.',
+        ],
+        seeClinician: false,
+      };
+    case 'faint':
+      return {
+        headline: 'Una línea tenue es normal: todas las personas producen algo de LH.',
+        points: [
+          'Una línea tenue suele significar que hay LH pero todavía no está en pico. Sigue haciendo pruebas, idealmente una o dos veces al día más o menos a las mismas horas.',
+          'No la cuentes como positiva a menos que la línea sea tan oscura como la línea de control o más (o que tu kit diga otra cosa).',
+          'La orina muy diluida puede hacer que la línea se vea más clara. Evita beber mucho en las 2 horas previas.',
+          'Las pruebas digitales y las tiras pueden diferir, así que usa una sola marca durante todo el ciclo.',
+        ],
+        seeClinician: false,
+      };
+    case 'continued':
+      return {
+        headline: 'Varios positivos seguidos son frecuentes y pueden tener más de una causa.',
+        points: [
+          'En algunos ciclos sanos la LH se mantiene elevada de 2 a 3 días, así que una racha de positivos no siempre indica un problema.',
+          'Con el síndrome de ovario poliquístico (SOP), la LH suele ser más alta que el promedio, de modo que las tiras pueden verse positivas o casi positivas sin que llegue la ovulación. El pico es entonces más difícil de interpretar.',
+          'Algunos medicamentos, un embarazo o pérdida reciente (la hormona del embarazo, la hCG, puede activar algunas tiras), la perimenopausia y algunos tratamientos de fertilidad también pueden dar tiras positivas.',
+          'Si ocurre en todos los ciclos, o tus reglas están muy separadas, pregunta a un profesional sanitario cómo comprobar si ovulas. Un análisis de progesterona una semana antes de la regla puede ayudar.',
+        ],
+        seeClinician: true,
+      };
+    case 'pcos':
+      return {
+        headline: 'Con SOP las tiras pueden ser más difíciles de leer: úsalas como una pista, no como la respuesta.',
+        points: [
+          'Con el síndrome de ovario poliquístico (SOP), la LH suele ser más alta que el promedio todo el mes, así que las tiras pueden verse oscuras o positivas muchos días sin que llegue la ovulación.',
+          'Un pico que sube y luego baja con claridad es más útil que una sola tira oscura. Algunas personas encuentran más fáciles las pruebas digitales que leen la tendencia.',
+          'Otras señales de ovulación ayudan: flujo claro y elástico, una subida sostenida de la temperatura al despertar, o un análisis de progesterona en sangre una semana antes de tu próxima regla.',
+          'Si tus reglas llegan con más de 35 días de separación, o buscas un embarazo, pregunta a un profesional sanitario cómo comprobar si ovulas. Existen tratamientos eficaces.',
+        ],
+        seeClinician: true,
+      };
+    case 'none-once':
+      return {
+        headline: 'Un ciclo sin positivo es frecuente.',
+        points: [
+          'Quizá empezaste demasiado tarde o terminaste demasiado pronto, hiciste la prueba con orina diluida, u ovulaste más tarde de lo que predecía el calendario.',
+          'No todos los ciclos incluyen ovulación. El estrés, una enfermedad, los viajes, la lactancia, los cambios de peso y las hormonas pueden retrasarla o saltársela.',
+          'El próximo ciclo, empieza un poco antes, haz pruebas durante todo tu ciclo más largo reciente y hazlas a la misma hora cada día.',
+          'Que la regla llegue más o menos en la fecha habitual es una señal tranquilizadora de que probablemente hubo ovulación.',
+        ],
+        seeClinician: false,
+      };
+    case 'none-repeated':
+      return {
+        headline: 'Conviene hablar con un profesional sanitario.',
+        points: [
+          'Dos o más ciclos sin pico pueden significar que no ovulas con regularidad, o que hay que ajustar el momento o la técnica de las pruebas.',
+          'Entre las causas frecuentes y tratables están el SOP, los problemas de tiroides, la prolactina alta, el estrés, el peso bajo y la perimenopausia.',
+          'Lleva las fechas de tus ciclos y fotos de tus pruebas. Un análisis de progesterona en sangre, y otras pruebas hormonales, pueden comprobar la ovulación.',
+          'Si tienes menos de 35 años y llevas un año intentándolo (6 meses si tienes 35 o más), o tienes reglas muy irregulares o ausentes, no esperes.',
+        ],
+        seeClinician: true,
+      };
+  }
+}

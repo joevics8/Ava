@@ -64,3 +64,32 @@ export function assessWindow(input: WindowInput): WindowResult {
 
   return { status, label: w.label, daysSince, earliestDays: w.earliest, conclusiveDays: w.conclusive, earliest, conclusive, pepUrgent, notes };
 }
+
+// ---- Spanish wording ----
+export const HIV_TEST_LABELS_ES: Record<HivTest, string> = {
+  nat: 'Análisis de sangre NAT (ARN)',
+  'lab-ag-ab': 'Análisis de sangre de laboratorio de antígeno/anticuerpo',
+  'rapid-ag-ab': 'Prueba rápida de antígeno/anticuerpo con pinchazo en el dedo',
+  'self-test-ab': 'Autotest casero solo de anticuerpos',
+};
+export const INFECTION_LABELS_ES: Record<Infection, string> = { hiv: 'VIH', chlamydia: 'Clamidia', gonorrhoea: 'Gonorrea', syphilis: 'Sífilis' };
+
+export function windowLabelEs(infection: Infection, hivTest: HivTest): string {
+  switch (infection) {
+    case 'hiv': return `VIH: ${HIV_TEST_LABELS_ES[hivTest]}`;
+    case 'chlamydia': return 'Clamidia (exudado u orina)';
+    case 'gonorrhoea': return 'Gonorrea (exudado u orina)';
+    case 'syphilis': return 'Sífilis (análisis de sangre)';
+  }
+}
+
+export function windowNotesEs(infection: Infection): string[] {
+  const notes = [
+    'Si tienes síntomas, hazte la prueba sea cual sea la fecha.',
+    'Si ha habido otras exposiciones después, cuenta desde la más reciente.',
+  ];
+  if (infection === 'hiv') notes.push('Un resultado negativo anterior a la fecha concluyente debe repetirse en esa fecha o después.');
+  if (infection === 'chlamydia' || infection === 'gonorrhoea') notes.push('Estas infecciones a menudo no dan síntomas. Una prueba antes de los 14 días puede no detectarlas, así que repítela si la haces pronto.');
+  if (infection === 'syphilis') notes.push('Los anticuerpos pueden tardar hasta 3 meses en aparecer. Hacerte la prueba antes puede ayudar si tienes una llaga o un sarpullido, pero un negativo anterior a los 90 días debe repetirse.');
+  return notes;
+}

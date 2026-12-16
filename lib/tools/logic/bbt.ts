@@ -29,9 +29,14 @@ const round = (n: number, dp = 2) => Math.round(n * 10 ** dp) / 10 ** dp;
 
 const MISSING = new Set(['-', '--', 'x', '?', '_', 'na', 'n/a', 'skip', 'missed', 'none']);
 
+/** Stable code + parameters for a message, so the UI can word it in another language. */
+export interface Coded { key: string; p?: Record<string, string | number> }
+
 export interface ParseResult {
   readings: BbtReading[];
   errors: string[];
+  /** Same length and order as errors. */
+  errorCodes: Coded[];
 }
 
 /**
@@ -42,10 +47,11 @@ export interface ParseResult {
 export function parseReadings(text: string, unit: TempUnit): ParseResult {
   const tokens = text.split(/[\s,;]+/).filter(Boolean);
   const errors: string[] = [];
+  const errorCodes: Coded[] = [];
   const readings: BbtReading[] = [];
-  if (tokens.length === 0) return { readings, errors: ['Please enter your morning temperatures, one per day.'] };
+  if (tokens.length === 0) return { readings, errors: ['Please enter your morning temperatures, one per day.'], errorCodes: [{ key: 'empty' }] };
   if (tokens.length > MAX_DAYS) {
-    return { readings, errors: [`That is ${tokens.length} entries. This tool reads up to ${MAX_DAYS} days (one cycle). Please enter one cycle at a time.`] };
+    return { readings, errors: [`That is ${tokens.length} entries. This tool reads up to ${MAX_DAYS} days (one cycle). Please enter one cycle at a time.`], errorCodes: [{ key: 'too-many', p: { n: tokens.length, max: MAX_DAYS } }] };
   }
   const [lo, hi] = RANGE[unit];
   tokens.forEach((raw, i) => {
@@ -55,17 +61,23 @@ export function parseReadings(text: string, unit: TempUnit): ParseResult {
     const disturbed = tok.endsWith('*');
     const numText = disturbed ? tok.slice(0, -1) : tok;
     if (!/^\d{1,3}(\.\d{1,3})?$/.test(numText)) {
-      if (errors.length < 3) errors.push(`Day ${day}: "${raw}" is not a temperature. Use numbers like ${unit === 'C' ? '36.45' : '97.6'}, a dash for a missed day, and use a full stop for decimals.`);
+      if (errors.length < 3) {
+        errors.push(`Day ${day}: "${raw}" is not a temperature. Use numbers like ${unit === 'C' ? '36.45' : '97.6'}, a dash for a missed day, and use a full stop for decimals.`);
+        errorCodes.push({ key: 'bad-token', p: { day, raw, ex: unit === 'C' ? '36.45' : '97.6' } });
+      }
       return void readings.push({ day, temp: null, disturbed: false });
     }
     const n = Number(numText);
     if (n < lo || n > hi) {
-      if (errors.length < 3) errors.push(`Day ${day}: ${n} is outside the usual range for a morning temperature in °${unit} (${lo} to ${hi}). Check the unit and the digits.`);
+      if (errors.length < 3) {
+        errors.push(`Day ${day}: ${n} is outside the usual range for a morning temperature in °${unit} (${lo} to ${hi}). Check the unit and the digits.`);
+        errorCodes.push({ key: 'range', p: { day, n, unit, lo, hi } });
+      }
       return void readings.push({ day, temp: null, disturbed: false });
     }
     readings.push({ day, temp: n, disturbed });
   });
-  return { readings, errors };
+  return { readings, errors, errorCodes };
 }
 
 export interface BbtShift {
@@ -101,6 +113,8 @@ export interface BbtResult {
   shift: BbtShift | null;
   /** Plain-language notes: reliability, what to check, what the result means. */
   notes: string[];
+  /** Same length and order as notes: stable keys with parameters for localisation. */
+  noteCodes: Coded[];
   /** True when the high run is long enough that a pregnancy test is worth doing. */
   suggestPregnancyTest: boolean;
 }
@@ -114,11 +128,14 @@ export function analyseBbt(readings: BbtReading[], unit: TempUnit): BbtResult {
   const usableDays = readings.filter(usable).length;
   const base = { unit, totalDays, usableDays, missingDays, disturbedDays };
   const notes: string[] = [];
+  const codes: Coded[] = [];
+  const N = (text: string, key: string, p?: Record<string, string | number>) => { notes.push(text); codes.push({ key, p }); };
 
   if (totalDays < MIN_DAYS_FOR_ANALYSIS || usableDays < 8) {
     return {
       ...base, status: 'insufficient', shift: null, suggestPregnancyTest: false,
       notes: [`Not enough readings to look for a shift. Enter at least ${MIN_DAYS_FOR_ANALYSIS} days with at least 8 usable readings. A shift can only be seen after it has happened, so keep recording until you have several higher days.`],
+      noteCodes: [{ key: 'insufficient', p: { min: MIN_DAYS_FOR_ANALYSIS } }],
     };
   }
 
@@ -148,12 +165,12 @@ export function analyseBbt(readings: BbtReading[], unit: TempUnit): BbtResult {
   }
 
   if (!found) {
-    if (unverifiedDay !== null) notes.push(`There may be a rise starting around day ${unverifiedDay}, but too many readings before it are missing or disturbed to check it properly, so it is not counted.`);
-    notes.push('No clear temperature shift was found in this chart. That does not mean you did not ovulate: the rise may not have happened yet, readings may be missing or disturbed, or your rise may be small.');
-    if (totalDays < 20) notes.push('Your chart is still short. Keep recording each morning; the shift often shows in the second half of a cycle.');
-    else notes.push('If several cycles in a row show no shift, and your periods are irregular or you have been trying to conceive for a while, speak to a doctor. A flat chart alone does not diagnose anything.');
-    addQualityNotes(notes, base);
-    return { ...base, status: 'no-shift', shift: null, suggestPregnancyTest: false, notes };
+    if (unverifiedDay !== null) N(`There may be a rise starting around day ${unverifiedDay}, but too many readings before it are missing or disturbed to check it properly, so it is not counted.`, 'unverified', { day: unverifiedDay });
+    N('No clear temperature shift was found in this chart. That does not mean you did not ovulate: the rise may not have happened yet, readings may be missing or disturbed, or your rise may be small.', 'no-shift');
+    if (totalDays < 20) N('Your chart is still short. Keep recording each morning; the shift often shows in the second half of a cycle.', 'short-chart');
+    else N('If several cycles in a row show no shift, and your periods are irregular or you have been trying to conceive for a while, speak to a doctor. A flat chart alone does not diagnose anything.', 'flat-chart');
+    addQualityNotes(N, base);
+    return { ...base, status: 'no-shift', shift: null, suggestPregnancyTest: false, notes, noteCodes: codes };
   }
 
   const { i, confirmAt, fourth, cover } = found;
@@ -183,27 +200,27 @@ export function analyseBbt(readings: BbtReading[], unit: TempUnit): BbtResult {
     highDays, highRunEnded: ended,
   };
 
-  notes.push(`BBT confirms ovulation after it has happened, so it cannot tell you when to have sex to conceive in this cycle. Use it over several cycles to learn your usual pattern.`);
-  if (fourth) notes.push('The third high reading was not quite 0.2 °C (0.4 °F) above the coverline, so a fourth reading above the coverline was needed. This is a slightly weaker shift.');
-  if (firstHighDay <= 9) notes.push('The rise started unusually early in the chart. Check that day 1 is the first day of your period, and treat this estimate with extra caution.');
-  if (firstHighDay >= 30) notes.push('The rise came late in the cycle, which suggests a longer cycle or later ovulation than usual. This is common with irregular cycles.');
+  N(`BBT confirms ovulation after it has happened, so it cannot tell you when to have sex to conceive in this cycle. Use it over several cycles to learn your usual pattern.`, 'after-the-fact');
+  if (fourth) N('The third high reading was not quite 0.2 °C (0.4 °F) above the coverline, so a fourth reading above the coverline was needed. This is a slightly weaker shift.', 'fourth');
+  if (firstHighDay <= 9) N('The rise started unusually early in the chart. Check that day 1 is the first day of your period, and treat this estimate with extra caution.', 'early-rise');
+  if (firstHighDay >= 30) N('The rise came late in the cycle, which suggests a longer cycle or later ovulation than usual. This is common with irregular cycles.', 'late-rise');
   const spread = (() => {
     const w = c.slice(Math.max(0, i - 6), i).filter((v): v is number => v !== null);
     return Math.max(...w) - Math.min(...w);
   })();
-  if (spread > 0.4) notes.push('Your readings before the rise are quite scattered, so the coverline is less reliable. A steadier routine (same time, same thermometer) makes charts easier to read.');
+  if (spread > 0.4) N('Your readings before the rise are quite scattered, so the coverline is less reliable. A steadier routine (same time, same thermometer) makes charts easier to read.', 'scattered');
   const nearShift = readings.slice(Math.max(0, i - 3), Math.min(totalDays, i + 5)).some(r => r.temp !== null && r.disturbed);
-  if (nearShift) notes.push('One or more readings close to the rise were marked as disturbed and left out. If illness, alcohol or poor sleep affected the days around the rise, the estimate could be off by a day or two.');
-  addQualityNotes(notes, base);
+  if (nearShift) N('One or more readings close to the rise were marked as disturbed and left out. If illness, alcohol or poor sleep affected the days around the rise, the estimate could be off by a day or two.', 'near-disturbed');
+  addQualityNotes(N, base);
 
   const suggestPregnancyTest = !ended && highDays >= 18;
-  if (suggestPregnancyTest) notes.push('Your temperatures have stayed high for 18 days or more. That can be an early sign of pregnancy, so a pregnancy test is worth doing.');
+  if (suggestPregnancyTest) N('Your temperatures have stayed high for 18 days or more. That can be an early sign of pregnancy, so a pregnancy test is worth doing.', 'high-18');
 
-  return { ...base, status: 'shift', shift, notes, suggestPregnancyTest };
+  return { ...base, status: 'shift', shift, notes, noteCodes: codes, suggestPregnancyTest };
 }
 
-function addQualityNotes(notes: string[], b: { missingDays: number; disturbedDays: number; usableDays: number; totalDays: number }) {
-  if (b.missingDays >= 5) notes.push(`${b.missingDays} days are missing. With this many gaps the chart is hard to read and a real shift could be missed.`);
-  else if (b.missingDays > 0) notes.push(`${b.missingDays} missing ${b.missingDays === 1 ? 'day was' : 'days were'} left blank, not guessed.`);
-  if (b.disturbedDays > 0) notes.push(`${b.disturbedDays} reading${b.disturbedDays === 1 ? ' was' : 's were'} marked as disturbed and ignored in the calculation. Fever, alcohol, a short night, travel or a different waking time can all push a reading up or down.`);
+function addQualityNotes(N: (text: string, key: string, p?: Record<string, string | number>) => void, b: { missingDays: number; disturbedDays: number; usableDays: number; totalDays: number }) {
+  if (b.missingDays >= 5) N(`${b.missingDays} days are missing. With this many gaps the chart is hard to read and a real shift could be missed.`, 'missing-many', { n: b.missingDays });
+  else if (b.missingDays > 0) N(`${b.missingDays} missing ${b.missingDays === 1 ? 'day was' : 'days were'} left blank, not guessed.`, 'missing-few', { n: b.missingDays });
+  if (b.disturbedDays > 0) N(`${b.disturbedDays} reading${b.disturbedDays === 1 ? ' was' : 's were'} marked as disturbed and ignored in the calculation. Fever, alcohol, a short night, travel or a different waking time can all push a reading up or down.`, 'disturbed', { n: b.disturbedDays });
 }

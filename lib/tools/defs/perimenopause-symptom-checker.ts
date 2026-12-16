@@ -125,5 +125,125 @@ Get help the same day for chest pain, fainting, or thoughts of harming yourself.
 
 Menopause is a normal stage of life everywhere, but it is often not talked about. You can start with a general practitioner, a gynaecologist or a clinic you trust. Ask for a thyroid test and a blood count if you feel exhausted, and say clearly which symptoms bother you most. Take your symptom diary with you.`,
     },
+    es: {
+      slug: "test-de-perimenopausia",
+      title: "Test de Perimenopausia: ¿Son Síntomas del Cambio?",
+      h1: "Test de perimenopausia",
+      description: "Responde unas preguntas sobre tu edad, tu regla, sofocos, sueño y ánimo para ver cuánto se parecen a la perimenopausia y cuándo ir al médico.",
+      intro: "Responde una lista breve sobre tu edad, tu regla y los síntomas que has notado. Verás cuánto se parece tu patrón a la transición a la menopausia, qué cosas no se explican por ella y cuándo conviene consultar a un médico. No es un diagnóstico.",
+      faqs: [
+        { q: "¿Cuáles son los primeros signos de perimenopausia?", a: "El más común es un cambio en la regla: intervalos más cortos o más largos, o sangrado más ligero o más abundante. Suelen seguirle sofocos, sudores nocturnos, mal sueño, cambios de ánimo y sequedad vaginal, aunque varían mucho de una mujer a otra." },
+        { q: "¿A qué edad empieza la perimenopausia?", a: "Suele empezar en la década de los 40, aunque algunas mujeres notan cambios al final de los 30. La edad media de la menopausia ronda los 51 años y los síntomas suelen durar varios años, a veces entre 7 y 9 o más." },
+        { q: "¿Cuál es la diferencia entre perimenopausia y menopausia?", a: "La perimenopausia es la etapa previa, en la que las hormonas fluctúan y la regla cambia. La menopausia es un único momento que se confirma cuando llevas 12 meses seguidos sin regla. Los años posteriores se llaman posmenopausia." },
+        { q: "¿Necesito un análisis de sangre para saber si estoy en la perimenopausia?", a: "Normalmente no. Si tienes más de 45 años y síntomas típicos, un médico suele reconocerla sin pruebas. Las hormonas oscilan de una semana a otra, así que un solo resultado puede confundir. Pueden pedirse análisis si tienes menos de 45 años o el cuadro no está claro." },
+        { q: "¿Puedo quedarme embarazada durante la perimenopausia?", a: "Sí. La fertilidad baja, pero la ovulación aún puede producirse, incluso con reglas irregulares. Si no quieres un embarazo, sigue usando anticoncepción hasta que un médico te diga que puedes dejarla, normalmente 2 años tras la última regla si tienes menos de 50 años y 1 año si tienes más." },
+        { q: "¿Qué otras cosas pueden causar síntomas parecidos?", a: "Problemas de tiroides, anemia, embarazo, estrés, depresión, algunos medicamentos y la anticoncepción hormonal pueden dar síntomas similares. Por eso el sangrado muy abundante, el sangrado tras el sexo o entre reglas y los cambios de peso sin explicación deben revisarse y no darse por perimenopausia." },
+        { q: "¿Cuándo debo ir al médico por la perimenopausia?", a: "Si los síntomas afectan tu sueño, tu ánimo, tu trabajo o tus relaciones, si el sangrado es muy abundante o dura más de 7 días, o si sangras tras 12 meses sin regla. Una regla que se salta o desaparece antes de los 40 también necesita una revisión adecuada." },
+      ],
+      cta: "Ava, el bot de Telegram, te ayuda a registrar tu ciclo y tus síntomas para llevarlos a la consulta.",
+      article: `## Qué hace este test de perimenopausia
+
+Esta herramienta es una lista de comprobación breve, no una prueba médica. Indicas tu edad, describes cómo se ha comportado tu regla en el último año, marcas los síntomas que has notado y señalas si hay alguna señal de alerta. Con eso, te muestra cuánto se parece tu patrón a la transición a la menopausia, qué cosas no se explican por ella y cuándo conviene consultar a un médico.
+
+No diagnostica: solo un profesional que conozca tu historia puede decir qué hay detrás de tus síntomas.
+
+## Perimenopausia, menopausia y posmenopausia
+
+- La perimenopausia es la transición previa a la última regla. Las hormonas, sobre todo los estrógenos, suben y bajan de forma impredecible y empiezan los síntomas.
+- La menopausia es un momento concreto. Se confirma cuando llevas 12 meses seguidos sin regla y no hay otra razón, como embarazo, anticoncepción hormonal o cirugía.
+- La posmenopausia es todo el tiempo que viene después.
+
+## Edades de referencia
+
+- La menopausia suele llegar entre los 45 y los 55 años. La edad media ronda los 51.
+- La perimenopausia suele empezar en la década de los 40, aunque algunas mujeres notan cambios al final de los 30.
+- Los síntomas suelen durar varios años. Se citan duraciones de entre 4 y 9 años, y en algunas mujeres es más.
+- La menopausia entre los 40 y los 45 años se llama precoz. Antes de los 40 se habla de menopausia prematura o insuficiencia ovárica prematura. En ambos casos conviene una revisión médica.
+
+Son cifras orientativas. El tabaco, algunos tratamientos oncológicos y la extirpación de los ovarios pueden adelantar la menopausia.
+
+## Síntomas de la perimenopausia
+
+No todas las mujeres tienen todos, y algunas tienen muy pocos. Los más frecuentes son:
+
+- cambios en la regla: intervalos más cortos o más largos, reglas que se saltan, sangrado más ligero o más abundante
+- sofocos y sudores nocturnos
+- mal sueño, incluso sin sudores
+- ánimo bajo, ansiedad, irritabilidad y niebla mental
+- sequedad vaginal, molestias en las relaciones sexuales y menos deseo
+- más urgencia al orinar o infecciones de orina
+- dolor de articulaciones, dolores de cabeza y palpitaciones
+
+Los primeros signos de perimenopausia casi siempre empiezan por la regla. Los sofocos, los sudores nocturnos y la sequedad vaginal son los más típicos de la bajada de estrógenos. El mal sueño, el ánimo bajo y la niebla mental aparecen en la perimenopausia, pero también por otras muchas razones, y por eso el test les da menos peso.
+
+## Cómo funciona la comprobación
+
+Cada respuesta suma puntos: tu franja de edad, el patrón de tu regla y los síntomas que marcas, con más peso para los más característicos. Por ejemplo, los sofocos, los sudores nocturnos y la sequedad vaginal suman 2 puntos cada uno, y el resto de síntomas, 1. El total se traduce en una de cuatro descripciones:
+
+- tu patrón no se parece mucho a la transición
+- se parece en parte
+- se parece mucho
+- llevas 12 meses o más sin regla, lo que encaja con la definición de menopausia
+
+El resultado describe un patrón, no es una predicción ni un diagnóstico. Antes de los 40 años nunca dice que se parece mucho, porque primero hay que descartar otras causas. Y si tu regla queda oculta por anticoncepción hormonal, un DIU hormonal, una histerectomía, un embarazo o la lactancia, el test avisa de que la regla no sirve de guía y se mantiene prudente.
+
+## Un ejemplo con números
+
+Imagina a una mujer de 47 años cuya regla ha cambiado de ritmo y que tiene sofocos, sudores nocturnos y problemas para dormir. Los puntos serían: 2 por la edad (entre 45 y 55), 3 por el cambio en la regla, 2 por los sofocos, 2 por los sudores nocturnos y 1 por el sueño. Total: 2 + 3 + 2 + 2 + 1 = 10. Con 9 puntos o más, el test dice que las respuestas se parecen mucho a la transición.
+
+Otra mujer de 43 años con la regla regular que solo marca mal sueño y ánimo bajo suma 1 + 0 + 1 + 1 = 3. Con menos de 5 puntos, el resultado es que no se parece mucho. Eso no significa que no le pase nada: significa que el patrón no es el típico y que conviene mirar otras causas. Entre 5 y 8 puntos, por ejemplo 47 años con la regla cambiada y ningún síntoma (2 + 3 = 5), hay algunos rasgos, pero no un patrón claro.
+
+## Lo que la perimenopausia no explica
+
+Algunas cosas no son simplemente el cambio y deben revisarse.
+
+- El sangrado muy abundante, como empapar una compresa o un tampón cada una o dos horas o expulsar coágulos grandes. Puede causar anemia y deberse a miomas o pólipos.
+- El sangrado entre reglas o después de las relaciones sexuales.
+- Las reglas de más de 7 días o los ciclos de menos de 21 días.
+- Cualquier sangrado tras 12 meses sin regla. Suele no ser grave, pero siempre hay que revisarlo.
+- Los síntomas de tiroides. Un tiroides hiperactivo puede dar latidos acelerados, temblor, intolerancia al calor y pérdida de peso. Uno hipoactivo, cansancio, sensación de frío, piel seca y ánimo bajo. Un análisis de sangre sencillo permite distinguirlos.
+- El dolor pélvico o la hinchazón que no se pasan.
+- Un retraso de la regla cuando podrías estar embarazada: primero, una prueba de embarazo.
+- El dolor en el pecho, los desmayos, la sensación de desesperanza o los pensamientos de hacerte daño. Necesitan ayuda el mismo día.
+
+## ¿Hace falta un análisis de sangre?
+
+Si tienes más de 45 años y síntomas típicos, un médico suele reconocer la perimenopausia solo con tu historia. Un único resultado hormonal puede confundir porque los niveles cambian de una semana a otra. Los análisis resultan más útiles antes de los 45, cuando el cuadro no está claro o para descartar tiroides o anemia.
+
+## Anticoncepción y embarazo
+
+Que baje la fertilidad no significa que desaparezca. Si no quieres un embarazo, sigue usando anticoncepción hasta que un médico te diga que puedes dejarla. La pauta habitual es esperar 2 años después de la última regla si tienes menos de 50 años y 1 año si tienes 50 o más.
+
+## Por qué los síntomas se sienten tan distintos de una mujer a otra
+
+La perimenopausia no es una bajada constante. Los estrógenos pueden subir y bajar de un mes a otro, así que puedes tener varias semanas malas seguidas de una etapa tranquila. Un patrón que se repite durante varios meses dice más que una sola mala semana.
+
+## Errores y mitos frecuentes
+
+- Pensar que solo cuenta si la regla desaparece: los síntomas pueden empezar años antes.
+- Creer que ya no puedes quedarte embarazada porque tu ciclo es irregular.
+- Atribuirlo todo a la perimenopausia, incluido el sangrado abundante o el que aparece entre reglas.
+- Tomar el resultado de un test como un diagnóstico.
+
+## Cómo prepararte para la consulta
+
+Un diario de síntomas es muy útil. Apunta durante unas semanas las fechas de la regla, los sofocos, el sueño y el ánimo, y llévalo a la consulta. Puedes decir, por ejemplo: mi regla ha cambiado en los últimos meses y me gustaría saber si podría ser perimenopausia. Y preguntar si conviene revisar también el tiroides y el hierro.
+
+## Qué puede ayudar
+
+Entre las opciones están la terapia hormonal sustitutiva, que para la mayoría de las mujeres es el tratamiento más eficaz contra los sofocos, los medicamentos sin hormonas, las terapias psicológicas como la cognitivo-conductual, los estrógenos vaginales para la sequedad, la actividad física regular, no fumar, reducir el alcohol y la cafeína y mantener el dormitorio fresco. Un profesional debe valorar contigo las ventajas y los riesgos de cada una.
+
+## Cuándo acudir al médico
+
+Busca ayuda el mismo día si tienes dolor en el pecho, desmayos o pensamientos de hacerte daño. Pide cita pronto si tienes sangrado muy abundante, sangrado entre reglas o tras el sexo, cualquier sangrado tras 12 meses sin regla, una regla que se salta o desaparece antes de los 40 o síntomas de tiroides. Pide una cita de rutina si los síntomas afectan tu sueño, tu ánimo, tu trabajo o tus relaciones.
+
+## Límites de esta herramienta
+
+El test solo usa lo que tú indicas. No mide hormonas, no examina nada y no puede decirte la causa de tus síntomas ni cuánto durará tu transición. Úsalo como punto de partida para hablar con un profesional.
+
+## Tu privacidad
+
+Los datos que escribes se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

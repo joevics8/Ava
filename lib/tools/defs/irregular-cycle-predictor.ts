@@ -90,5 +90,94 @@ This tool uses only the dates you enter. It is a guide to your pattern, not a me
 
 The cycle lengths and dates you enter stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: "calculadora-de-ciclo-irregular",
+      title: "Calculadora de Ciclo Irregular y Ventana Fértil",
+      h1: "Calculadora de ciclo irregular",
+      description: "Escribe la duración de tus últimos ciclos para ver tu media, tu rango y una ventana probable para tu próxima regla y tus días fértiles. Gratis y privada.",
+      intro: "Escribe la duración de tus últimos 3 a 12 ciclos y la fecha de tu última regla. Verás un rango para tu próxima regla en lugar de una sola fecha.",
+      faqs: [
+        { q: "¿Qué se considera un ciclo menstrual irregular?", a: "Los ciclos que varían más de unos 7 a 9 días de un mes a otro, o que con frecuencia duran menos de 21 días o más de 35." },
+        { q: "¿Cómo calcula la herramienta mi ventana fértil?", a: "Con una regla de calendario habitual: el primer día fértil es tu ciclo más corto menos 18 días, y el último es tu ciclo más largo menos 11 días, contados desde el primer día de tu última regla." },
+        { q: "¿Puedo usarla para evitar el embarazo?", a: "No. Con ciclos irregulares la ventana es amplia y la ovulación es difícil de predecir. Usa un método anticonceptivo fiable y habla con un profesional." },
+        { q: "¿Cuándo debo ir al médico por reglas irregulares?", a: "Si la regla se detiene durante 3 meses o más, es muy abundante o dolorosa, viene con menos de 21 días de separación, o si buscas un embarazo y tus ciclos son irregulares." },
+        { q: "¿Un ciclo de 34 días es normal?", a: "Un ciclo de 34 días entra dentro del rango habitual de 21 a 35 días y puede ser regular si se repite cada mes. En ese caso la ovulación suele caer más tarde que el día 14. Si oscila mucho, un rango es más honesto que una sola fecha." },
+        { q: "¿Cuántos ciclos necesito escribir?", a: "Al menos tres y hasta doce. Con seis o más el rango es más fiable, porque tres ciclos pueden no incluir tu ciclo más corto o más largo." },
+      ],
+      cta: "Ava aprende tu ciclo real con el tiempo y te dice qué es normal en tu caso.",
+      article: `## Qué es un ciclo menstrual irregular
+
+El ciclo menstrual se cuenta desde el primer día de una regla hasta el primer día de la siguiente. En muchos adultos un ciclo típico dura entre 21 y 35 días. Se habla de ciclo menstrual irregular cuando su duración cambia mucho de un mes a otro, a menudo más de 7 a 9 días, o cuando con frecuencia dura menos de 21 días o más de 35. La variación es muy común en los primeros años tras la primera regla, después de un embarazo y un parto, durante la lactancia y en los años previos a la menopausia. Muchas personas con ciclos irregulares están sanas, pero un patrón que cambia de repente o que viene con otros síntomas merece una consulta.
+
+## Por qué un rango funciona mejor que una fecha
+
+La mayoría de las aplicaciones de calendario dan una única fecha prevista para tu próxima regla. Eso solo funciona si tu ciclo dura casi lo mismo cada vez. Cuando varía, una sola fecha suele fallar, y fallar una y otra vez hace que desconfíes de tu propio cuerpo. Esta calculadora de ciclo irregular plantea otra cosa. Escribes las duraciones de tus ciclos más recientes, desde un mínimo de tres hasta doce, y el primer día de tu última regla. La herramienta te muestra:
+
+- tu ciclo medio, el más corto y el más largo,
+- cuánto varían tus ciclos, que es la diferencia entre el más largo y el más corto,
+- un rango para tu próxima regla, desde la fecha más temprana hasta la más tardía, con una fecha más probable en el medio, y
+- una estimación de tu ventana fértil con un método de calendario habitual.
+
+Además clasifica tu patrón como regular, con irregularidad leve o irregular. Una variación de 7 días o menos se describe como regular, de 8 a 9 días como irregularidad leve y de 10 días o más como irregular.
+
+## La estimación de la ventana fértil
+
+Con ciclos irregulares, el método del calendario usa el más corto y el más largo de los últimos ciclos. El día 1 es el primer día de la regla. El primer día fértil es tu ciclo más corto menos 18, y el último es tu ciclo más largo menos 11. La idea es que la ovulación ocurre unos 14 días antes de la siguiente regla, que los espermatozoides pueden vivir hasta 5 días y que el óvulo vive alrededor de un día, de modo que la ventana se abre antes y se cierra después cuando los ciclos varían. Cuanto más varían tus ciclos, más ancha es la ventana. Si tu ciclo más corto es muy corto, la regla puede no dar un día de inicio razonable, y la herramienta te lo dice.
+
+## Un ejemplo con las cuentas hechas
+
+Supón que tus últimos cinco ciclos duraron 28, 32, 26, 35 y 30 días, y que tu última regla empezó el 1 de junio. La suma es 28 + 32 + 26 + 35 + 30 = 151, y 151 entre 5 da un promedio de 30,2 días. El más corto es 26 y el más largo 35, así que la variación es de 9 días, y la herramienta lo llama irregularidad leve.
+
+Tu próxima regla podría llegar a partir del 27 de junio (1 de junio más 26 días), lo más probable es hacia el 1 de julio (1 de junio más 30 días, que es el promedio redondeado) y como tarde el 6 de julio (1 de junio más 35 días). La ventana fértil va del día 8 (26 menos 18) al día 24 (35 menos 11), es decir, del 8 de junio al 24 de junio. Son 17 días. Es una ventana ancha porque tus ciclos varían, y muestra por qué predecir un único día no es fiable.
+
+Si en cambio tus ciclos fueran de 28, 29, 28 y 30 días, la variación sería de 2 días y la ventana de unos 10 días, mucho más estrecha y útil.
+
+## No es un método anticonceptivo
+
+Esta estimación no debe usarse para evitar un embarazo. Con ciclos irregulares la ventana fértil es amplia, y la ovulación puede llegar antes o después de lo que esperas, a veces más de una vez en el ciclo o ninguna. Un método anticonceptivo fiable, como el preservativo, la píldora, un implante, una inyección o un DIU, protege mucho mejor. Un profesional puede ayudarte a elegir.
+
+## Si buscas un embarazo
+
+Si quieres quedarte embarazada, la ventana te indica cuándo concentrarte. Tener relaciones cada día o cada dos días dentro de la ventana da más probabilidades. Los tests de ovulación y observar los cambios del moco cervical pueden afinar los días. Si llevas un año intentándolo sin éxito, o seis meses si tienes más de 35 años, o si tus reglas son muy espaciadas, consulta antes con un profesional.
+
+## Ciclos largos, como un ciclo de 34 días
+
+Un ciclo de 34 días es más largo que los 28 de los libros, pero puede ser regular si se repite cada mes. En ese caso la ovulación suele caer más tarde, hacia el día 20, y no el día 14. Si tu ciclo es regular a 34 días, la calculadora trabajará con esa duración. Si oscila entre 28 y 40 días, la respuesta honesta es un rango, y eso es lo que te da.
+
+## Causas frecuentes de un ciclo irregular
+
+Muchas cosas pueden alterar el ciclo: el estrés, los cambios grandes de peso, el ejercicio intenso, comer poco, los problemas de tiroides, el síndrome de ovario poliquístico, el uso reciente de anticonceptivos hormonales, la lactancia, algunos medicamentos, la prolactina alta y la perimenopausia. Una enfermedad, un viaje o el trabajo por turnos también pueden alargar o acortar un ciclo concreto.
+
+## Cuántos ciclos necesitas
+
+La herramienta pide al menos tres ciclos y acepta hasta doce. Tres ciclos dan una idea aproximada, pero pueden no incluir tu ciclo más largo o más corto, y entonces el rango sale demasiado estrecho. Seis o más es mejor, y doce dan una imagen más clara de tu variación real.
+
+Usa solo ciclos de una etapa en que tu cuerpo seguía su propio ritmo. Los ciclos durante un anticonceptivo hormonal, en las primeras semanas tras el parto o poco después de una pérdida gestacional no reflejan tu patrón habitual.
+
+## Errores y mitos frecuentes
+
+- Fiarte de una sola fecha prevista. Usa el rango.
+- Contar desde el final de la regla. Cuenta desde el primer día de sangrado.
+- Incluir ciclos de cuando tomabas anticonceptivos hormonales.
+- Usar tres ciclos cuando tienes más anotados.
+- Usar la ventana para evitar el embarazo.
+- Ignorar un patrón que cambia de golpe. Coméntalo con un profesional.
+
+## Cuándo consultar a un profesional
+
+Pide cita si la regla se detiene durante 3 meses o más y no estás embarazada, si viene con menos de 21 días de separación, dura más de 7 días, es muy abundante o dolorosa, o si sangras entre reglas o después del sexo. Consulta también si tienes exceso de vello, acné intenso, cambios de peso sin explicación, salida de leche sin estar dando el pecho, o si buscas un embarazo con ciclos irregulares. Hazte antes una prueba de embarazo si existe alguna posibilidad, y usa tu ciclo más largo para decidir cuándo se considera que la regla se retrasa.
+
+## Consejos para un mejor seguimiento
+
+Anota el primer día de cada regla, aunque no sea como esperabas. Añade notas sobre estrés, viajes, enfermedades y medicamentos nuevos. A partir de seis ciclos, tu rango será más fiable. Sirve una aplicación o un calendario de papel, y el bot de Telegram puede guardar tus fechas en un solo lugar.
+
+## Límites de esta herramienta
+
+Solo usa las fechas que escribes. Es una guía de tu patrón, no una evaluación médica, y no puede decirte por qué tus ciclos son irregulares ni cuándo ovularás.
+
+## Tu privacidad
+
+Las duraciones y fechas que escribes se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

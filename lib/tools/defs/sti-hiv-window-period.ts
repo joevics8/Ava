@@ -94,5 +94,95 @@ This tool lists typical windows only. It cannot tell you whether you are infecte
 
 Your dates stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'periodo-ventana-vih-its-calculadora',
+      title: 'Periodo Ventana del VIH y las ITS: Calculadora',
+      h1: 'Calculadora del periodo ventana del VIH y las ITS',
+      description: "Indica la fecha de una posible exposición y mira cuándo es fiable una prueba de VIH, clamidia, gonorrea o sífilis y cuándo repetirla. Privado.",
+      intro: 'Elige la infección, el tipo de prueba y la fecha de la exposición. Verás cuándo puedes fiarte del resultado y cuándo repetirlo.',
+      faqs: [
+        { q: "¿Qué es el periodo ventana del VIH?", a: "Es el tiempo entre una exposición y el momento en que una prueba puede detectar la infección de forma fiable. Una prueba dentro de ese periodo puede dar un falso negativo." },
+        { q: "¿Cuándo hacerse la prueba de VIH tras una exposición?", a: "Depende de la prueba. Un análisis de laboratorio de antígeno/anticuerpo puede detectarlo desde unos 18 días y es concluyente hacia los 45. Las pruebas rápidas y los autotests pueden tardar hasta 90 días en ser concluyentes." },
+        { q: "¿Qué es la profilaxis posexposición (PEP)?", a: "Es un tratamiento corto que puede prevenir el VIH tras una posible exposición. Hay que empezarlo en las primeras 72 horas, así que busca atención de inmediato si es tu caso." },
+        { q: "¿Debo hacerme la prueba antes si tengo síntomas?", a: "Sí. Si tienes síntomas, hazte la prueba sea cual sea la fecha y repítela más adelante si el resultado es negativo dentro del periodo ventana." },
+        { q: "¿Cuánto tarda en detectarse la clamidia o la gonorrea?", a: "Las pruebas de exudado u orina son fiables desde unos 14 días después de la exposición. Si te las haces antes, conviene repetirlas." },
+      ],
+      cta: 'Ava puede resolver tus dudas de salud de forma privada y sin juzgarte.',
+      article: `## Qué es el periodo ventana
+
+Después de que un microorganismo entra en tu cuerpo, pasa un tiempo hasta que una prueba puede detectarlo. Algunas pruebas buscan el propio microorganismo; otras, proteínas suyas o los anticuerpos, las proteínas que fabrica tu sistema inmunitario como respuesta. El tiempo entre la exposición y el momento en que una prueba da una respuesta fiable se llama periodo ventana. Un resultado negativo dentro de ese periodo puede ser erróneo, por eso la fecha de la exposición importa tanto como la prueba que elijas.
+
+Si te preguntas cuándo hacerte la prueba de VIH tras una exposición, esta herramienta toma la fecha de la posible exposición, la infección que te preocupa y, en el VIH, el tipo de prueba. Te muestra desde qué fecha una prueba puede detectar la infección y desde cuándo un negativo es concluyente, y dónde cae hoy: demasiado pronto, ya se puede hacer la prueba, o ya pasó la fecha concluyente.
+
+## Periodos que usa la calculadora
+
+Las cifras siguen las pautas publicadas habitualmente, como las de los CDC y el NHS.
+
+- **VIH, análisis de sangre NAT (ARN):** puede detectar el VIH desde unos 10 días y es concluyente hacia los 33 días.
+- **VIH, análisis de sangre de laboratorio de antígeno/anticuerpo:** detecta desde unos 18 días y es concluyente hacia los 45 días.
+- **VIH, prueba rápida de antígeno/anticuerpo con pinchazo en el dedo:** desde unos 18 días, con resultado concluyente hacia los 90 días.
+- **VIH, autotest casero solo de anticuerpos:** desde unos 23 días y concluyente hacia los 90 días.
+- **Clamidia y gonorrea, exudado u orina:** fiables desde unos 14 días después de la exposición.
+- **Sífilis, análisis de sangre:** puede tardar hasta unos 3 meses (90 días) en ser concluyente.
+
+La herramienta usa estos números para calcular las fechas. Tu centro puede emplear plazos algo distintos según su prueba; si es así, sigue su consejo.
+
+## Cómo funciona
+
+Para la prueba y la infección que elijas, la herramienta suma a la fecha de exposición los días del primer momento fiable y de la fecha concluyente. Si hoy es antes de la primera fecha, indica que es pronto. Si hoy está entre las dos, indica que una prueba puede detectar la infección, pero que un negativo debe repetirse. Si hoy es la fecha concluyente o posterior, indica que un negativo es concluyente para esa exposición. En la sífilis no hay una primera fecha firme, así que solo se muestra la concluyente.
+
+En el VIH, además, la herramienta comprueba si la exposición fue hace unos 3 días o menos. En ese caso avisa de que la profilaxis posexposición, conocida como PEP, aún puede funcionar y de que debes buscar atención urgente.
+
+## Un ejemplo con números
+
+Imagina que tuviste una relación sin preservativo el 1 de marzo y hoy es 21 de marzo, es decir, han pasado 20 días. Te preocupa el VIH y planeas hacerte un análisis de laboratorio de antígeno/anticuerpo. La primera fecha fiable es el día 18, o sea el 19 de marzo; la fecha concluyente es el día 45, que cae el 15 de abril, porque 1 de marzo más 45 días es el 15 de abril. Hoy es el día 20: la prueba ya es posible y un positivo sería real, pero un negativo no sería definitivo. La herramienta sugiere repetirla a partir del 15 de abril. Si en cambio usaras un autotest casero solo de anticuerpos, el día 20 seguiría siendo pronto, porque su primera fecha es el día 23, es decir, el 24 de marzo.
+
+## VIH: actúa en las primeras 72 horas
+
+Si crees que pudiste exponerte al VIH en las últimas 72 horas, acude cuanto antes a urgencias o a un centro de salud sexual y pregunta por la PEP. Es un tratamiento de corta duración que puede evitar que el VIH se establezca, y funciona mejor cuanto antes se empieza. No esperes a un resultado de prueba para preguntar. En muchos lugares también se ofrece a través de farmacias o líneas de ayuda, así que consulta con el servicio de salud de tu zona.
+
+## Qué prueba elegir y dónde hacerla
+
+Si puedes elegir, el análisis de sangre de laboratorio de antígeno/anticuerpo es una buena opción para el VIH, porque detecta la infección antes y llega a un resultado concluyente antes que la mayoría de las pruebas rápidas y caseras. La prueba NAT es la más temprana, pero suele reservarse para situaciones concretas, como tras una exposición de alto riesgo, y es un profesional quien decide cuándo hace falta. Las pruebas rápidas y los autotests son cómodos y privados, y resultan muy útiles siempre que esperes a la fecha concluyente antes de dar un negativo por definitivo.
+
+Normalmente puedes hacerte la prueba en un centro de salud sexual, en planificación familiar, en tu centro de atención primaria, en un hospital, en una ONG o en una farmacia que las ofrezca. Muchos servicios son gratuitos o de bajo coste y confidenciales. El personal está acostumbrado a estas consultas y no te juzgará. Si no sabes adónde ir, llama a la línea de salud de tu zona.
+
+Lleva la fecha de la exposición y, si puedes, el tipo de exposición, por ejemplo relación vaginal, anal u oral, o un pinchazo con aguja. Eso ayuda a elegir qué pruebas y qué plazos encajan con tu situación.
+
+## Qué puede y qué no puede decirte un resultado
+
+Un positivo debe confirmarse en un centro sanitario y, a partir de ahí, puede empezar el tratamiento. Un negativo hecho después de la fecha concluyente, sin nuevas exposiciones desde entonces, es un resultado fiable. Un negativo anterior no descarta la infección. Si ha habido otras exposiciones después de la primera, cuenta desde la más reciente. Si tienes síntomas, hazte la prueba sea cual sea la fecha y cuéntale al profesional lo que notas.
+
+Algunas infecciones no dan síntomas con frecuencia. La clamidia y la gonorrea, en particular, pueden pasar desapercibidas, así que no tener síntomas no es motivo para saltarte la prueba.
+
+## Otras infecciones
+
+La hepatitis B y C, el herpes, el VPH, la tricomoniasis y el Mycoplasma genitalium tienen pruebas y periodos distintos, y algunas no forman parte de los controles habituales. Pregunta en un centro qué pruebas se ajustan a tu situación. En muchos lugares hay vacunas contra la hepatitis B y el VPH, y vale la pena informarse.
+
+## Cómo protegerte y proteger a otros mientras esperas
+
+Hasta tener un resultado concluyente, usa preservativo o evita las relaciones, y si das positivo valora avisar a tus parejas recientes para que también se hagan la prueba. Muchos centros pueden ayudar a avisarlas sin revelar tu nombre. Para la mayoría de las infecciones de transmisión sexual existe tratamiento, y muchas se resuelven con un ciclo corto de antibióticos; el VIH, con tratamiento, es hoy una condición crónica controlable.
+
+## Errores y mitos frecuentes
+
+- **Hacerte la prueba al día siguiente de una exposición.** Es demasiado pronto para cualquier prueba.
+- **Tomar un único negativo como respuesta final.** Un negativo dentro del periodo ventana debe repetirse.
+- **No hacerte la prueba porque te encuentras bien.** Muchas infecciones no dan síntomas.
+- **Esperar al resultado para pedir la PEP.** La PEP depende del tiempo.
+- **Creer que un autotest es tan temprano como uno de laboratorio.** Los de solo anticuerpos tienen periodos más largos.
+- **Ignorar nuevas exposiciones.** El reloj se reinicia desde la última exposición.
+
+## Cuándo buscar atención
+
+Busca atención urgente si pudiste exponerte al VIH en las últimas 72 horas o si has sufrido una agresión sexual. Consulta pronto con un profesional si tienes flujo inusual, dolor al orinar, llagas, sarpullido, dolor en la parte baja del abdomen, dolor en las relaciones o ganglios inflamados. Si estás embarazada, cuéntale a tu profesional cualquier exposición, porque algunas infecciones pueden afectar al bebé.
+
+## Límites de esta herramienta
+
+La herramienta solo muestra periodos ventana habituales. No puede decirte si estás infectada o infectado y no sustituye a la prueba ni al consejo de un profesional sanitario. Sigue las indicaciones del servicio que te pidió la prueba.
+
+## Tu privacidad
+
+Tus fechas se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

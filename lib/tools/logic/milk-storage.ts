@@ -41,6 +41,25 @@ export const TIME_LABELS: Record<MilkState, string> = {
 const no = (from: string, note: string): StorageRule => ({ hours: null, months: null, allowed: false, from, range: 'Not recommended', note });
 const hrs = (hours: number, from: string, range: string, note?: string): StorageRule => ({ hours, months: null, allowed: true, from, range, note });
 
+export const STATE_LABELS_ES: Record<MilkState, string> = {
+  fresh: 'Recién extraída',
+  thawed: 'Descongelada',
+  warmed: 'Ya calentada',
+  leftover: 'Sobrante de una toma',
+};
+export const PLACE_LABELS_ES: Record<MilkPlace, string> = {
+  room: 'Temperatura ambiente',
+  cooler: 'Nevera portátil con bloques de hielo congelados',
+  fridge: 'Nevera (4 °C o menos)',
+  freezer: 'Congelador',
+};
+export const TIME_LABELS_ES: Record<MilkState, string> = {
+  fresh: 'Hora en que la extrajiste',
+  thawed: 'Hora en que terminó de descongelarse',
+  warmed: 'Hora en que la calentaste',
+  leftover: 'Hora en que terminó la toma',
+};
+
 export const HOT_ROOM_HOURS = 2;
 
 export function ruleFor(state: MilkState, place: MilkPlace, hotRoom = false): StorageRule {
@@ -111,8 +130,8 @@ export function discardBy(state: MilkState, place: MilkPlace, start: Date, hotRo
 }
 
 /** Format a naive date-time as "Tue 3 Nov, 14:30". */
-export function fmtDateTime(d: Date): string {
-  const date = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export function fmtDateTime(d: Date, lang: 'en' | 'es' = 'en'): string {
+  const date = d.toLocaleDateString(lang === 'es' ? 'es' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const time = d.toISOString().slice(11, 16);
   return `${date}, ${time}`;
 }
@@ -129,4 +148,49 @@ export const HANDLING_RULES: string[] = [
   'Use the oldest milk first. Label every container with the date and time expressed.',
   'Store in small amounts (60 to 120 ml) to reduce waste. Fresh milk from the same day can be combined once chilled to the same temperature.',
   'If milk smells sour or soapy, it may be spoiled. A change in colour on its own is normal; smell and taste are better clues.',
+];
+
+/** Spanish wording for a storage rule (same keys as ruleFor; timings are unchanged). */
+export interface StorageRuleText { from: string; range: string; note?: string }
+export function ruleTextEs(state: MilkState, place: MilkPlace, hotRoom = false): StorageRuleText {
+  switch (state) {
+    case 'fresh':
+      if (place === 'room') {
+        return hotRoom
+          ? { from: 'hora de extracción', range: 'Las guías permiten de 4 a 8 horas en una habitación fresca, pero la leche se estropea antes por encima de 25 °C', note: 'Las habitaciones cálidas acortan el tiempo seguro. Este límite de 2 horas es una precaución prudente: refrigera o enfría la leche en cuanto puedas.' }
+          : { from: 'hora de extracción', range: '4 horas (CDC, ABM) hasta 6 a 8 horas (La Leche League) a 25 °C o menos' };
+      }
+      if (place === 'cooler') return { from: 'hora de extracción', range: 'Hasta 24 horas (CDC)', note: 'Solo mientras los bloques de hielo sigan congelados. Si se han descongelado, pasa la leche a la nevera o úsala en un máximo de 4 horas.' };
+      if (place === 'fridge') return { from: 'hora de extracción', range: '4 días (CDC, ABM) a 5 días (NHS); La Leche League admite hasta 8 días en condiciones de limpieza muy estrictas', note: 'Guárdala al fondo de la nevera, no en la puerta.' };
+      return { from: 'fecha de extracción', range: 'Lo mejor son 6 meses (CDC, NHS, ABM); hasta 12 meses es aceptable (CDC, ABM)', note: 'Guárdala al fondo del congelador, no en la puerta. Etiquétala con la fecha.' };
+    case 'thawed':
+      if (place === 'room') return { from: 'hora de descongelación completa', range: 'Entre 1 y 2 horas (CDC: 2 horas una vez a temperatura ambiente)' };
+      if (place === 'cooler') return { from: 'hora de descongelación completa', range: 'No lo cubren las guías principales', note: 'Tratamos la leche descongelada en una nevera portátil como si estuviera a temperatura ambiente, por seguridad. Pásala a la nevera lo antes posible.' };
+      if (place === 'fridge') return { from: 'hora de descongelación completa', range: '24 horas (CDC, NHS, ABM), contadas desde que está del todo descongelada, no desde que se extrajo' };
+      return { from: 'hora de descongelación completa', range: 'No recomendado', note: 'No vuelvas a congelar nunca la leche materna una vez descongelada. Úsala en un máximo de 24 horas en la nevera o deséchala.' };
+    case 'warmed':
+      if (place === 'room' || place === 'cooler') return { from: 'hora en que la calentaste', range: 'Hasta 2 horas (CDC); algunas guías dicen 1 hora', note: 'La leche calentada que el bebé no ha tocado también conviene usarla pronto.' };
+      return { from: 'hora en que la calentaste', range: 'No recomendado', note: 'La leche que se ha calentado no debe volver a la nevera ni al congelador. Úsala en un máximo de 2 horas o deséchala.' };
+    case 'leftover':
+      if (place === 'room' || place === 'cooler') return { from: 'final de la toma', range: 'Las guías van de 1 a 2 horas (CDC: 2 horas)', note: 'La saliva del bebé aporta bacterias, así que la leche sobrante es la que menos dura. No la guardes para la toma siguiente.' };
+      return { from: 'final de la toma', range: 'No recomendado', note: 'La leche sobrante no debe volver a guardarse. Deséchala al pasar el límite de tiempo.' };
+  }
+}
+
+export function formatDurationEs(rule: StorageRule): string {
+  if (!rule.allowed) return 'No la guardes';
+  if (rule.months) return `${rule.months} meses`;
+  const h = rule.hours as number;
+  if (h >= 48 && h % 24 === 0) return `${h / 24} días`;
+  return `${h} ${h === 1 ? 'hora' : 'horas'}`;
+}
+
+export const HANDLING_RULES_ES: string[] = [
+  'Descongela en la nevera durante la noche, en un recipiente con agua tibia (no caliente) o bajo el grifo con agua tibia. Nunca en el microondas ni en el fuego.',
+  'Calentarla es opcional. El bebé puede tomar la leche fría o a temperatura ambiente. Si la calientas, mantén el recipiente cerrado en agua tibia unos minutos y prueba unas gotas en la muñeca.',
+  'No vuelvas a congelar leche que se haya descongelado del todo. La leche que aún tiene cristales de hielo (por ejemplo, tras un corte de luz) puede volver al congelador; la que se ha derretido por completo, no.',
+  'Mézclala con suavidad para integrar la grasa que se ha separado. No la agites con fuerza.',
+  'Usa primero la leche más antigua. Etiqueta cada recipiente con la fecha y la hora de extracción.',
+  'Guárdala en cantidades pequeñas (60 a 120 ml) para desperdiciar menos. La leche fresca del mismo día puede combinarse una vez enfriada a la misma temperatura.',
+  'Si la leche huele agria o a jabón, puede estar estropeada. Un cambio de color por sí solo es normal; el olor y el sabor son mejores pistas.',
 ];

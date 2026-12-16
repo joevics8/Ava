@@ -106,5 +106,100 @@ This tool uses common reference ranges and international criteria. It covers onl
 
 The numbers you enter stay on your device while you use the page. They are not saved or sent anywhere.`,
     },
+    es: {
+      slug: 'valores-normales-analisis-de-sangre',
+      title: 'Rangos de análisis de sangre: hemoglobina y glucosa',
+      h1: 'Rangos de análisis de sangre explicados: hemoglobina, hematocrito y glucosa',
+      description: 'Escribe tu hemoglobina, hematocrito, glucosa en ayunas o HbA1c en cualquier unidad y mira dónde queda frente a rangos habituales y qué puede significar.',
+      intro: 'Elige la prueba, escribe tu valor y su unidad. Verás dónde se sitúa frente a los rangos habituales, con conversión de unidades y cuándo conviene consultar.',
+      faqs: [
+        { q: '¿Cuáles son los valores normales de hemoglobina?', a: 'Los rangos habituales de laboratorio son de unos 12 a 15,5 g/dL en mujeres adultas y de 13,5 a 17,5 g/dL en hombres adultos. La OMS define la anemia como menos de 12,0 g/dL en mujeres no embarazadas y menos de 13,0 g/dL en hombres, y menos de 11,0 g/dL durante la mayor parte del embarazo. Cada laboratorio fija sus propios rangos.' },
+        { q: '¿Cuál es el hematocrito normal?', a: 'En adultos suele estar entre unos 36 y 46 % en mujeres y entre 41 y 53 % en hombres, aunque varía según el laboratorio. En el embarazo baja un poco de forma normal, por lo que el rango de adultos no se aplica.' },
+        { q: '¿Cuál es una glucosa normal en ayunas?', a: 'Menos de 100 mg/dL (5,6 mmol/L) es normal. De 100 a 125 mg/dL (5,6 a 6,9 mmol/L) está elevada, y 126 mg/dL (7,0 mmol/L) o más en pruebas repetidas entra en el rango de diabetes.' },
+        { q: '¿Qué muestra la HbA1c?', a: 'Refleja tu azúcar en sangre promedio de unos 3 meses. Por debajo de 5,7 % es normal, de 5,7 % a 6,4 % es prediabetes y 6,5 % o más entra en el rango de diabetes.' },
+        { q: '¿Por qué el informe de mi laboratorio muestra otro rango?', a: 'Los rangos de referencia varían entre laboratorios, métodos, edades y poblaciones. Usa el rango impreso en tu informe y pregunta a tu profesional sanitario qué significa para ti.' },
+      ],
+      cta: 'Ava puede explicarte tus resultados en lenguaje sencillo y ayudarte a preparar preguntas para tu médico.',
+      article: `## Qué es un rango de referencia
+
+Un rango de referencia es el intervalo de valores que presentan la mayoría de las personas sanas en una analítica. Se calcula a partir de un grupo grande de personas sin enfermedad y se fija de forma que casi todas queden dentro. Eso tiene dos consecuencias. La primera: un valor que se sale un poco del rango no es un problema automático, porque una pequeña parte de personas sanas siempre queda fuera de cualquier rango. La segunda: un valor dentro del rango no asegura que todo esté bien, porque lo normal para ti puede no coincidir con el promedio.
+
+Además, los rangos de análisis de sangre dependen del laboratorio, del método que usa, de tu edad, de tu sexo y, a veces, de si estás embarazada. Tu informe imprime el rango que usó ese laboratorio, y ese es el que debes mirar primero. Esta herramienta usa criterios ampliamente aceptados, como los de la Organización Mundial de la Salud (OMS) para la anemia y los de la Asociación Americana de Diabetes (ADA) para el azúcar en sangre, para ofrecer una lectura en lenguaje sencillo de cuatro resultados frecuentes. Los rangos varían según el laboratorio y cualquier resultado debe interpretarlo un profesional sanitario.
+
+## Cómo funciona la herramienta
+
+Eliges una de cuatro pruebas: hemoglobina, hematocrito (PCV), glucosa en ayunas o HbA1c. Escribes el resultado y su unidad, indicas si eres mujer u hombre y, para hemoglobina y hematocrito, si estás embarazada. La herramienta convierte el número a una unidad estándar, lo compara con los umbrales correspondientes, te muestra el valor también en la otra unidad habitual y enseña el rango que ha usado. Después ofrece una explicación breve y te dice cuánta prisa conviene darse. Nunca da un diagnóstico.
+
+## Hemoglobina: valores normales
+
+La hemoglobina es la proteína de los glóbulos rojos que transporta el oxígeno. Cuando está baja hablamos de anemia, que puede causar cansancio, falta de aire, mareos, dolor de cabeza y palidez. Si buscas valores normales de hemoglobina, estos son los umbrales de anemia de la OMS que usa la herramienta:
+
+- por debajo de 12,0 g/dL en mujeres adultas no embarazadas,
+- por debajo de 13,0 g/dL en hombres adultos,
+- por debajo de 11,0 g/dL en el primer y el tercer trimestre del embarazo, y
+- por debajo de 10,5 g/dL en el segundo trimestre.
+
+Como referencia, muchos laboratorios manejan rangos habituales de unos 12 a 15,5 g/dL en mujeres adultas y de 13,5 a 17,5 g/dL en hombres adultos, pero cada laboratorio fija los suyos. La herramienta también describe los tramos leve, moderado y grave. La falta de hierro es una causa frecuente, pero también pueden causarla las reglas abundantes, la carencia de vitamina B12 o de folato, las infecciones, las enfermedades de larga duración y algunas condiciones hereditarias, así que un profesional debe buscar el motivo. Un resultado grave, o cualquier anemia con dolor en el pecho, desmayos o falta de aire en reposo, requiere atención urgente. En el embarazo, no empieces hierro en dosis altas sin consejo.
+
+## Hematocrito normal
+
+El hematocrito (PCV) es el porcentaje de tu sangre que corresponde a los glóbulos rojos. Los rangos típicos en adultos son de unos 36 a 46 % en mujeres y de 41 a 53 % en hombres, aunque los laboratorios difieren. Suele moverse junto con la hemoglobina: un valor bajo a menudo acompaña a la anemia. Un valor alto puede deberse a deshidratación, tabaquismo, vivir en altura u otras causas. En el embarazo el hematocrito baja un poco de forma normal porque aumenta el volumen de sangre, por lo que el rango de adultos no se aplica y la herramienta lo explica.
+
+## Glucosa en ayunas
+
+Estar en ayunas significa no haber tomado comida ni bebidas con calorías durante al menos 8 horas antes de la muestra. Los criterios de la ADA en ayunas son:
+
+- **Menos de 100 mg/dL (5,6 mmol/L):** normal.
+- **De 100 a 125 mg/dL (5,6 a 6,9 mmol/L):** glucosa alterada en ayunas, a veces llamada prediabetes.
+- **126 mg/dL (7,0 mmol/L) o más:** rango de diabetes, que normalmente se confirma con una prueba repetida.
+
+La herramienta también señala un resultado bajo, por debajo de 70 mg/dL (3,9 mmol/L), y uno muy alto, a partir de 300 mg/dL, que necesita consejo médico el mismo día. Las lecturas al azar usan otros límites, así que la herramienta solo sirve para muestras en ayunas.
+
+## HbA1c
+
+La HbA1c refleja tu azúcar en sangre promedio de los últimos tres meses aproximadamente. Se informa como porcentaje o en mmol/mol. Por debajo de 5,7 % (39 mmol/mol) es normal, de 5,7 % a 6,4 % es el rango de prediabetes y 6,5 % (48 mmol/mol) o más entra en el rango de diabetes. Algunas situaciones pueden volver la HbA1c menos fiable, como la anemia, una pérdida reciente de sangre, una transfusión, el embarazo o el rasgo de células falciformes; en esos casos el profesional puede usar otra prueba.
+
+## Unidades y conversiones
+
+Los laboratorios de distintos países informan en unidades diferentes, y eso provoca confusión real cuando buscas los rangos de tu análisis de sangre. La herramienta convierte entre los pares habituales:
+
+- hemoglobina: g/dL y g/L (multiplica g/dL por 10 para obtener g/L),
+- hematocrito: % y L/L (un hematocrito de 40 % equivale a 0,40 L/L),
+- glucosa: mg/dL y mmol/L (divide mg/dL entre 18 aproximadamente para obtener mmol/L), y
+- HbA1c: % y mmol/mol.
+
+Si obtienes un resultado que parece imposible, por ejemplo una hemoglobina de 120, revisa primero la unidad: puede estar en g/L. La herramienta te avisa cuando un número cae fuera de lo posible.
+
+## Un ejemplo resuelto
+
+Imagina una mujer no embarazada con una hemoglobina de 10,4 g/dL. El umbral de la OMS para su grupo es 12,0 g/dL, así que está en el rango de anemia. Con 10,4 queda en el tramo moderado, que la herramienta sitúa entre 8 y 11 g/dL. Como 10,4 g/dL multiplicado por 10 da 104, el informe también puede decir 104 g/L. La herramienta explica que la anemia tiene varias causas, recomienda acudir a un profesional para encontrarla y hablar del tratamiento, y muestra la equivalencia entre unidades.
+
+Otro ejemplo: una glucosa en ayunas de 5,9 mmol/L. Al multiplicar 5,9 por 18 se obtienen unos 106 mg/dL, que caen en el rango de glucosa alterada en ayunas. La herramienta explica que está por encima de lo normal pero por debajo del rango de diabetes, y sugiere hablar de factores de riesgo y de repetir la prueba.
+
+## Errores y mitos frecuentes
+
+- **Alarmarse por un número ligeramente fuera de rango.** Repetir la prueba y valorar tus síntomas suele decidir el siguiente paso.
+- **Tranquilizarte con un número dentro del rango cuando te encuentras mal.** Cuéntale tus síntomas al profesional.
+- **Comparar números en unidades distintas.** Mira siempre la unidad primero.
+- **Usar una glucosa tomada al azar como si fuera en ayunas.** Los límites son diferentes.
+- **Empezar hierro o suplementos sin conocer la causa.** Un exceso de hierro puede ser perjudicial.
+- **Ignorar el rango que figura en tu propio informe.** Los laboratorios difieren.
+
+## Preguntas útiles para tu consulta
+
+Pregunta si el resultado refleja un cambio real o una variación normal en ti, si conviene repetir la prueba y cuándo, qué otras pruebas ayudarían a encontrar la causa (estudio de hierro, vitamina B12, folato, glucosa en ayunas repetida) y si tus medicamentos, el embarazo, la dieta o la hidratación pueden haber influido. Lleva el informe completo y anota cuándo y cómo se tomó la muestra, por ejemplo si habías comido.
+
+## Qué hacer con un resultado
+
+Lleva tu informe a un profesional sanitario, junto con la lista de síntomas y de medicamentos. Un valor fuera de rango es un motivo para hablar, no un diagnóstico. Lo que ocurra después suele decidirse con repetición de pruebas, otros análisis y tu historia clínica. Busca atención urgente si tienes falta de aire intensa, dolor en el pecho, desmayos, una glucosa muy baja con confusión, o una glucosa muy alta con vómitos, somnolencia o confusión.
+
+## Límites de esta herramienta
+
+Esta herramienta usa rangos de referencia habituales y criterios internacionales. Solo cubre cuatro resultados, aplica umbrales de adultos y no sustituye la interpretación de un profesional. Los niños, las personas mayores y quienes tienen enfermedades crónicas suelen tener rangos distintos. Recuerda que los rangos varían según el laboratorio y que los resultados deben ser leídos por un clínico que conozca tu situación.
+
+## Tu privacidad
+
+Los números que escribes se quedan en tu dispositivo mientras usas la página. No se guardan ni se envían a ningún sitio.`,
+    },
   },
 };

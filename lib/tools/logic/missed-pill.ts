@@ -136,3 +136,75 @@ function advisePop(i: MissedPillInput): MissedPillAdvice {
     skipBreak: false, pregnancyTestNote: i.unprotectedSex ? TEST_NOTE : null,
   };
 }
+
+// ---- Spanish wording (same decisions as the English advice above) ----
+export interface MissedPillTextEs { headline: string; steps: string[]; emergencyText: string; pregnancyTestNote: string | null }
+
+const TEST_NOTE_ES = 'Hazte una prueba de embarazo unas 3 semanas después de la relación sin preservativo, o antes si la regla se retrasa o es inusualmente escasa.';
+const EC_ASK_COMBINED_ES = 'Has olvidado pastillas en la primera semana y has tenido relaciones sin preservativo (en el descanso o después). Puede que necesites anticoncepción de emergencia. Consulta hoy con una farmacia o un centro de salud: funciona mejor cuanto antes se tome, y el DIU de cobre o una pastilla pueden servir hasta 5 días después.';
+const EC_ASK_POP_ES = 'Has tenido relaciones sin preservativo después de olvidar una pastilla. Puede que necesites anticoncepción de emergencia. Consulta hoy con una farmacia o un centro de salud: funciona mejor cuanto antes se tome, y el DIU de cobre o una pastilla pueden servir hasta 5 días después.';
+
+/** Spanish text for the advice produced by adviseMissedPill for the same input. */
+export function missedPillTextEs(i: MissedPillInput, a: MissedPillAdvice): MissedPillTextEs {
+  if (i.pill === 'combined') {
+    if (i.lateness === 'within-window') {
+      return {
+        headline: 'Sigues protegida.',
+        steps: [
+          'Tómate la pastilla tardía en cuanto te acuerdes, aunque eso signifique tomar dos pastillas el mismo día.',
+          'Sigue con el resto del envase como de costumbre, a tu hora habitual.',
+        ],
+        emergencyText: 'No hace falta anticoncepción de emergencia.', pregnancyTestNote: null,
+      };
+    }
+    if (i.lateness === 'one-missed') {
+      return {
+        headline: 'Tómate ahora la pastilla olvidada. Sigues protegida.',
+        steps: [
+          'Tómate la pastilla olvidada en cuanto te acuerdes, aunque eso signifique tomar dos el mismo día.',
+          'Sigue con el resto del envase a tu hora habitual, incluido el descanso sin pastillas o las pastillas inactivas de siempre.',
+          'Con una sola pastilla olvidada no necesitas preservativo ni anticoncepción de emergencia.',
+        ],
+        emergencyText: 'Con una sola pastilla olvidada no suele hacer falta anticoncepción de emergencia.', pregnancyTestNote: null,
+      };
+    }
+    const steps = [
+      'Tómate ahora la última pastilla que olvidaste, aunque eso signifique tomar dos el mismo día. Deja las olvidadas anteriores.',
+      'Sigue con el resto del envase a tu hora habitual.',
+      'Usa preservativo, o evita las relaciones, hasta que hayas tomado pastillas 7 días seguidos.',
+    ];
+    let emergencyText: string;
+    if (i.week === 1) emergencyText = i.unprotectedSex ? EC_ASK_COMBINED_ES : 'No hace falta anticoncepción de emergencia si no has tenido relaciones sin preservativo desde tu último descanso sin pastillas.';
+    else if (i.week === 2) emergencyText = 'Normalmente no hace falta anticoncepción de emergencia si tomaste correctamente todas las pastillas los 7 días anteriores a las olvidadas. Si además olvidaste pastillas antes en el envase, elige la semana 1 y consulta con una farmacia.';
+    else emergencyText = 'Normalmente no hace falta anticoncepción de emergencia si tomaste correctamente todas las pastillas los 7 días anteriores a las olvidadas. Si además olvidaste pastillas antes en el envase, consulta con una farmacia.';
+    if (a.skipBreak) {
+      steps.push(i.packDays === 28
+        ? 'Termina las pastillas activas de este envase, salta las pastillas inactivas (de recordatorio) y empieza el siguiente envase de inmediato.'
+        : 'Termina este envase y empieza el siguiente de inmediato, sin el descanso de 7 días.');
+      steps.push('Puede que no tengas la regla hasta el final del siguiente envase. Es frecuente un ligero manchado. Si no sangras al terminar el siguiente envase, hazte una prueba de embarazo.');
+    }
+    return { headline: 'Tómate ahora la pastilla olvidada y usa preservativo durante 7 días.', steps, emergencyText, pregnancyTestNote: a.emergency === 'ask' ? TEST_NOTE_ES : null };
+  }
+  const hours = POP_WINDOW_HOURS[i.pill as Exclude<PillType, 'combined'>];
+  if (i.lateness === 'within-window') {
+    return {
+      headline: 'Sigues protegida.',
+      steps: [
+        `Tómate la pastilla en cuanto te acuerdes. Retrasarte menos de ${hours} horas entra dentro del margen de esta pastilla.`,
+        'Tómate la siguiente a tu hora habitual, aunque eso signifique tomar dos pastillas el mismo día.',
+      ],
+      emergencyText: 'No hace falta anticoncepción de emergencia.', pregnancyTestNote: null,
+    };
+  }
+  const backup = a.backupDays;
+  return {
+    headline: `Tómate ahora la pastilla olvidada y usa preservativo durante ${backup} días.`,
+    steps: [
+      'Tómate ahora una pastilla olvidada. Si olvidaste varias, toma solo una y deja las demás.',
+      'Tómate la siguiente a tu hora habitual, aunque eso signifique tomar dos pastillas el mismo día.',
+      `Usa preservativo, o evita las relaciones, durante los próximos ${backup} días.`,
+    ],
+    emergencyText: i.unprotectedSex ? EC_ASK_POP_ES : 'No hace falta anticoncepción de emergencia si no has tenido relaciones sin preservativo desde la pastilla olvidada.',
+    pregnancyTestNote: i.unprotectedSex ? TEST_NOTE_ES : null,
+  };
+}

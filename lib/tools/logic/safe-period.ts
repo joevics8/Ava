@@ -56,28 +56,50 @@ export interface SafePeriodResult {
   lastFertileDay: number;
   windows: FertileWindow[];
   warnings: string[];
+  /** Same warnings as stable keys, so the UI can word them in other languages. */
+  warningKeys: SafePeriodWarning[];
 }
 
+export type SafePeriodWarning =
+  | { key: 'irregular'; range: number }
+  | { key: 'outside-many' }
+  | { key: 'outside-one' }
+  | { key: 'limited'; count: number }
+  | { key: 'short' };
+
+export type SafePeriodProblem = 'too-few' | 'too-many' | 'bad-length' | 'future' | 'old';
+
 /** Parse "28, 30 27 31" style text into numbers. Returns an error string or the numbers. */
-export function parseCycleLengths(text: string): { ok: true; values: number[] } | { ok: false; error: string } {
+export function parseCycleLengths(text: string): { ok: true; values: number[] } | { ok: false; error: string; code: 'empty' | 'bad-token'; token?: string } {
   const parts = text.split(/[\s,;]+/).filter(Boolean);
-  if (parts.length === 0) return { ok: false, error: 'Enter the length of your last few cycles in days, for example 28, 30, 27.' };
+  if (parts.length === 0) return { ok: false, code: 'empty', error: 'Enter the length of your last few cycles in days, for example 28, 30, 27.' };
   const values: number[] = [];
   for (const p of parts) {
-    if (!/^\d{1,2}$/.test(p)) return { ok: false, error: `"${p}" is not a cycle length. Use whole numbers of days, separated by commas.` };
+    if (!/^\d{1,2}$/.test(p)) return { ok: false, code: 'bad-token', token: p, error: `"${p}" is not a cycle length. Use whole numbers of days, separated by commas.` };
     values.push(Number(p));
   }
   return { ok: true, values };
 }
 
-export function validateSafePeriodInput(i: SafePeriodInput, today: Date = new Date()): string | null {
-  if (i.cycleLengths.length < MIN_CYCLES) return `Enter at least ${MIN_CYCLES} cycle lengths (6 or more gives a better answer).`;
-  if (i.cycleLengths.length > MAX_CYCLES) return `Enter your last ${MAX_CYCLES} cycles at most.`;
-  if (i.cycleLengths.some(n => !validCycleLength(n))) return 'Each cycle should be a whole number from 21 to 45 days. If your cycles fall outside this, the calendar method will not work for you: see a clinician.';
+export function safePeriodProblem(i: SafePeriodInput, today: Date = new Date()): SafePeriodProblem | null {
+  if (i.cycleLengths.length < MIN_CYCLES) return 'too-few';
+  if (i.cycleLengths.length > MAX_CYCLES) return 'too-many';
+  if (i.cycleLengths.some(n => !validCycleLength(n))) return 'bad-length';
   const ago = Math.round((startOfUtcDay(today).getTime() - i.lastPeriodStart.getTime()) / 86400000);
-  if (ago < 0) return 'The first day of your last period cannot be in the future.';
-  if (ago > 120) return 'That period was more than 4 months ago. Enter the first day of your most recent period.';
+  if (ago < 0) return 'future';
+  if (ago > 120) return 'old';
   return null;
+}
+
+export function validateSafePeriodInput(i: SafePeriodInput, today: Date = new Date()): string | null {
+  switch (safePeriodProblem(i, today)) {
+    case 'too-few': return `Enter at least ${MIN_CYCLES} cycle lengths (6 or more gives a better answer).`;
+    case 'too-many': return `Enter your last ${MAX_CYCLES} cycles at most.`;
+    case 'bad-length': return 'Each cycle should be a whole number from 21 to 45 days. If your cycles fall outside this, the calendar method will not work for you: see a clinician.';
+    case 'future': return 'The first day of your last period cannot be in the future.';
+    case 'old': return 'That period was more than 4 months ago. Enter the first day of your most recent period.';
+    default: return null;
+  }
 }
 
 export function analyseSafePeriod(i: SafePeriodInput, today: Date = new Date()): SafePeriodResult {
@@ -98,6 +120,12 @@ export function analyseSafePeriod(i: SafePeriodInput, today: Date = new Date()):
   const suitability: Suitability = irregular || outside >= 2 ? 'not-suitable' : outside === 1 || limitedHistory ? 'caution' : 'possible';
 
   const warnings: string[] = [];
+  const warningKeys: SafePeriodWarning[] = [];
+  if (irregular) warningKeys.push({ key: 'irregular', range });
+  if (outside >= 2) warningKeys.push({ key: 'outside-many' });
+  else if (outside === 1) warningKeys.push({ key: 'outside-one' });
+  if (limitedHistory) warningKeys.push({ key: 'limited', count: lens.length });
+  if (shortest <= 25) warningKeys.push({ key: 'short' });
   if (irregular) warnings.push(`Your cycles vary by ${range} days. With cycles this irregular the fertile days cannot be predicted reliably, so the days shown could be wrong.`);
   if (outside >= 2) warnings.push('Two or more of your cycles were shorter than 26 or longer than 32 days. The CDC says the Standard Days Method may not be appropriate in that case.');
   else if (outside === 1) warnings.push('One of your cycles was shorter than 26 or longer than 32 days, so the risk of pregnancy is higher.');
@@ -118,6 +146,6 @@ export function analyseSafePeriod(i: SafePeriodInput, today: Date = new Date()):
 
   return {
     count: lens.length, shortest, longest, range, average, irregular, outsideStandardRange: outside,
-    suitability, limitedHistory, firstFertileDay: first, lastFertileDay: last, windows, warnings,
+    suitability, limitedHistory, firstFertileDay: first, lastFertileDay: last, windows, warnings, warningKeys,
   };
 }

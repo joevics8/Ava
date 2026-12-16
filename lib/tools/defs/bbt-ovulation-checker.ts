@@ -122,5 +122,128 @@ A fertility clinic can check ovulation with blood tests for progesterone and ult
 
 A basal thermometer is not essential. A reliable digital thermometer works, though it should show at least one decimal place. In hot weather, a warm room, fever from malaria or other infections, or a night without electricity can all change readings, so mark those days with an asterisk. If you have a fever, getting it checked matters more than the chart.`,
     },
+    es: {
+      slug: "temperatura-basal-ovulacion-grafica",
+      title: "Temperatura basal y ovulación: tu gráfica",
+      h1: "Comprobador de ovulación por temperatura basal",
+      description: "Introduce tus temperaturas matutinas y descubre el cambio de temperatura basal que confirma la ovulación, con gráfica. Gratis y privado.",
+      intro: "Pega tus temperaturas de cada mañana, en Celsius o Fahrenheit, y la herramienta busca la subida sostenida que sigue a la ovulación. Dibuja tu gráfica de temperatura basal y estima el día probable de ovulación. Recuerda que confirma la ovulación cuando ya ha ocurrido y no la predice.",
+      faqs: [
+        { q: "¿Cómo saber si ovulé con mi gráfica de temperatura basal?", a: "Busca una subida que se mantenga. La ovulación es probable cuando tres o más lecturas seguidas quedan por encima de la más alta de las seis anteriores, y la tercera la supera al menos en 0,2 °C (unos 0,4 °F). La temperatura suele seguir elevada hasta tu próxima regla." },
+        { q: "¿Cuántos días después de la ovulación sube la temperatura basal?", a: "La subida suele notarse en uno o dos días tras la ovulación, así que el día anterior a la primera lectura alta es el más probable. Puede variar un día en cualquier sentido, por eso es una estimación y no una fecha exacta." },
+        { q: "¿La temperatura basal puede predecir la ovulación?", a: "No. La temperatura solo sube después de que se libera el óvulo, cuando los días más fértiles ya han pasado. Sirve para confirmar que hubo ovulación y para conocer tu patrón a lo largo de varios ciclos." },
+        { q: "¿Por qué no me sube la temperatura?", a: "Puede que aún no haya subido, que no hayas ovulado en este ciclo o que las lecturas no sean fiables por despertarte a horas distintas, dormir mal, tomar alcohol, estar enferma o usar un termómetro poco preciso. Una gráfica plana no es un diagnóstico, pero si se repite conviene comentarlo con un médico." },
+        { q: "¿Cómo debo tomarme la temperatura basal?", a: "Usa el mismo termómetro y la misma vía (normalmente la boca) cada mañana, antes de levantarte, comer, beber o hablar, tras al menos 3 o 4 horas de sueño. Empieza el primer día de tu regla y anota cualquier circunstancia rara." },
+        { q: "¿Qué subida de temperatura indica ovulación?", a: "La mayoría de las personas ve una subida de unos 0,2 a 0,5 °C (aproximadamente 0,4 a 1 °F) que se mantiene. Los valores varían de una persona a otra, así que importa el escalón sostenido respecto a tus lecturas anteriores, no una cifra concreta." },
+        { q: "¿El alcohol o estar enferma afectan a la temperatura basal?", a: "Sí. La fiebre, una noche de copas, dormir muy poco, viajar entre husos horarios y algunos medicamentos pueden subir o bajar una lectura. Marca esos días con un asterisco y la herramienta los deja fuera en lugar de dejar que distorsionen tu línea de cobertura." },
+        { q: "Si mi temperatura sigue alta, ¿estoy embarazada?", a: "Si las temperaturas se mantienen elevadas 18 días o más tras la subida, puede ser una señal temprana de embarazo. Lo confirma una prueba de embarazo; una gráfica alta por sí sola no lo hace." },
+      ],
+      cta: "Ava, el bot de Telegram, puede ayudarte a seguir tu ciclo y tus lecturas diarias.",
+      article: `## Qué hace esta herramienta de temperatura basal
+
+La temperatura basal es la temperatura más baja de tu cuerpo en reposo, la que tienes al despertar. Después de la ovulación, la hormona progesterona la sube un poco y se mantiene algo más alta hasta la siguiente regla. Esta herramienta lee la lista de temperaturas que le des, busca ese escalón y lo dibuja en una gráfica de temperatura basal sencilla.
+
+Si te preguntas cómo saber si ovulé, aquí tienes una forma de comprobarlo a posteriori: te indica el día más probable de ovulación, la línea de cobertura que usó, cuánto subió la temperatura y unas notas sobre lo fiable que es el resultado.
+
+## Cómo se usa
+
+1. Elige grados Celsius o Fahrenheit.
+2. Escribe o pega una lectura por día, empezando el día 1 de tu regla. Puedes separarlas con saltos de línea, espacios o comas, y usar un punto para los decimales (36.45, no 36,45).
+3. Escribe un guion (-) en los días que no mediste.
+4. Pon un asterisco detrás de una lectura afectada por enfermedad, alcohol, una mala noche o una hora de despertar muy distinta, por ejemplo 36.9*.
+5. Pulsa el botón. Puedes introducir hasta 45 días, es decir, un ciclo cada vez.
+
+## Cómo tomar una lectura útil
+
+La temperatura basal es una señal muy pequeña, así que la rutina pesa más que el precio del termómetro.
+
+- Mide más o menos a la misma hora cada mañana, tras al menos 3 o 4 horas de sueño seguido.
+- Hazlo antes de incorporarte, beber, comer o hablar.
+- Usa siempre el mismo termómetro y el mismo sitio, normalmente la boca.
+- Anota al menos tres ciclos. Una sola gráfica dice muy poco sobre tu patrón.
+
+## La regla de tres sobre seis
+
+El método de la herramienta es la regla de "tres sobre seis", que se enseña en los métodos de conciencia de la fertilidad.
+
+1. Toma las seis lecturas anteriores a una posible subida y busca la más alta. Esa es tu línea de cobertura.
+2. Si las tres lecturas siguientes están por encima de esa línea y la tercera la supera al menos en 0,2 °C (unos 0,4 °F), el cambio queda confirmado.
+3. Si la tercera está por encima, pero sin llegar a 0,2 °C, hace falta una cuarta lectura también por encima.
+
+El día estimado de ovulación es el anterior a la primera lectura alta, con un margen probable de hasta dos días antes. La ovulación no deja una marca exacta en la gráfica, por eso se da un día y un rango.
+
+Los días que marcas como alterados o dejas vacíos nunca se rellenan por suposición. Se excluyen al fijar la línea de cobertura, y un hueco dentro de la subida puede impedir que la regla se cumpla.
+
+## Un ejemplo con números
+
+Imagina que en los días 9 a 14 de tu gráfica registras 36.30, 36.40, 36.35, 36.45, 36.40 y 36.35 °C. La más alta es 36.45, así que tu línea de cobertura es 36,45 °C (97,61 °F).
+
+Los días 15, 16 y 17 anotas 36.60, 36.70 y 36.75 °C. Las tres superan 36,45. Para la tercera, 36,45 + 0,20 = 36,65, y 36,75 es mayor, así que la regla se cumple el día 17.
+
+La primera lectura alta es el día 15, por lo que la ovulación fue más probable el día 14, con un rango entre el día 13 y el 15. La subida media es (36,60 + 36,70 + 36,75) / 3 = 36,68, y 36,68 − 36,45 da unos 0,23 °C. Todo encaja con una subida sostenida.
+
+## La temperatura basal confirma, no predice
+
+Este es el límite más importante. La temperatura sube después de ovulación. Cuando puedes ver el cambio, el óvulo ya se ha liberado y tus días más fértiles han pasado. Eso implica varias cosas:
+
+- La gráfica no te dice cuándo tener relaciones en el ciclo actual para buscar un embarazo.
+- Con varios meses de datos, sí puede mostrarte en qué zona del ciclo sueles ovular, lo que ayuda a planificar los siguientes ciclos.
+- No es un método fiable para evitar un embarazo por sí solo. Los espermatozoides pueden sobrevivir hasta cinco días, así que puedes concebir por una relación anterior a la subida.
+
+Si quieres saber que la ovulación está cerca, los test de ovulación, los cambios en el moco cervical y la calculadora de ovulación dan señales más tempranas.
+
+## Cómo usar tu gráfica a lo largo del tiempo
+
+Un ciclo dice poco, pero tres o cuatro empiezan a mostrar un patrón. Anota el día del cambio en cada ciclo. Si cae en fechas parecidas, puedes calcular aproximadamente cuándo toca la próxima ovulación y confirmarla con tiras de ovulación o con el moco cervical. Si el día se mueve una semana o más, tus ciclos pueden ser irregulares, y el predictor de ciclos irregulares te dará una ventana más amplia.
+
+## Por qué tu gráfica puede verse desordenada
+
+Una gráfica ideal tiene una fase baja, un escalón claro y una fase alta. Las gráficas reales suelen ser menos limpias, y eso es normal.
+
+- **La enfermedad o la fiebre** suben las lecturas durante unos días.
+- **El alcohol** la noche anterior puede subir la lectura y alterar el sueño.
+- **Despertarse a horas distintas** influye, porque la temperatura sube a lo largo de la madrugada.
+- **Los días sin medir** hacen menos fiable la línea de cobertura. Varios huecos cerca de la subida pueden ocultar un cambio real.
+
+Si la herramienta dice que no hay un cambio claro, no significa que no hayas ovulado. Significa que esta gráfica no lo muestra con claridad. Puede que la subida aún no haya ocurrido, que sea pequeña o que los datos estén demasiado incompletos.
+
+## Errores y mitos frecuentes
+
+- **"Mi temperatura subió un día, así que ya ovulé."** Una lectura alta aislada no basta. Hace falta una subida que se mantenga varios días.
+- **"Puedo usarla para saber cuándo ovular este mes."** La temperatura basal confirma después; no anticipa.
+- **"Todas las gráficas tienen un escalón nítido."** Muchas personas tienen subidas graduales o gráficas difíciles de leer, incluso cuando ovulan.
+- **"Si no hay subida, no ovulo."** Un ciclo plano no es un diagnóstico. Si se repite en varios ciclos, merece una conversación con un profesional.
+
+## Qué tan precisa es
+
+Es una forma razonable de confirmar la ovulación en personas con ciclos bastante regulares que miden con constancia, pero no es exacta. La subida puede variar uno o dos días, algunas personas tienen un aumento gradual y otras ovulan con gráficas muy difíciles de interpretar.
+
+## Qué valores son habituales
+
+- Antes de la ovulación, las temperaturas de la mañana suelen rondar los 36,1 a 36,4 °C (97 a 97,6 °F), aunque tu base puede ser algo más alta o más baja.
+- Después de la ovulación suelen subir entre 0,2 y 0,5 °C (0,4 a 1 °F) y mantenerse así unos 10 a 16 días.
+- Si no hay embarazo, la temperatura baja uno o dos días antes de la regla.
+- Si se mantiene alta 18 días o más, conviene hacer una prueba de embarazo.
+
+## Cuándo consultar con un profesional
+
+Habla con un médico o un farmacéutico si:
+
+- llevas 3 meses o más sin regla, o tus ciclos son muy irregulares,
+- tu gráfica no muestra cambio durante varios ciclos y quieres quedarte embarazada,
+- llevas 12 meses buscando un embarazo (o 6 meses si tienes 35 años o más) sin éxito,
+- tienes dolor, sangrado muy abundante o sangrado entre reglas,
+- tienes fiebre persistente o te encuentras mal, lo cual es motivo para buscar atención, no para seguir midiendo.
+
+Una clínica de fertilidad puede comprobar la ovulación con análisis de progesterona y ecografías, que son más fiables que la temperatura.
+
+## Límites de esta herramienta
+
+Esta herramienta es una ayuda de lectura. No puede diagnosticar un problema de fertilidad ni confirmar que tu ciclo sea sano.
+
+## Tu privacidad
+
+Lo que escribes se queda en tu navegador mientras usas la página. No se guarda en ningún servidor ni se envía a ninguna parte, y al cerrar o recargar la página desaparece.`,
+    },
   },
 };

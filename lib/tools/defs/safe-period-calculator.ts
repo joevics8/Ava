@@ -131,5 +131,125 @@ Condoms and many other methods can be bought without a prescription at pharmacie
 
 It uses averages and your past cycles. It cannot see your hormones or confirm ovulation, so treat every date as a guess. It is general information, not medical advice.`,
     },
+    es: {
+      slug: 'calculadora-dias-seguros-metodo-del-calendario',
+      title: 'Calculadora de días seguros y método del calendario',
+      h1: 'Calculadora de días seguros',
+      description: 'Calcula tus días fértiles y de menor riesgo con tu historial de ciclos y descubre por qué el método del calendario no es un anticonceptivo fiable.',
+      intro: 'Escribe la duración de tus últimos ciclos y el inicio de tu última regla para ver qué días tienen más probabilidad de ser fértiles. El método del calendario no es un anticonceptivo fiable, así que esta herramienta también muestra cómo funciona, a quién puede servirle y qué usar en su lugar.',
+      faqs: [
+        { q: '¿Existen realmente días seguros en el ciclo menstrual?', a: 'Hay días en los que un embarazo es menos probable, pero ninguno es completamente seguro. La ovulación puede adelantarse o retrasarse y los espermatozoides pueden sobrevivir hasta 5 días. Por eso también los días previos a la ovulación tienen riesgo.' },
+        { q: '¿Qué fiabilidad tiene el método del calendario para evitar un embarazo?', a: 'Poca. El NHS indica que unas 24 de cada 100 mujeres que usan la conciencia de la fertilidad se quedan embarazadas en un año con el uso habitual. Los CDC dan unas 13 de cada 100 para el método de los días estándar, y una revisión del BMJ situó a las usuarias del método del calendario en unas 15 de cada 100.' },
+        { q: '¿Puedo usar el método de los días seguros con reglas irregulares?', a: 'No. Si tus ciclos varían más de una semana, más o menos, o con frecuencia duran menos de 26 o más de 32 días, los días fértiles no se pueden predecir. El NHS indica que la conciencia de la fertilidad no es adecuada con reglas irregulares. Usa otro método.' },
+        { q: '¿Qué días tengo más probabilidad de quedarme embarazada?', a: 'La ventana fértil dura unos 6 días: los 5 anteriores a la ovulación y el día de la ovulación. La ovulación suele ocurrir unos 14 días antes de la siguiente regla, así que en un ciclo de 28 días corresponde más o menos a los días 9 a 14.' },
+        { q: '¿Puedo quedarme embarazada justo después de la regla?', a: 'Sí, sobre todo con un ciclo corto. Si ovulas poco después de que acabe el sangrado, los espermatozoides de una relación al final de la regla aún pueden estar vivos. Es una de las razones por las que el método del calendario falla.' },
+        { q: '¿Protege el método de los días seguros frente a las infecciones de transmisión sexual?', a: 'No. Solo el preservativo reduce el riesgo de infecciones de transmisión sexual, incluido el VIH. Si no tienes una relación en la que ambos tengáis resultados de pruebas recientes, usa preservativo siempre.' },
+        { q: '¿Qué hago si tuve sexo en un día fértil y no quiero un embarazo?', a: 'La anticoncepción de emergencia funciona mejor cuanto antes se usa. El DIU de cobre se puede colocar hasta 5 días después de la relación, y las pastillas de emergencia sirven hasta 3 o 5 días según el tipo. Un farmacéutico o un centro de salud puede ayudarte.' },
+        { q: '¿Cuáles son mejores formas de evitar un embarazo?', a: 'Los implantes, los DIU y la inyección son los más eficaces, con menos de 1 embarazo de cada 100 al año con implantes y DIU. La píldora, el preservativo y otros métodos funcionan bien si se usan siempre. Un farmacéutico o un centro de salud puede ayudarte a elegir.' },
+      ],
+      cta: 'Ava puede ayudarte a llevar el registro de tu ciclo y a hablar en privado sobre las opciones anticonceptivas.',
+      article: `## Qué hace la calculadora de días seguros
+
+Escribes la duración de tus últimos ciclos menstruales y el primer día de tu última regla. La herramienta te muestra qué días del ciclo tienen más probabilidad de ser fértiles y las fechas del calendario de los próximos ciclos.
+
+Usa el método del calendario, también llamado método del ritmo o método Ogino-Knaus. Es una forma sencilla de conciencia de la fertilidad: se predice la ovulación a partir de los ciclos pasados y se evitan las relaciones sin protección en los días de alrededor.
+
+Lee esto antes de nada: **el método del calendario no es un anticonceptivo fiable.** Los llamados días seguros se describen mejor como días en los que un embarazo es menos probable, no como días en los que no puede ocurrir.
+
+## Qué fiabilidad tiene el método de los días seguros
+
+Estas cifras indican cuántas mujeres de cada 100 se quedan embarazadas durante el primer año de uso.
+
+| Fuente | Uso habitual |
+|---|---|
+| NHS, conciencia de la fertilidad | Unas 24 de cada 100 |
+| CDC, método de los días estándar | Unas 13 de cada 100 |
+| Revisión del BMJ, usuarias del método del calendario | Unas 15 de cada 100 |
+
+El NHS indica que la conciencia de la fertilidad es eficaz entre un 91 % y un 99 % cuando se sigue correctamente en todos los ciclos. En la vida real, en cambio, ronda el 76 %. Casi nadie lo cumple a la perfección: los ciclos cambian y es fácil equivocarse al contar.
+
+Como comparación, la píldora supone unos 7 embarazos de cada 100 con el uso habitual, y los implantes y los DIU, menos de 1.
+
+## Cómo usar la calculadora
+
+1. Averigua la duración de tus ciclos. Cuenta desde el día 1 de una regla (el primer día de sangrado) hasta el día 1 de la siguiente.
+2. Escribe al menos 3 ciclos. Con seis o más, el resultado es más justo, y con 12 es todavía mejor.
+3. Indica el primer día de tu regla más reciente.
+4. Lee primero los avisos. Te dicen si el método encaja con tus ciclos.
+
+Si la herramienta te dice que tus ciclos son irregulares, hazle caso: las fechas solo se muestran para que veas por qué no son fiables.
+
+## Qué es un ciclo normal
+
+Un ciclo suele durar de 21 a 35 días, y muchas personas adultas tienen ciclos que varían unos días de un mes a otro. Si duran con frecuencia menos de 21 días o más de 35, o la regla desaparece durante meses, consúltalo con un profesional sanitario: puede haber una causa médica, como el síndrome de ovario poliquístico o un problema de tiroides.
+
+## Cómo se calcula
+
+La clásica regla Ogino-Knaus se basa en tu propio historial de ciclos:
+
+- **Primer día fértil** = tu ciclo más corto menos 18.
+- **Último día fértil** = tu ciclo más largo menos 11.
+
+Los días del ciclo se cuentan con el primer día de sangrado como día 1. Por ejemplo, con ciclos de entre 26 y 32 días, los días fértiles van del día 8 al día 21.
+
+La regla funciona porque la ovulación suele ocurrir entre 12 y 16 días antes de la siguiente regla. Contempla que los espermatozoides viven hasta 5 días y el óvulo, aproximadamente un día.
+
+Esta herramienta aplica además el método de los días estándar de los CDC, que considera fértiles los días 8 a 19 en personas con ciclos de 26 a 32 días. Si tus ciclos encajan, nunca verás una ventana más estrecha que esa. En los ciclos futuros la ventana se ensancha, porque tu próxima regla puede adelantarse o retrasarse respecto al promedio.
+
+## Ejemplos resueltos
+
+**Un historial regular.** Escribes los ciclos 28, 30, 27, 29, 28 y 31, y tu última regla empezó el 1 de junio. El más corto es 27 y el más largo 31. Primer día fértil: 27 menos 18 es 9. Último día fértil: 31 menos 11 es 20. Como todos tus ciclos están entre 26 y 32 días, la herramienta aplica además la ventana de los días estándar (8 a 19) y se queda con la más amplia: del día 8 al día 20. En el ciclo actual, eso va del 8 al 20 de junio. Para el ciclo siguiente la ventana se ensancha: del 5 al 21 de julio, porque la regla podría llegar entre el 28 de junio y el 2 de julio. Son 6 ciclos y están dentro del rango, así que la herramienta indica que el método es posible, aunque eso no lo vuelve seguro.
+
+**Un historial irregular.** Escribes 24, 35 y 28. Los ciclos varían 11 días, dos de ellos quedan fuera del rango de 26 a 32 días y solo has escrito 3 ciclos. La regla da un primer día fértil 24 menos 18 igual a 6 y un último día fértil 35 menos 11 igual a 24, es decir, 19 días en los que evitar el sexo sin protección. Aun así, la herramienta te dice que el método no es adecuado, porque con esta irregularidad las fechas podrían ser erróneas.
+
+## A quién puede servirle el método del calendario
+
+Es una mala opción para evitar un embarazo. Podría tener sentido para personas que:
+
+- Tienen ciclos regulares de 26 a 32 días y al menos 6 meses de registros.
+- Aceptarían un embarazo si ocurriera.
+- No pueden usar métodos hormonales y usarán preservativo o se abstendrán en los días fértiles.
+
+No es adecuado con reglas irregulares, en los primeros meses tras un parto, durante la lactancia ni al dejar un método hormonal, porque los ciclos son impredecibles, ni si necesitas protección frente a infecciones o tienes un motivo médico para evitar el embarazo.
+
+## Días seguros: qué significa realmente
+
+Cuando alguien busca días seguros para no quedarse embarazada, suele referirse a los días del ciclo en los que un embarazo es menos probable. El método del calendario los estima a partir de la duración de tus ciclos anteriores. Marca una ventana fértil de unos seis días alrededor de la ovulación, y los días de antes y de después se llaman días seguros. Fíjate en la palabra estimar: la ovulación puede moverse, los espermatozoides pueden sobrevivir varios días y un solo mes de estrés puede desplazarlo todo.
+
+Por eso una calculadora de días fértiles solo encaja con ciclos regulares y con quien aceptaría un embarazo si llegara.
+
+## Mitos frecuentes
+
+- **La ovulación siempre ocurre el día 14.** Solo ronda esa fecha en ciclos de unos 28 días. En un ciclo de 32 días llega hacia el día 19, y en uno de 24, hacia el día 11.
+- **Justo después de la regla no hay riesgo.** Con ciclos cortos la ovulación puede llegar poco después del sangrado.
+- **Si llevo un calendario, ya estoy protegida.** Llevar un calendario ayuda a conocerte, pero no te protege como lo hace un método anticonceptivo fiable.
+
+## Mejores opciones
+
+Si quieres evitar un embarazo, las opciones más fiables son los implantes, los DIU y la inyección. La píldora, el parche y el anillo también funcionan bien. El preservativo protege frente a las infecciones y se puede combinar con cualquier otro método. Sin hormonas, existe el DIU de cobre.
+
+Si aun así quieres usar la conciencia de la fertilidad, busca a una persona formada que te enseñe: los métodos que siguen la temperatura y el moco cervical pueden funcionar mejor que contar días, y conviene usar preservativo mientras los aprendes.
+
+## Si tuviste sexo en un día fértil
+
+La anticoncepción de emergencia reduce la probabilidad de embarazo y funciona mejor cuanto antes se toma. El DIU de cobre sirve hasta 5 días después. Las pastillas funcionan hasta 3 o 5 días, según el tipo. Si tu siguiente regla se retrasa, hazte una prueba de embarazo.
+
+## Cuándo consultar con un médico o un farmacéutico
+
+- Tus reglas son irregulares o han desaparecido.
+- Quieres ayuda para elegir un método anticonceptivo.
+- Tuviste sexo sin protección y necesitas anticoncepción de emergencia.
+- Puedes estar embarazada o te preocupa una infección.
+
+Busca atención urgente si tienes un dolor intenso en un lado del abdomen, un sangrado muy abundante, desmayos o mareos intensos, sobre todo si existe la posibilidad de un embarazo.
+
+## Límites de esta herramienta
+
+Usa promedios y tus ciclos pasados. No ve tus hormonas ni confirma la ovulación, así que trata cada fecha como una suposición. Es información general, no un consejo médico ni un diagnóstico.
+
+## Tu privacidad
+
+Los datos que escribes, como la duración de tus ciclos y la fecha de tu regla, se quedan en tu navegador mientras usas la página. No se guardan, no se envían a ningún servidor y no aparecen en la dirección de la página.`,
+    },
   },
 };
