@@ -17,6 +17,7 @@ Brand: the website is **Verm** (Verm.app); **Ava** is only the name of the Teleg
 
 ## Health-data privacy (non-negotiable)
 - Calculator inputs stay in component state: never in URLs, query strings, analytics events, logs or ad targeting.
+- Only exception: the pregnancy countdown may keep its date in the browser's localStorage when the visitor ticks "remember" (opt-in, forgettable, never sent anywhere).
 - Ads load only through `components/site/ConsentAndAds.tsx` (Consent Mode v2, default denied). Never mount it on `/dashboard`, `/login` or the chat.
 - Content is general wellness information, not diagnosis. Keep the disclaimer.
 

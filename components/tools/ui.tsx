@@ -91,14 +91,14 @@ export const PRIVACY_ES = 'Privado: se calcula en tu navegador y no se guarda na
 export const NOT_MEDICAL_ES = 'Información general, no es un consejo médico ni un diagnóstico. Consulta con un profesional sanitario sobre tu caso.';
 
 /** Wrapper: form + result + privacy line. */
-export function ToolShell({ onSubmit, children, result, error }: { onSubmit: () => void; children: React.ReactNode; result?: React.ReactNode; error?: string }) {
+export function ToolShell({ onSubmit, children, result, error, privacy }: { onSubmit: () => void; children: React.ReactNode; result?: React.ReactNode; error?: string; privacy?: string }) {
   const t = useT();
   return (
     <Card>
       <form onSubmit={e => { e.preventDefault(); onSubmit(); }} className="space-y-4" noValidate>{children}</form>
       <ErrorText>{error}</ErrorText>
       <Result>{result}</Result>
-      <p className="mt-4 text-sm text-muted-ink">{t(PRIVACY, PRIVACY_ES)} {t(NOT_MEDICAL, NOT_MEDICAL_ES)}</p>
+      <p className="mt-4 text-sm text-muted-ink">{privacy ?? t(PRIVACY, PRIVACY_ES)} {t(NOT_MEDICAL, NOT_MEDICAL_ES)}</p>
     </Card>
   );
 }

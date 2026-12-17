@@ -2,6 +2,7 @@ import type { Tool } from '../types';
 import { tool as genotypeCompatibility } from './genotype-compatibility';
 import { tool as bloodGroup } from './blood-group-rh-pregnancy';
 import { tool as weeksToMonths } from './pregnancy-weeks-to-months';
+import { tool as pregnancyCountdown } from './pregnancy-countdown';
 import { tool as correctedAge } from './corrected-age-calculator';
 import { tool as vaccination } from './vaccination-schedule';
 import { tool as testTiming } from './pregnancy-test-timing';
@@ -33,6 +34,7 @@ export const NEW_TOOLS: Tool[] = [
   genotypeCompatibility,
   bloodGroup,
   weeksToMonths,
+  pregnancyCountdown,
   correctedAge,
   vaccination,
   testTiming,

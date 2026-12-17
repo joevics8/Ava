@@ -59,6 +59,7 @@ export const TOOL_META: Record<string, ToolMeta> = {
   'implantation-bleeding-vs-period': meta([S.pregTest, S.fertility], 'Heavy bleeding, severe or one-sided pain, dizziness or fainting need urgent medical care, whatever this quiz suggests. Only a pregnancy test can show whether you are pregnant.'),
   'pregnancy-test-timing': meta([S.pregTest, S.fertility], 'Severe or one-sided lower belly pain, heavy bleeding, or fainting with a positive test or possible pregnancy needs urgent care.'),
   'pregnancy-weeks-to-months': meta([S.scans, S.screening]),
+  'pregnancy-countdown': meta([S.scans, S.screening]),
   'pregnancy-weight-gain-calculator': meta([S.weight]),
   'pregnancy-calorie-water-calculator': meta([S.weight]),
   'baby-gender-chart': meta([S.scans, S.screening], 'This chart is folklore for fun. It cannot predict your baby’s sex. Only a scan or a clinical test can show it.'),

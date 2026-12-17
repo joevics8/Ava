@@ -3,6 +3,7 @@ export const TOOL_UI_IDS: string[] = [
   'genotype-compatibility',
   'blood-group-rh-pregnancy',
   'pregnancy-weeks-to-months',
+  'pregnancy-countdown',
   'corrected-age-calculator',
   'vaccination-schedule',
   'pregnancy-test-timing',
