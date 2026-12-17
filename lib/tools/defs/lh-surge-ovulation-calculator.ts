@@ -34,6 +34,10 @@ This tool helps with the three questions people ask most:
 - I have a positive. When will I ovulate and what are my best days?
 - What does my result mean when the line is faint, stays positive or never appears?
 
+## Reading an ovulation test result and the T/C ratio
+
+Ovulation test strips have a control line and a test line. The control line only shows that the strip worked. A result is usually called positive when the test line is as dark as the control line, or darker. Some people and apps talk about a T/C ratio, which compares the test line to the control line, but there is no universal ratio that means ovulation, and each brand has its own instructions. A faint test line means your LH has not risen enough yet, so test again the next day. A positive often comes one to two days before ovulation, though it does not prove that an egg was released. Many people also search for an online ovulation test, but a website cannot test your hormones. What it can do is help you work out when to start testing and how to record your results.
+
 ## When to start testing
 
 Testing too early wastes strips. Testing too late can mean you miss the surge. A widely used rule, used by major kit makers, is to start on the day of your cycle that equals your cycle length minus 17. Day 1 is the first day of your period.

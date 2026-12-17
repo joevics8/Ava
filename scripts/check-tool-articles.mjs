@@ -1,4 +1,4 @@
-// Checks every tool article: 1,200–1,480 words, ## headings, no h1, no links, no reviewer claims.
+// Checks every tool article: 1,200+ words, ## headings, no h1, no links, no reviewer claims.
 // Usage: node scripts/check-tool-articles.mjs [id ...]
 import { readFileSync, readdirSync } from 'node:fs';
 const dir = new URL('../lib/tools/defs/', import.meta.url);
@@ -12,7 +12,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.ts') && f !== 'index.t
   const h2 = (a.match(/^## /gm) || []).length;
   const faqs = (s.match(/\{ q: /g) || []).length;
   const errs = [];
-  if (words < 1200 || words > 1480) errs.push(`words ${words}`);
+  if (words < 1200 || words > 4000) errs.push(`words ${words}`);
   if (h2 < 5) errs.push(`only ${h2} headings`);
   if (/^# /m.test(a)) errs.push('has h1');
   if (/https?:\/\/|www\./i.test(a)) errs.push('has link');

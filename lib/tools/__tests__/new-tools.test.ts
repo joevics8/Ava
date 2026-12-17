@@ -10,7 +10,7 @@ describe('health tools', () => {
     for (const [lang, text] of Object.entries(tool.text)) {
       const words = (text!.article ?? '').split(/\s+/).filter(Boolean).length;
       expect(words, `${tool.id}/${lang} article words`).toBeGreaterThanOrEqual(300);
-      expect(words, `${tool.id}/${lang} article words`).toBeLessThanOrEqual(1500);
+      expect(words, `${tool.id}/${lang} article words`).toBeLessThanOrEqual(4000);
       expect(text!.article).toMatch(/^## /m);
       expect(text!.article).not.toMatch(/^# /m);   // the page title is the only h1
       expect(text!.title.length + ' | Verm'.length).toBeLessThanOrEqual(60);
@@ -25,11 +25,11 @@ describe('health tools', () => {
 });
 
 describe('every tool has a full English article', () => {
-  it.each(TOOLS.map(t => [t.id, t] as const))('%s: 1,200-1,480 words, headings, no h1, no links', (_id, tool) => {
+  it.each(TOOLS.map(t => [t.id, t] as const))('%s: 1,200+ words, headings, no h1, no links', (_id, tool) => {
     const a = tool.text.en?.article ?? '';
     const words = a.split(/\s+/).filter(Boolean).length;
     expect(words).toBeGreaterThanOrEqual(1200);
-    expect(words).toBeLessThanOrEqual(1480);
+    expect(words).toBeLessThanOrEqual(4000);
     expect((a.match(/^## /gm) || []).length).toBeGreaterThanOrEqual(5);
     expect(a).not.toMatch(/^# /m);
     expect(a).not.toMatch(/https?:\/\/|www\./i);

@@ -312,9 +312,9 @@ If you would like help tracking your cycle, Ava on Telegram can learn your patte
       },
       es: {
         slug: 'calculadora-de-ovulacion',
-        title: 'Calculadora de Ovulación: Encuentra tus Días Fértiles',
+        title: 'Calculadora de Ovulación y Días Fértiles',
         h1: 'Calculadora de Ovulación',
-        description: 'Calcula tu día de ovulación y tu ventana fértil de 7 días a partir de tu última regla y la duración del ciclo. Gratis, privada y sin registro.',
+        description: 'Calculadora de ovulación gratis: calcula tu día de ovulación, tus días fértiles y tu calendario de ovulación con la fecha de tu última regla.',
         intro: 'La ovulación suele producirse unos 14 días antes de tu próxima regla. Tu ventana fértil son los cinco días anteriores a la ovulación, el día de la ovulación y el día siguiente.',
         article: `## Cómo funciona la calculadora de ovulación
 
@@ -370,6 +370,22 @@ Si has mantenido relaciones sin protección y quieres evitar un embarazo, existe
 
 Si tu ciclo es irregular, la fecha de ovulación estimada puede equivocarse en una semana o más. En ciclos largos la ovulación ocurre más tarde, y en ciclos muy cortos puede coincidir con los últimos días de la regla. Una calculadora basada en un solo número no refleja bien esa variación. En esos casos, las pruebas de ovulación y el seguimiento del flujo cervical aportan información más directa, y un profesional puede estudiar la causa de la irregularidad.
 
+## Calendario de ovulación y días fértiles
+
+Cuando alguien busca un calendario de ovulación o una calculadora de días fértiles, en realidad quiere ver en un calendario tres fechas: el día probable de ovulación, el comienzo de la ventana fértil y la próxima regla. Esta herramienta te las da a partir de dos datos, la fecha de tu última regla y la duración de tu ciclo. Puedes repetir el cálculo con ciclos distintos para ver cómo se mueve la ventana, algo útil si tus ciclos no son siempre iguales. Anota las fechas en tu propio calendario o en el móvil: la herramienta no guarda nada.
+
+## ¿Qué tan exacta es una calculadora de ovulación o de fertilidad?
+
+Una calculadora de fertilidad o de ovulación basada en el calendario es una estimación, no una medición. Ninguna página puede saber qué día sale realmente el óvulo en tu cuerpo, y por eso conviene desconfiar de las que prometen una exactitud del cien por cien. Funciona mejor cuando tus ciclos son regulares y peor cuando varían mucho de un mes a otro. Si quieres más precisión, combina la estimación con una señal de tu cuerpo, como el flujo cervical o una prueba de ovulación, y con el seguimiento de varios ciclos seguidos.
+
+## Cómo leer una prueba de ovulación y la relación T/C
+
+Las pruebas de ovulación en tira miden la hormona luteinizante (LH) en la orina. Tienen dos líneas: la de control, que indica que la prueba ha funcionado, y la de prueba. Lo habitual es considerar el resultado positivo cuando la línea de prueba tiene la misma intensidad que la de control, o más. Algunas personas hablan de la relación T/C, es decir, la intensidad de la línea de prueba (T) frente a la de control (C). No existe un valor de T/C aceptado de forma universal, y cada marca de tiras se interpreta con sus propias instrucciones. Una línea tenue indica que la LH aún no ha subido lo suficiente, y conviene repetir la prueba al día siguiente. Un positivo suele preceder a la ovulación en uno o dos días, pero no confirma que haya habido ovulación.
+
+## ¿Se puede elegir el sexo del bebé según el día de ovulación?
+
+Es una de las búsquedas más frecuentes, por ejemplo la calculadora de ovulación para tener una niña. Existen métodos populares que aseguran que el día de las relaciones respecto a la ovulación influye en el sexo del bebé, pero no hay pruebas sólidas de que funcionen. El sexo lo determina el espermatozoide que fecunda el óvulo, y ninguna fecha del calendario lo cambia. Si te interesa el tema por una razón médica, como una enfermedad hereditaria ligada al sexo, habla con un especialista en genética.
+
 ## Errores y mitos frecuentes
 
 - Creer que la ovulación siempre ocurre el día 14.
@@ -394,6 +410,10 @@ Los datos que introduces se quedan en tu navegador. No se guardan, no se envían
           { q: '¿Qué tan precisa es una calculadora de ovulación?', a: 'Es una estimación basada en el calendario. La ovulación puede cambiar con el estrés, la enfermedad o los ciclos irregulares, así que úsala como guía, no como medición.' },
           { q: '¿Por qué la ventana fértil dura más de un día?', a: 'Los espermatozoides pueden sobrevivir hasta cinco días y el óvulo cerca de un día, por eso el embarazo es posible desde unos cinco días antes de la ovulación hasta el día siguiente.' },
           { q: '¿Puedo usarla para evitar el embarazo?', a: 'Las estimaciones de calendario por sí solas no son un método anticonceptivo fiable. Consulta con un profesional qué método te conviene.' },
+          { q: '¿Cómo saber mi día de ovulación?', a: 'Resta 14 días a la fecha esperada de tu próxima regla: esa es la ovulación estimada. Puedes comprobarlo con el flujo cervical, con una prueba de ovulación y con la temperatura basal, que sube después de ovular.' },
+          { q: '¿Cuáles son mis días fértiles?', a: 'Son los cinco días anteriores a la ovulación, el día de la ovulación y el día siguiente: siete días en total. Los más fértiles son los dos o tres últimos antes de la ovulación.' },
+          { q: '¿Cómo se lee la relación T/C de una prueba de ovulación?', a: 'Compara la línea de prueba (T) con la de control (C). Se suele considerar positivo cuando T es igual de oscura o más que C. Sigue siempre las instrucciones de tu marca de tiras.' },
+          { q: '¿Una calculadora de ovulación sirve para elegir el sexo del bebé?', a: 'No. Ninguna fecha del calendario determina el sexo del bebé, y no hay pruebas sólidas de que los métodos populares funcionen.' },
           { q: '¿Cuándo puedo hacerme una prueba de embarazo?', a: 'Una prueba casera es fiable desde el primer día de retraso. Si sale negativa y la regla sigue sin llegar, repítela a los 3 a 7 días.' },
         ],
         cta: '¿Quieres que Ava lo siga por ti y te escriba cuando empiece tu ventana?',
