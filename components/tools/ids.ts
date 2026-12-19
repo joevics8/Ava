@@ -4,6 +4,7 @@ export const TOOL_UI_IDS: string[] = [
   'blood-group-rh-pregnancy',
   'pregnancy-weeks-to-months',
   'pregnancy-countdown',
+  'ivf-due-date-calculator',
   'corrected-age-calculator',
   'vaccination-schedule',
   'pregnancy-test-timing',

@@ -40,6 +40,9 @@ const S = {
   vaccWho: { label: 'WHO: Recommendations for routine immunization, summary tables', url: 'https://www.who.int/teams/immunization-vaccines-and-biologicals/policies/who-recommendations-for-routine-immunization---summary-tables' },
   vaccCdc: { label: 'CDC: Child and adolescent immunization schedule by age', url: 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-age.html' },
   weight: { label: 'ACOG: How much weight should I gain during pregnancy?', url: 'https://www.acog.org/womens-health/experts-and-stories/ask-acog/how-much-weight-should-i-gain-during-pregnancy' },
+  lhHome: { label: 'MedlinePlus (US National Library of Medicine): Ovulation home test', url: 'https://medlineplus.gov/ency/article/007062.htm' },
+  twinWeight: { label: 'MSD Manual: Guidelines for weight gain during pregnancy (IOM 2009 and ACOG Committee Opinion 548)', url: 'https://www.msdmanuals.com/professional/multimedia/table/guidelines-for-weight-gain-during-pregnancy' },
+  edd: { label: 'StatPearls (NCBI Bookshelf): Estimated date of delivery', url: 'https://www.ncbi.nlm.nih.gov/books/NBK536986/' },
   corrected: { label: 'HealthyChildren.org (AAP): Corrected age for preemies', url: 'https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx' },
 } satisfies Record<string, Source>;
 
@@ -60,6 +63,7 @@ export const TOOL_META: Record<string, ToolMeta> = {
   'pregnancy-test-timing': meta([S.pregTest, S.fertility], 'Severe or one-sided lower belly pain, heavy bleeding, or fainting with a positive test or possible pregnancy needs urgent care.'),
   'pregnancy-weeks-to-months': meta([S.scans, S.screening]),
   'pregnancy-countdown': meta([S.scans, S.screening]),
+  'ivf-due-date-calculator': meta([S.edd, S.scans], 'Use the due date your fertility clinic or care team gives you. This tool is an estimate from the standard embryo-age offsets.'),
   'pregnancy-weight-gain-calculator': meta([S.weight]),
   'pregnancy-calorie-water-calculator': meta([S.weight]),
   'baby-gender-chart': meta([S.scans, S.screening], 'This chart is folklore for fun. It cannot predict your baby’s sex. Only a scan or a clinical test can show it.'),

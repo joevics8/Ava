@@ -8,7 +8,7 @@ import { latestPeriodStart, localDateStr, periodCheckButtons, periodCheckMessage
 import type { AvaUser } from '@/types';
 import { sendTelegram } from '@/lib/telegram';
 import { DEFAULT_TZ, localHour } from '@/lib/ava/timezone';
-import { cadence, claimSend, daysSilentFrom, inMorningWindow, releaseSend, SILENT_NOTE, todayFor } from '@/lib/ava/cron-gate';
+import { claimSend, inMorningWindow, releaseSend, todayFor } from '@/lib/ava/cron-gate';
 import { useUserTimezone } from '@/lib/ava/tz-context';
 
 async function sendMorning(chatId: number, text: string, showButtons: boolean, keyboard?: unknown) {
@@ -51,14 +51,11 @@ export async function GET(req: NextRequest) {
       const tz = (user as any).timezone || DEFAULT_TZ;
       useUserTimezone(tz);
       if (!inMorningWindow(tz)) continue;
-      // Ignored for days? Daily becomes weekly, then stops (she is told once).
-      const cad = cadence(daysSilentFrom((user as any).last_seen_at));
-      if (!cad.send) continue;
+      // The digest goes out every day, whether or not she has been in touch recently.
       const day = todayFor(tz);
       if (!(await claimSend(user.id, 'morning', day))) continue; // already sent today
       due++;
       const markSent = async () => {};
-      const noteSuffix = cad.note ? SILENT_NOTE : '';
       const { data: cycleRow } = await supabaseAdmin
         .from('cycle_data').select('*').eq('user_id', user.id).single();
       const cycle = withFreshForecast(cycleRow); // forecast always recalculated from the period dates
@@ -109,7 +106,7 @@ export async function GET(req: NextRequest) {
         .order('logged_at', { ascending: false }).limit(60);
 
       const { text, showMoodButtons } = await buildMorningDigest(user, cycle, logs || []);
-      const res = await sendMorning(user.telegram_id, text + noteSuffix, showMoodButtons);
+      const res = await sendMorning(user.telegram_id, text, showMoodButtons);
       if (!res.ok) { await releaseSend(user.id, 'morning', day); continue; } // retry next hour, still inside her window
       await askPeriodCheck();
       await markSent();

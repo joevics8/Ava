@@ -9,6 +9,7 @@ export const TOOL_UI: Record<string, ComponentType> = {
   'blood-group-rh-pregnancy': dynamic(() => import('./blood-group-rh-pregnancy')),
   'pregnancy-weeks-to-months': dynamic(() => import('./pregnancy-weeks-to-months')),
   'pregnancy-countdown': dynamic(() => import('./pregnancy-countdown')),
+  'ivf-due-date-calculator': dynamic(() => import('./ivf-due-date-calculator')),
   'corrected-age-calculator': dynamic(() => import('./corrected-age-calculator')),
   'vaccination-schedule': dynamic(() => import('./vaccination-schedule')),
   'pregnancy-test-timing': dynamic(() => import('./pregnancy-test-timing')),

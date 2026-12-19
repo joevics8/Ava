@@ -23,7 +23,7 @@ export const tool: Tool = {
         { q: 'Should I keep testing after I get a positive?', a: 'Usually no. Once you have a clear positive, the surge has started and ovulation is expected within about two days. Save your remaining strips for the next cycle, and follow your kit leaflet if it gives different advice.' },
         { q: 'Can I test with the first urine of the day?', a: 'Many leaflets suggest avoiding it, because LH often shows up in urine later in the day and the first morning urine may miss the surge. Some brands do advise morning testing, so follow your own kit.' },
       ],
-      cta: 'Ava, the Telegram bot, can remind you when to start testing and help you read your results.',
+      cta: 'Not sure how to read your strip? Send a photo of it to Ava on Telegram and she will help you read it, and remind you when to start testing.',
       article: `## What this ovulation test calculator does
 
 An ovulation test, also called an LH test or ovulation predictor kit (OPK), checks your urine for luteinising hormone (LH). A few days before an egg is released, LH rises sharply. A positive test tells you this surge has started, so ovulation is close.
@@ -144,7 +144,7 @@ Ovulation strips are sold in many pharmacies and online, and prices vary. Cheap 
         { q: '¿Debo seguir haciendo pruebas después de un positivo?', a: 'Normalmente no. Cuando tienes un positivo claro, el pico ha empezado y se espera la ovulación en unos dos días. Guarda las tiras que te queden para el próximo ciclo y sigue el prospecto de tu kit si da otra indicación.' },
         { q: '¿Puedo hacer la prueba con la primera orina de la mañana?', a: 'Muchos prospectos aconsejan evitarla, porque la LH suele aparecer en la orina más tarde y la primera orina puede no captar el pico. Algunas marcas sí recomiendan hacerla por la mañana, así que sigue las instrucciones de tu kit.' },
       ],
-      cta: 'Ava, el bot de Telegram, puede recordarte cuándo empezar las pruebas y ayudarte a interpretar tus resultados.',
+      cta: '¿No sabes cómo leer tu prueba? Envía una foto a Ava en Telegram: te ayuda a interpretarla y te recuerda cuándo empezar a hacer las pruebas.',
       article: `## Qué hace esta calculadora de pruebas de ovulación
 
 Una prueba de ovulación, también llamada prueba de LH o test de predicción de la ovulación, analiza tu orina en busca de hormona luteinizante (LH). Unos días antes de que se libere un óvulo, la LH sube con fuerza. A ese aumento brusco se le llama pico de LH. Una prueba positiva te avisa de que el pico ha empezado y de que la ovulación está cerca.
