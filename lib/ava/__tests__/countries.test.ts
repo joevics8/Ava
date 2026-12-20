@@ -26,8 +26,8 @@ describe('resolveCountry', () => {
 });
 
 describe('country table', () => {
-  it('has exactly 50 countries with their own food list', () => {
-    expect(COUNTRIES.filter(c => c.foodSlug).length).toBe(50);
+  it('has exactly 79 countries with their own food list', () => {
+    expect(COUNTRIES.filter(c => c.foodSlug).length).toBe(79);
   });
   it('gives every country a known region and keeps names unique', () => {
     const ids = new Set(REGIONS.map(r => r.id));

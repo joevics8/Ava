@@ -53,57 +53,57 @@ const BY_REGION: Record<RegionId, string[]> = {
   'west-africa': [
     'Nigeria=nigeria|ng|naija|federal republic of nigeria', 'Ghana=ghana|gh', "Senegal=senegal|sn", "Côte d'Ivoire=ivory-coast|cote d'ivoire|ivory coast|cote divoire|ci",
     'Benin|republic of benin', 'Burkina Faso', 'Cape Verde|cabo verde', 'Gambia|the gambia', 'Guinea', 'Guinea-Bissau|guinea bissau', 'Liberia', 'Mali',
-    'Mauritania', 'Niger', 'Sierra Leone', 'Togo',
+    'Mauritania', 'Niger', 'Sierra Leone=sierra-leone', 'Togo',
   ],
   'east-africa': [
     'Kenya=kenya|ke', 'Ethiopia=ethiopia|et', 'Tanzania=tanzania|tz|united republic of tanzania', 'Uganda=uganda|ug',
-    'Rwanda', 'Burundi', 'Comoros', 'Djibouti', 'Eritrea', 'Madagascar', 'Malawi', 'Mauritius', 'Mozambique', 'Seychelles', 'Somalia', 'South Sudan', 'Sudan',
+    'Rwanda=rwanda', 'Burundi', 'Comoros', 'Djibouti', 'Eritrea', 'Madagascar', 'Malawi', 'Mauritius', 'Mozambique=mozambique', 'Seychelles', 'Somalia', 'South Sudan', 'Sudan=sudan',
   ],
   'central-southern-africa': [
     'South Africa=south-africa|za|rsa|s africa', 'Cameroon=cameroon|cm|cameroun', 'Zambia=zambia|zm', 'Zimbabwe=zimbabwe|zw',
-    'Angola', 'Botswana', 'Central African Republic|car', 'Chad', 'Congo|republic of the congo|congo brazzaville', 'DR Congo|democratic republic of the congo|drc|congo kinshasa|dr congo',
+    'Angola', 'Botswana', 'Central African Republic|car', 'Chad', 'Congo|republic of the congo|congo brazzaville', 'DR Congo=dr-congo|democratic republic of the congo|drc|congo kinshasa|dr congo',
     'Equatorial Guinea', 'Eswatini|swaziland', 'Gabon', 'Lesotho', 'Namibia', 'São Tomé and Príncipe|sao tome and principe|sao tome',
   ],
-  'north-africa': ['Egypt=egypt|eg', 'Morocco=morocco|ma', 'Algeria', 'Libya', 'Tunisia'],
+  'north-africa': ['Egypt=egypt|eg', 'Morocco=morocco|ma', 'Algeria=algeria', 'Libya', 'Tunisia=tunisia'],
   'middle-east': [
     'United Arab Emirates=uae|uae|u a e|emirates|united arab emirate', 'Saudi Arabia=saudi-arabia|ksa|saudi|kingdom of saudi arabia', 'Turkey=turkey|turkiye|türkiye|tr',
-    'Bahrain', 'Iran', 'Iraq', 'Israel', 'Jordan', 'Kuwait', 'Lebanon', 'Oman', 'Palestine', 'Qatar', 'Syria', 'Yemen',
+    'Bahrain', 'Iran=iran', 'Iraq=iraq', 'Israel=israel', 'Jordan', 'Kuwait', 'Lebanon=lebanon', 'Oman', 'Palestine', 'Qatar', 'Syria', 'Yemen',
   ],
   'south-asia': [
     'India=india|in|bharat', 'Pakistan=pakistan|pk', 'Bangladesh=bangladesh|bd', 'Sri Lanka=sri-lanka|lk|srilanka',
-    'Nepal', 'Afghanistan', 'Bhutan', 'Maldives',
+    'Nepal=nepal', 'Afghanistan', 'Bhutan', 'Maldives',
   ],
   'southeast-asia': [
     'Philippines=philippines|ph|the philippines', 'Indonesia=indonesia|id', 'Malaysia=malaysia|my', 'Thailand=thailand|th', 'Vietnam=vietnam|vn|viet nam',
-    'Singapore', 'Brunei', 'Cambodia', 'Laos', 'Myanmar|burma', 'Timor-Leste|east timor',
+    'Singapore=singapore', 'Brunei', 'Cambodia=cambodia', 'Laos', 'Myanmar=myanmar|burma', 'Timor-Leste|east timor',
   ],
   'east-asia': [
     'China=china|cn|prc|peoples republic of china', 'Japan=japan|jp', 'South Korea=south-korea|korea|republic of korea|sk|south korea|kr',
-    'Hong Kong', 'Macau|macao', 'Mongolia', 'North Korea', 'Taiwan',
+    'Hong Kong=hong-kong|hk', 'Macau|macao', 'Mongolia', 'North Korea', 'Taiwan=taiwan',
   ],
-  'central-asia-caucasus': ['Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan', 'Armenia', 'Azerbaijan', 'Georgia'],
+  'central-asia-caucasus': ['Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan', 'Armenia', 'Azerbaijan', 'Georgia=georgia'],
   'northern-western-europe': [
     'United Kingdom=united-kingdom|uk|u k|gb|great britain|britain|england|scotland|wales|northern ireland|united kingdom of great britain',
     'Ireland=ireland|ie|republic of ireland|eire', 'France=france|fr', 'Germany=germany|de|deutschland', 'Netherlands=netherlands|nl|holland|the netherlands',
-    'Austria', 'Belgium', 'Denmark', 'Estonia', 'Finland', 'Iceland', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Monaco', 'Norway', 'Sweden', 'Switzerland',
+    'Austria', 'Belgium', 'Denmark', 'Estonia', 'Finland', 'Iceland', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Monaco', 'Norway', 'Sweden=sweden', 'Switzerland',
   ],
   'southern-europe': [
     'Spain=spain|es|espana|españa', 'Italy=italy|it|italia', 'Portugal=portugal|pt', 'Greece=greece|gr',
     'Albania', 'Andorra', 'Bosnia and Herzegovina|bosnia', 'Croatia', 'Cyprus', 'Kosovo', 'Malta', 'Montenegro', 'North Macedonia|macedonia', 'San Marino', 'Serbia', 'Slovenia', 'Vatican City|vatican',
   ],
-  'eastern-europe': ['Poland=poland|pl', 'Belarus', 'Bulgaria', 'Czechia|czech republic', 'Hungary', 'Moldova', 'Romania', 'Russia|russian federation', 'Slovakia', 'Ukraine'],
+  'eastern-europe': ['Poland=poland|pl', 'Belarus', 'Bulgaria', 'Czechia|czech republic', 'Hungary', 'Moldova', 'Romania=romania', 'Russia=russia|russian federation', 'Slovakia', 'Ukraine=ukraine'],
   'north-america': [
     'United States=united-states|usa|us|u s a|u s|america|united states of america|the united states|the us|the usa', 'Canada=canada|ca',
     'Bermuda', 'Greenland',
   ],
   'caribbean': [
-    'Jamaica=jamaica|jm', 'Antigua and Barbuda', 'Bahamas|the bahamas', 'Barbados', 'Cuba', 'Dominica', 'Dominican Republic', 'Grenada', 'Guyana', 'Haiti',
-    'Puerto Rico', 'Saint Kitts and Nevis|st kitts and nevis|st kitts', 'Saint Lucia|st lucia', 'Saint Vincent and the Grenadines|st vincent', 'Suriname', 'Trinidad and Tobago|trinidad|tobago|t&t',
+    'Jamaica=jamaica|jm', 'Antigua and Barbuda', 'Bahamas|the bahamas', 'Barbados', 'Cuba=cuba', 'Dominica', 'Dominican Republic=dominican-republic', 'Grenada', 'Guyana', 'Haiti=haiti',
+    'Puerto Rico', 'Saint Kitts and Nevis|st kitts and nevis|st kitts', 'Saint Lucia|st lucia', 'Saint Vincent and the Grenadines|st vincent', 'Suriname', 'Trinidad and Tobago=trinidad-and-tobago|trinidad|tobago|t&t',
   ],
-  'central-america': ['Mexico=mexico|mx|méxico', 'Belize', 'Costa Rica', 'El Salvador', 'Guatemala', 'Honduras', 'Nicaragua', 'Panama'],
+  'central-america': ['Mexico=mexico|mx|méxico', 'Belize', 'Costa Rica', 'El Salvador', 'Guatemala=guatemala', 'Honduras', 'Nicaragua', 'Panama'],
   'south-america': [
     'Brazil=brazil|br|brasil', 'Argentina=argentina|ar', 'Colombia=colombia|co', 'Peru=peru|pe|perú', 'Chile=chile|cl',
-    'Bolivia', 'Ecuador', 'Paraguay', 'Uruguay', 'Venezuela',
+    'Bolivia', 'Ecuador=ecuador', 'Paraguay', 'Uruguay', 'Venezuela=venezuela',
   ],
   'oceania-pacific': [
     'Australia=australia|au|oz', 'New Zealand=new-zealand|nz|aotearoa',

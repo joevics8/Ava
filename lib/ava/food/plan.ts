@@ -21,6 +21,7 @@ export interface FoodPick { names: string[]; source: FoodSource; slug: string }
 // ─── "Foods I avoid / allergies" → words to exclude ─────────────────────────
 // Best effort on free text: matches words and a few families (meat, dairy, nuts…).
 // Never a safety guarantee — the wording of the line says so.
+const SHELLFISH_WORDS = ['shrimp', 'prawn', 'crab', 'lobster', 'oyster', 'mussel', 'squid', 'crayfish', 'clam', 'scallop', 'octopus', 'cockle'];
 const FAMILIES: Record<string, string[]> = {
   meat: ['beef', 'chicken', 'lamb', 'goat', 'pork', 'mutton', 'turkey', 'duck', 'liver', 'sausage', 'bacon', 'ham', 'steak', 'kebab', 'meat', 'suya', 'tripe', 'oxtail'],
   fish: ['fish', 'sardine', 'tuna', 'salmon', 'mackerel', 'cod', 'tilapia', 'catfish', 'herring', 'anchov', 'shrimp', 'prawn', 'crab', 'lobster', 'oyster', 'mussel', 'squid', 'crayfish', 'seafood'],
@@ -30,21 +31,24 @@ const FAMILIES: Record<string, string[]> = {
   gluten: ['bread', 'wheat', 'pasta', 'noodle', 'couscous', 'bulgur', 'barley', 'oats', 'roti', 'chapati', 'naan', 'pita', 'dumpling', 'pancake', 'toast', 'cracker', 'biscuit', 'semolina', 'freekeh', 'seitan'],
   soy: ['soy', 'tofu', 'tempeh', 'miso', 'edamame', 'natto'],
   pork: ['pork', 'bacon', 'ham', 'sausage', 'lard'],
+  sesame: ['sesame', 'tahini', 'halva', 'halwa', 'za\'atar', 'zaatar', 'dukkah'],
+  corn: ['corn', 'maize', 'mealie', 'polenta', 'tortilla', 'arepa', 'cornmeal', 'grits', 'hominy', 'sweetcorn'],
+  alcohol: ['wine', 'beer', 'rum', 'liquor', 'sake', 'vodka', 'whisky', 'brandy'],
+  shellfish: SHELLFISH_WORDS,
 };
 const ALIASES: Record<string, string> = {
-  meats: 'meat', seafood: 'fish', shellfish: 'fish', milk: 'dairy', lactose: 'dairy', eggs: 'egg', nuts: 'nut', peanuts: 'nut', peanut: 'nut',
-  wheat: 'gluten', soya: 'soy', soybeans: 'soy',
+  meats: 'meat', seafood: 'fish', milk: 'dairy', lactose: 'dairy', eggs: 'egg', nuts: 'nut', peanuts: 'nut', peanut: 'nut',
+  wheat: 'gluten', soya: 'soy', soybeans: 'soy', maize: 'corn', sesameseed: 'sesame', 'sesame seed': 'sesame', 'sesame seeds': 'sesame', alcoholic: 'alcohol', wines: 'alcohol',
 };
 
 // Ways of eating → the families they leave out. Matches the first word of what she typed
 // ("vegetarian", "halal, no pork", "I'm vegan").
-const SHELLFISH = ['shrimp', 'prawn', 'crab', 'lobster', 'oyster', 'mussel', 'squid', 'crayfish', 'clam', 'scallop'];
 const DIETS: Record<string, string[]> = {
   vegetarian: ['meat', 'fish'],
   vegan: ['meat', 'fish', 'dairy', 'egg', 'honey'],
   pescatarian: ['meat'],
-  halal: ['pork'],
-  kosher: ['pork', ...SHELLFISH],
+  halal: ['pork', 'alcohol'],
+  kosher: ['pork', 'shellfish'],
 };
 const DIET_WORDS = Object.keys(DIETS);
 
@@ -67,6 +71,16 @@ export function isFoodWord(word: string): boolean {
   const w = word.toLowerCase().replace(/[^a-z]/g, '');
   return vocab.has(w) || vocab.has(w.replace(/(?:es|s)$/, ''));
 }
+
+/**
+ * Foods left out of food chat suggestions while she is pregnant: liver and pate (very high vitamin A),
+ * raw or lightly cured fish and meat, and papaya (unripe papaya is advised against). Best effort on dish
+ * names; the model is also told to keep to well-cooked, pasteurised foods.
+ */
+export const PREGNANCY_AVOID = [
+  'liver', 'pate', 'ceviche', 'sushi', 'sashimi', 'raw', 'oyster', 'tartare', 'carpaccio', 'crudo', 'tiradito', 'poke',
+  'gravlax', 'lox', 'herring', 'kitfo', 'nayyeh', 'nayeh', 'papaya', 'pawpaw', 'mamao', 'lechosa', 'fruta bomba', 'natto',
+];
 
 const NONE = new Set(['none', 'no', 'nil', 'nothing', 'n/a', 'na', 'nope', 'nill', 'not any']);
 

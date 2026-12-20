@@ -11,7 +11,7 @@ import { latestPeriodStart } from './period';
 import { getCurrentPhase } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { getCountryFoods, avoidFromProfile } from './food-data';
-import { foodsForCycleDay, sourcesFor, joinFoods, isExcluded } from './food/plan';
+import { foodsForCycleDay, sourcesFor, joinFoods, isExcluded, PREGNANCY_AVOID } from './food/plan';
 import { resolveCountry, regionLabel, regionFor } from './countries';
 import type { AvaUser, FoodProfile } from '@/types';
 
@@ -86,7 +86,8 @@ export function buildFoodContext(user: AvaUser, message: string, cycle?: CycleIn
   const country = (user as any).country as string | undefined;
   const regionPick = (user as any).food_region as string | undefined;
   const profile = ((user as any).food_profile ?? {}) as FoodProfile;
-  const avoid = avoidFromProfile(profile);
+  const pregnant = (user as any).mode === 'pregnant';
+  const avoid = pregnant ? [...avoidFromProfile(profile), ...PREGNANCY_AVOID] : avoidFromProfile(profile);
   const who = { country, region: regionPick };
   const src = sourcesFor(who);
   const lines: string[] = [];
@@ -116,6 +117,8 @@ export function buildFoodContext(user: AvaUser, message: string, cycle?: CycleIn
     const names = fit.length >= 6 ? fit : scored.slice(0, MAX_FOODS).map(x => x.f.name);
     lines.push(`Local foods that fit what she asked: ${names.join(', ')}.`);
   }
+
+  if (pregnant) lines.push('She is PREGNANT: suggest only well-cooked, pasteurised foods, with no liver or pate, no raw or lightly cured fish or meat, and no unripe papaya. Do not use cycle days or cycle phases. Say her midwife or doctor can advise on anything specific.');
 
   const prof = profileLines(profile);
   lines.push(prof.length ? `Her saved preferences — ${prof.join('; ')}.` : 'No saved food preferences yet (you may ask one short question if it would change your advice, and mention she can set them in /foods → Update my food preferences).');

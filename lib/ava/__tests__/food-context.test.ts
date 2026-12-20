@@ -100,3 +100,30 @@ describe('food exclusion matching', () => {
     expect(avoidTerms('vegetarian')).toEqual(expect.arrayContaining(['beef', 'fish']));
   });
 });
+
+describe('pregnancy: food chat context', () => {
+  const base: any = { id: 'p1', name: 'Ada', country: 'Nigeria', mode: 'pregnant' };
+  it('removes liver, pate, ceviche and papaya and tells the model she is pregnant', () => {
+    for (const country of ['Nigeria', 'Peru', 'Brazil', 'France', 'Sweden', 'Ethiopia', 'Japan', 'Jamaica']) {
+      const ctx = buildFoodContext({ ...base, country }, 'what should I eat for iron and energy?');
+      expect(ctx).toContain('PREGNANT');
+      const fit = ctx.split('\n').find(l => l.includes('Local foods that fit')) ?? '';
+      expect(fit.toLowerCase()).not.toMatch(/liver|pate|ceviche|sushi|sashimi|raw|papaya|pawpaw|tartare|gravlax|kitfo/);
+    }
+  });
+  it('does not add the pregnancy line for a non-pregnant user', () => {
+    expect(buildFoodContext({ ...base, mode: 'cycle' }, 'what should I eat for iron?')).not.toContain('PREGNANT');
+  });
+});
+
+describe('diet words: sesame, corn, shellfish, halal alcohol', () => {
+  it('maps the new families', () => {
+    expect(isExcluded('hummus with tahini', avoidTerms('sesame'))).toBe(true);
+    expect(isExcluded('grilled corn', avoidTerms('corn allergy'))).toBe(true);
+    expect(isExcluded('tortilla soup', avoidTerms('maize'))).toBe(true);
+    expect(isExcluded('prawn curry', avoidTerms('shellfish'))).toBe(true);
+    expect(isExcluded('grilled tilapia', avoidTerms('shellfish'))).toBe(false);
+    expect(isExcluded('wine-braised chicken', dietTerms('halal'))).toBe(true);
+    expect(isExcluded('prawn curry', dietTerms('kosher'))).toBe(true);
+  });
+});
