@@ -243,7 +243,8 @@ Reply in this exact JSON format (no markdown, no backticks):
     return {
       category: parsed.category || 'symptom',
       summary: (parsed.summary || message.slice(0, 40)).slice(0, 40),
-      periodStart: Boolean(parsed.periodStart),
+      // A question ("My period started today?") never moves her period date, whatever the model says.
+      periodStart: Boolean(parsed.periodStart) && !isQuestionNotStatement(message),
       // The stated calendar date wins (it is checked: real, not future, not too old).
       // Without one, fall back to "N days ago".
       daysAgo: daysAgoFromDate(parsed.periodStartDate, today)
@@ -517,7 +518,17 @@ export function isDuplicateInsight(newSummary: string, recentChatSummaries: stri
  * ("my last period was Nov 9", "it came today", or just "9 Nov" in answer to
  * Ava asking for the date). null when it does not state one.
  */
+/**
+ * "My period started today?" is a question, not a statement, and must never move her period date
+ * (it did once, and replaced the real date). A "?" only counts as an answer when Ava's own last
+ * message was a question too (she asked for the date and got "9 Nov?" back).
+ */
+export function isQuestionNotStatement(message: string, lastAvaText = ''): boolean {
+  return /\?/.test(message) && !/\?/.test(lastAvaText);
+}
+
 export async function extractPeriodStartDaysAgo(message: string, lastAvaText = ''): Promise<number | null> {
+  if (isQuestionNotStatement(message, lastAvaText)) return null;
   const { localDateStr, daysAgoFromDate, MAX_LOG_DAYS_AGO } = await import('./period');
   const today = localDateStr();
   const prompt = `Today's date is ${today}.

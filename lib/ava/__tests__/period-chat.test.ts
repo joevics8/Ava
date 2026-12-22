@@ -30,3 +30,15 @@ describe('recordPeriodDateFromChat', () => {
     expect(extracted).toBe(true); // only the first message reached the extractor
   });
 });
+
+import { isQuestionNotStatement } from '../ai';
+describe('questions never count as a period start', () => {
+  it('treats a "?" message as a question unless Ava just asked one', () => {
+    expect(isQuestionNotStatement('My period started today?')).toBe(true);
+    expect(isQuestionNotStatement('when was my last period?')).toBe(true);
+    expect(isQuestionNotStatement('my period started today')).toBe(false);
+    expect(isQuestionNotStatement('9 Nov', 'When did your last period start?')).toBe(false);
+    expect(isQuestionNotStatement('9 Nov?', 'When did your last period start?')).toBe(false);
+    expect(isQuestionNotStatement('Started today?', 'Hope you feel better today.')).toBe(true);
+  });
+});
