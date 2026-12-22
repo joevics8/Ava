@@ -18,15 +18,30 @@ export function mightStatePeriodDate(text: string, lastAvaText = ''): boolean {
 export interface PeriodChatDeps {
   extract: (message: string, lastAvaText: string) => Promise<number | null>;
   record: (userId: string, daysAgo: number) => Promise<void>;
+  /** Her period dates on file. */
+  dates: (userId: string) => Promise<string[]>;
+  /** Ask her to confirm replacing `replaces` with `date`. */
+  confirm: (userId: string, date: string, replaces: string) => Promise<void>;
 }
 
-/** Returns true when a period start was recorded. */
+/**
+ * 'recorded' - saved as a new period (or confirmed an existing date)
+ * 'asked'    - it would replace a date on file, so she was asked first and nothing changed yet
+ * false      - the message did not state a period date
+ */
 export async function recordPeriodDateFromChat(
   userId: string, text: string, lastAvaText: string, deps: PeriodChatDeps,
-): Promise<boolean> {
+): Promise<'recorded' | 'asked' | false> {
   if (!mightStatePeriodDate(text, lastAvaText)) return false;
   const daysAgo = await deps.extract(text, lastAvaText);
   if (daysAgo === null) return false;
+  const { localDateStr, addDaysStr, classifyPeriodChange } = await import('./period');
+  const date = addDaysStr(localDateStr(), -daysAgo);
+  const change = classifyPeriodChange(await deps.dates(userId), date);
+  if (change.kind === 'change') {
+    await deps.confirm(userId, date, change.replaces);
+    return 'asked';
+  }
   await deps.record(userId, daysAgo);
-  return true;
+  return 'recorded';
 }

@@ -217,9 +217,26 @@ async function processUpdate(update: any) {
       await touchLastSeen(cbUser as any);
 
       // ── "Is your period out?" Yes / No buttons (sent in place of the morning digest) ──
-      if (cbData.startsWith('pc_')) {
+      if (cbData.startsWith('pc_') || cbData.startsWith('pcfix_')) {
         try {
           const [kind, date = ''] = cbData.split(':');
+          if (kind === 'pcfix_y' || kind === 'pcfix_n') {
+            if (kind === 'pcfix_n') {
+              await sendMessage(cbChatId, `Okay, I'll keep it as it is 🌸`);
+            } else {
+              const { localDateStr: lds, daysBetweenStr: dbs, MAX_LOG_DAYS_AGO: MAXD } = await import('@/lib/ava/period');
+              const ago = /^\d{4}-\d{2}-\d{2}$/.test(date) ? dbs(date, lds()) : -1;
+              if (ago < 0 || ago > MAXD) {
+                await sendMessage(cbChatId, `That one has expired 🌸 Tell me the date your period started and I'll check it with you.`);
+              } else {
+                const { recordPeriodStart } = await import('@/lib/ava/db');
+                await recordPeriodStart(cbUser.id, ago);
+                const updated = await getCycleData(cbUser.id);
+                await sendMessage(cbChatId, periodStartedReply(cbUser.name || 'there', updated?.next_period_start ?? null, updated?.next_period_end ?? null));
+              }
+            }
+            return NextResponse.json({ ok: true });
+          }
           const { localDateStr, daysBetweenStr, latestPeriodStartStr: latestStr, periodCheckFor, periodCheckNoReply, PERIOD_CHECK_MAX_DAYS } = await import('@/lib/ava/period');
           const name = cbUser.name || 'there';
           const cycle = await getCycleData(cbUser.id);
@@ -697,8 +714,38 @@ You're now on the free plan. If you change your mind, /premium is always there.`
       const { extractPeriodStartDaysAgo } = await import('@/lib/ava/ai');
       const { recordPeriodStart } = await import('@/lib/ava/db');
       const lastAva = [...history].reverse().find(t => t.role === 'model')?.content ?? '';
-      await recordPeriodDateFromChat(user.id, text, lastAva, { extract: extractPeriodStartDaysAgo, record: recordPeriodStart });
+      const { shortDate } = await import('@/lib/ava/memory');
+      const outcome = await recordPeriodDateFromChat(user.id, text, lastAva, {
+        extract: extractPeriodStartDaysAgo,
+        record: recordPeriodStart,
+        dates: async (id) => ((await getCycleData(id))?.period_start_dates ?? []).map((d: string) => String(d).slice(0, 10)),
+        confirm: async (_id, date, replaces) => {
+          await sendWithKeyboard(chatId,
+            `Just checking 🌸 You want me to change your last period from *${shortDate(replaces)}* to *${shortDate(date)}*?`,
+            [[{ text: `✅ Yes, use ${shortDate(date)}`, callback_data: `pcfix_y:${date}` }, { text: `No, keep ${shortDate(replaces)}`, callback_data: 'pcfix_n' }]], true);
+        },
+      });
+      if (outcome === 'asked') {
+        await addChatMessage(user.id, 'user', text);
+        await addChatMessage(user.id, 'model', 'Asked her to confirm changing her period date.');
+        return NextResponse.json({ ok: true });
+      }
     } catch (e) { console.error('period date from chat failed', e); }
+
+    // Plain lookups ("when was my last period?", "what cycle day am I on?", "when is my next period?")
+    // are answered from the stored dates in code, never by the model.
+    try {
+      if ((user as any).mode !== 'pregnant') {
+        const { groundedAnswer } = await import('@/lib/ava/grounded');
+        const direct = groundedAnswer(text, await getCycleData(user.id));
+        if (direct) {
+          await sendMessage(chatId, direct, false);
+          await addChatMessage(user.id, 'user', text);
+          await addChatMessage(user.id, 'model', direct);
+          return NextResponse.json({ ok: true });
+        }
+      }
+    } catch (e) { console.error('grounded answer failed', e); }
 
     // Lasting facts she states about herself ("I'm allergic to peanuts", "I take iron")
     // are saved once, here, for every kind of message.
@@ -1190,7 +1237,11 @@ async function routeMessage(
     let ctx = bodyContext;
     if (periodStart) {
       const { recordPeriodStart } = await import('@/lib/ava/db');
-      await recordPeriodStart(user.id, daysAgo);
+      const { localDateStr: ld, addDaysStr: ad, classifyPeriodChange: cls } = await import('@/lib/ava/period');
+      const would = cls(((await getCycleData(user.id))?.period_start_dates ?? []).map((d: string) => String(d).slice(0, 10)), ad(ld(), -daysAgo));
+      // A date that would replace one on file is only changed after she confirms (the confirm
+      // question is asked before this point); never silently here.
+      if (would.kind !== 'change') await recordPeriodStart(user.id, daysAgo);
       const updated = await getCycleData(user.id);
       // The reply must reflect the period she just reported, not the stale
       // "late / due soon" state captured before this message.

@@ -82,6 +82,26 @@ export function mergePeriodStart(existing: readonly string[] | null | undefined,
   return [...kept, startDate].sort();
 }
 
+/**
+ * What would saving this period start do to her dates?
+ *  - 'same':   she already has this exact date
+ *  - 'new':    a new period (15+ days from every date on file), or her first
+ *  - 'change': it is within 15 days of a date on file, so it would REPLACE that date. This is the
+ *              case that goes wrong silently (a mistyped day, or a question read as a statement),
+ *              so Ava asks first and shows the date it would replace.
+ */
+export function classifyPeriodChange(
+  existing: readonly string[] | null | undefined, startDate: string,
+): { kind: 'same' | 'new' } | { kind: 'change'; replaces: string } {
+  const dates = sortedPeriodDates(existing);
+  if (dates.includes(startDate)) return { kind: 'same' };
+  const near = dates.filter((d) => Math.abs(daysBetweenStr(d, startDate)) < MIN_CYCLE_GAP_DAYS);
+  if (!near.length) return { kind: 'new' };
+  // The nearest one is the date she means to correct.
+  near.sort((a, b) => Math.abs(daysBetweenStr(a, startDate)) - Math.abs(daysBetweenStr(b, startDate)));
+  return { kind: 'change', replaces: near[0] };
+}
+
 /** Asking stops being a daily thing this many days after the expected date (the digest's own "when did it last start?" line takes over). */
 export const PERIOD_CHECK_MAX_DAYS = 14;
 /** She is treated as gone after this many asked mornings in a row with no Yes/No reply. */
