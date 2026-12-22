@@ -68,6 +68,12 @@ export interface FoodProfile {
   budget?: string;
   meals_per_day?: string;
   cooking?: string;
+  /** Foods she said helped, newest first (set by the "Did this help?" buttons). */
+  worked?: string[];
+  /** Foods she said did not help. */
+  unhelpful?: string[];
+  /** Foods named in the last suggestion, waiting for her answer. */
+  last_suggested?: string[];
 }
 
 export interface ChatTurn {

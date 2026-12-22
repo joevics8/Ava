@@ -71,10 +71,14 @@ describe('buildWeekPlan', () => {
     const r = await buildWeekPlan(user({ country: 'Narnia' }));
     expect(r.needsRegion).toBe(true);
   });
-  it('asks for period dates when it has none, and is not offered in pregnancy', async () => {
+  it('asks for period dates when it has none; in pregnancy it plans from the pregnancy list', async () => {
     getCycleData.mockResolvedValue(null);
     expect((await buildWeekPlan(user())).text).toContain('period dates');
-    expect((await buildWeekPlan(user({ mode: 'pregnant' }))).text).toContain('during pregnancy');
+    const none = await buildWeekPlan(user({ mode: 'pregnant' }));
+    expect(none.text).toContain('last period date');
+    const plan = (await buildWeekPlan(user({ mode: 'pregnant', pregnancy_start_date: '2026-09-01' }))).text;
+    expect(plan).toContain('Pregnancy-friendly');
+    expect(plan.toLowerCase()).not.toMatch(/liver|pate|ceviche|raw|papaya|pawpaw/);
   });
 });
 

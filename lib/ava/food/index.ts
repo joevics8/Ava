@@ -87,6 +87,7 @@ import { foods as _peru } from './data/peru';
 import { foods as _philippines } from './data/philippines';
 import { foods as _poland } from './data/poland';
 import { foods as _portugal } from './data/portugal';
+import { foods as _pregnancy } from './data/pregnancy';
 import { foods as _qatar } from './data/qatar';
 import { foods as _romania } from './data/romania';
 import { foods as _russia } from './data/russia';
@@ -216,6 +217,7 @@ export const FOOD_LISTS: Record<string, Food[]> = {
   'philippines': expand(_philippines),
   'poland': expand(_poland),
   'portugal': expand(_portugal),
+  'pregnancy': expand(_pregnancy),
   'qatar': expand(_qatar),
   'romania': expand(_romania),
   'russia': expand(_russia),

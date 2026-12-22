@@ -11,6 +11,7 @@ import { latestPeriodStart } from './period';
 import { getCurrentPhase } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { getCountryFoods, avoidFromProfile } from './food-data';
+import { FOOD_LISTS } from './food/index';
 import { foodsForCycleDay, sourcesFor, joinFoods, isExcluded, PREGNANCY_AVOID } from './food/plan';
 import { resolveCountry, regionLabel, regionFor } from './countries';
 import type { AvaUser, FoodProfile } from '@/types';
@@ -70,9 +71,11 @@ export function profileLines(profile: FoodProfile | null | undefined): string[] 
     diet: 'Way of eating', favourites: 'Foods she likes', breakfast: 'Usual breakfast', avoid: 'Avoids', allergies: 'Allergies',
     budget: 'Budget', meals_per_day: 'Meals per day', cooking: 'Cooking',
   };
+  const list: Record<string, string> = { worked: 'Foods that helped her before', unhelpful: 'Foods that did not help her' };
   return Object.entries(profile ?? {})
-    .filter(([, v]) => v && !/^(none|no|nil|nothing|n\/a)$/i.test(String(v).trim()))
-    .map(([k, v]) => `${names[k] ?? label(k)}: ${v}`);
+    .filter(([k]) => k !== 'last_suggested')
+    .filter(([k, v]) => (list[k] ? Array.isArray(v) && v.length > 0 : v && !/^(none|no|nil|nothing|n\/a)$/i.test(String(v).trim())))
+    .map(([k, v]) => list[k] ? `${list[k]}: ${(v as string[]).slice(0, 6).join(', ')}` : `${names[k] ?? label(k)}: ${v}`);
 }
 
 const MAX_FOODS = 18;
@@ -111,13 +114,21 @@ export function buildFoodContext(user: AvaUser, message: string, cycle?: CycleIn
   if (cycle) for (const t of getDayData(cycle.day, cycle.avg, cycle.duration).nutrientTags) if (!tags.includes(t)) tags.push(t);
   const kept = getCountryFoods(country, regionPick).filter(f => !isExcluded(f.name, avoid));
   if (kept.length) {
-    const scored = kept.map((f, i) => ({ f, i, s: f.tags.reduce((n, t) => n + (tags.indexOf(t) === -1 ? 0 : 3 - Math.min(2, tags.indexOf(t))), 0) }));
+    const worked = new Set((profile.worked ?? []).map(x => x.toLowerCase()));
+    const unhelpful = new Set((profile.unhelpful ?? []).map(x => x.toLowerCase()));
+    const scored = kept.map((f, i) => ({ f, i, s: f.tags.reduce((n, t) => n + (tags.indexOf(t) === -1 ? 0 : 3 - Math.min(2, tags.indexOf(t))), 0) + (worked.has(f.name.toLowerCase()) ? 2 : 0) - (unhelpful.has(f.name.toLowerCase()) ? 3 : 0) }));
     scored.sort((a, b) => b.s - a.s || a.i - b.i);
     const fit = scored.filter(x => x.s > 0).slice(0, MAX_FOODS).map(x => x.f.name);
     const names = fit.length >= 6 ? fit : scored.slice(0, MAX_FOODS).map(x => x.f.name);
     lines.push(`Local foods that fit what she asked: ${names.join(', ')}.`);
   }
 
+  if (pregnant) {
+    const peg = (FOOD_LISTS['pregnancy'] ?? []).filter(f => !isExcluded(f.name, avoid));
+    const tg = topicTags(message);
+    const ranked = peg.map((f, i) => ({ f, i, s: f.tags.filter(t => tg.includes(t)).length })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 12).map(x => x.f.name);
+    if (ranked.length) lines.push(`Pregnancy-friendly foods that fit what she asked: ${ranked.join(', ')}.`);
+  }
   if (pregnant) lines.push('She is PREGNANT: suggest only well-cooked, pasteurised foods, with no liver or pate, no raw or lightly cured fish or meat, and no unripe papaya. Do not use cycle days or cycle phases. Say her midwife or doctor can advise on anything specific.');
 
   const prof = profileLines(profile);

@@ -202,3 +202,41 @@ export function foodsForCycleDay(cycleDay: number, opts: PlanOpts): FoodPick | n
 
 export const joinFoods = (names: string[]): string =>
   names.length <= 1 ? (names[0] ?? '') : names.length === 2 ? names.join(' or ') : names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1];
+
+// ─── Pregnancy rotation ─────────────────────────────────────────────────────
+// Pregnant users do not follow the cycle plan. They get 3 foods a day: 2 from the pregnancy list
+// (well-cooked, pasteurised, low-mercury foods) and 1 from their own country or region list with
+// anything unsafe or avoided removed. Same idea as the cycle rotation: deterministic, no AI, no storage.
+
+export type Trimester = 1 | 2 | 3;
+export const trimesterOfWeek = (week: number): Trimester => (week <= 12 ? 1 : week <= 26 ? 2 : 3);
+
+const TRIMESTER_TAGS: Record<Trimester, string[]> = {
+  1: ['comfort', 'digestion', 'energy'],
+  2: ['iron', 'protein', 'fiber'],
+  3: ['iron', 'magnesium', 'fiber', 'hydration'],
+};
+export const TRIMESTER_REASON: Record<Trimester, string> = {
+  1: 'gentle foods that are often easier to manage when you feel queasy or tired',
+  2: 'iron, protein and fibre as your body supports a growing baby',
+  3: 'iron, magnesium and fibre, with plenty of fluids alongside',
+};
+
+/** The 3 foods for a day of pregnancy (day 1 = first day of the last period). */
+export function foodsForPregnancyDay(pregnancyDay: number, opts: FoodWho & { avoid?: string[] }): string[] {
+  const days = Math.max(1, Math.floor(pregnancyDay));
+  const tri = trimesterOfWeek(Math.floor((days - 1) / 7) + 1);
+  const d = (days - 1) % PLAN_DAYS;
+  const avoid = [...(opts.avoid ?? []), ...PREGNANCY_AVOID];
+  const dayTags = Array.from({ length: PLAN_DAYS }, () => TRIMESTER_TAGS[tri]);
+  const own = (FOOD_LISTS['pregnancy'] ?? []).filter(f => !excluded(f, opts.avoid ?? []));
+  const s = sourcesFor(opts);
+  const local = s ? (s.source === 'country' ? s.main : [...s.main, ...s.general]).filter(f => !excluded(f, avoid)) : [];
+  const key = `p|${tri}|${(opts.avoid ?? []).join(',')}`;
+  const base = planFor(`${key}|base`, () => rotate(own.length >= 3 ? own : (FOOD_LISTS['pregnancy'] ?? []), dayTags, 3, 'pregnancy'));
+  if (local.length < 3) return [...base[d]];
+  const lp = planFor(`${key}|${s!.slug}`, () => rotate(local, dayTags, 1, s!.slug));
+  const names = base[d].slice(0, 2);
+  names.push(names.includes(lp[d][0]) ? base[d][2] : lp[d][0]);
+  return names;
+}

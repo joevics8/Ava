@@ -5,6 +5,7 @@ import type { MemoryLog } from '@/types';
 import { getCycleStatus, phaseEmoji } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { localizeEatTip, avoidFromProfile } from './food-data';
+import { foodsForPregnancyDay, joinFoods, trimesterOfWeek, TRIMESTER_REASON } from './food/plan';
 
 // Was 'gemini-1.5-flash' — a shut-down model returning 404s in production
 // (confirmed via Vercel runtime logs), which broke the morning digest tip.
@@ -131,6 +132,9 @@ export async function buildMorningDigest(
     const { getPregnancyWeek, getWeeklyInsight } = await import('./pregnancy');
     const { week, trimesterName, daysUntilDue, dueDate } = getPregnancyWeek(new Date(pregnancyStart));
     const insight = getWeeklyInsight(week);
+    const pregDay = Math.max(1, Math.floor((Date.now() - new Date(pregnancyStart).getTime()) / 86_400_000) + 1);
+    const picks = foodsForPregnancyDay(pregDay, { country: (user as any).country, region: (user as any).food_region, avoid: avoidFromProfile((user as any).food_profile) });
+    const eatLine = picks.length ? `🍽️ *Eat:* Try ${joinFoods(picks)} today — ${TRIMESTER_REASON[trimesterOfWeek(week)]}.\n\n` : '';
     const dueDateStr = dueDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const text =
       `${getGreeting()}, ${user.name} 🌸\n` +
@@ -138,6 +142,7 @@ export async function buildMorningDigest(
       `📅 Due date: *${dueDateStr}*\n` +
       `⏳ ${daysUntilDue > 0 ? `${daysUntilDue} days to go` : 'Any day now!'}\n\n` +
       `💡 ${insight}\n\n` +
+      eatLine +
       `How are you feeling this morning?`;
     return { text, showMoodButtons: true };
   }

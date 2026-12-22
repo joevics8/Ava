@@ -10,8 +10,8 @@ const regionSlugs = REGIONS.map(r => r.id as string);
 
 describe('food lists', () => {
   it('has a list for every country, every region, and the general list', () => {
-    for (const s of [...countrySlugs, ...regionSlugs, 'general']) expect(FOOD_LISTS[s], s).toBeDefined();
-    expect(Object.keys(FOOD_LISTS).length).toBe(countrySlugs.length + regionSlugs.length + 1);
+    for (const s of [...countrySlugs, ...regionSlugs, 'general', 'pregnancy']) expect(FOOD_LISTS[s], s).toBeDefined();
+    expect(Object.keys(FOOD_LISTS).length).toBe(countrySlugs.length + regionSlugs.length + 2);
   });
 
   for (const [slug, list] of Object.entries(FOOD_LISTS)) {
@@ -135,5 +135,23 @@ describe('getCountryFoods / sources', () => {
   it('resolves every one of the 50 to country-level data', () => {
     for (const c of COUNTRIES.filter(c => c.foodSlug)) expect(sourcesFor({ country: c.name })!.source).toBe('country');
     expect(resolveCountry('Nigeria')!.foodSlug).toBe('nigeria');
+  });
+});
+
+describe('pregnancy rotation', () => {
+  it('gives 3 foods a day, never an unsafe one, across the whole plan and many countries', async () => {
+    const { foodsForPregnancyDay, trimesterOfWeek } = await import('../food/plan');
+    for (const country of ['Nigeria', 'Peru', 'Sweden', 'Japan', 'Ethiopia', 'Liberia', undefined]) {
+      for (let day = 1; day <= 280; day += 3) {
+        const names = foodsForPregnancyDay(day, { country });
+        expect(names.length, `${country} ${day}`).toBe(3);
+        expect(names.join('|').toLowerCase()).not.toMatch(/liver|pate|ceviche|sushi|sashimi|\braw\b|papaya|pawpaw|tartare|gravlax|kitfo/);
+      }
+    }
+    expect([trimesterOfWeek(12), trimesterOfWeek(13), trimesterOfWeek(26), trimesterOfWeek(27)]).toEqual([1, 2, 2, 3]);
+  });
+  it('respects foods she avoids', async () => {
+    const { foodsForPregnancyDay } = await import('../food/plan');
+    for (let day = 1; day <= 60; day++) expect(foodsForPregnancyDay(day, { country: 'Nigeria', avoid: ['fish', 'sardine', 'salmon', 'tuna', 'trout', 'cod', 'tilapia', 'mackerel'] }).join(' ').toLowerCase()).not.toMatch(/sardine|salmon|tuna|trout|\bcod\b|tilapia|mackerel/);
   });
 });

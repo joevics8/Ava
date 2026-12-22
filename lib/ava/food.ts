@@ -13,10 +13,11 @@ import { latestPeriodStart } from './period';
 import { getCurrentPhase } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { getCountryFoods, avoidFromProfile } from './food-data';
-import { foodsForCycleDay, joinFoods, sourcesFor, isExcluded } from './food/plan';
+import { foodsForCycleDay, foodsForPregnancyDay, joinFoods, sourcesFor, isExcluded } from './food/plan';
 import { currentCycleInfo, profileLines } from './food-context';
 import { REGIONS, isRegionId, regionLabel, resolveCountry, regionFor } from './countries';
 import { callGemini, FLASH } from './ai';
+import { foodsMentioned, saveLastSuggested, recordFeedback } from './food-feedback';
 import type { AvaUser, MemoryLog, FoodProfile } from '@/types';
 
 type SendFn = (chatId: number, text: string, markdown?: boolean) => Promise<void>;
@@ -104,7 +105,22 @@ export async function showFoodMenu(chatId: number, sendKb: SendWithKeyboardFn, u
 
 export async function buildWeekPlan(user: AvaUser): Promise<{ text: string; needsRegion?: boolean }> {
   if ((user as any).mode === 'pregnant') {
-    return { text: `This plan follows your cycle days, so it isn't available during pregnancy. Tap another option, or just ask me what to eat 🍽️` };
+    const start = (user as any).pregnancy_start_date as string | undefined;
+    if (!start) return { text: `I need your last period date to plan your week. Send /settings to add it 🌸` };
+    const avoidP = avoidFromProfile((user as any).food_profile);
+    const tzP = (user as any).timezone || 'Africa/Lagos';
+    const day0 = Math.floor((Date.now() - new Date(start).getTime()) / 86_400_000) + 1;
+    const rowsP: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      const picks = foodsForPregnancyDay(day0 + i, { country: (user as any).country, region: (user as any).food_region, avoid: avoidP });
+      let when = i === 0 ? 'Today' : '';
+      if (!when) {
+        try { when = new Date(Date.now() + i * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tzP }); }
+        catch { when = `Day +${i}`; }
+      }
+      rowsP.push(`*${when}*\n${picks.map(n => n.replace(/[*_`\[]/g, '')).join(' · ')}`);
+    }
+    return { text: `📅 *Your next 7 days*\n_Pregnancy-friendly foods, well cooked and pasteurised, with some from your own country_\n\n${rowsP.join('\n\n')}\n\nAsk your midwife or doctor about anything specific to you 🌸` };
   }
   const country = (user as any).country as string | undefined;
   const region = (user as any).food_region as string | undefined;
@@ -254,6 +270,11 @@ export async function handleFoodCallback(
     return true;
   }
 
+  if (key === 'fb_y' || key === 'fb_n') {
+    await send(chatId, await recordFeedback(user, key === 'fb_y'));
+    return true;
+  }
+
   if (key === 'regionpick') {
     await sendKb(chatId, `Pick the closest region and I'll suggest common foods from there:`, regionKeyboard(), true);
     return true;
@@ -277,6 +298,7 @@ export async function handleFoodCallback(
 
   const memoryLogs = await getMemoryContext(user.id, user.plan);
   const suggestion = await generateFoodSuggestion(user, key, memoryLogs);
+  const mentioned = foodsMentioned(suggestion, (user as any).country, (user as any).food_region);
 
   // Nudge toward the profile-building flow exactly once, deterministically —
   // not left to the model, which tended to repeat it on nearly every reply.
@@ -288,6 +310,10 @@ export async function handleFoodCallback(
     : '';
 
   await send(chatId, suggestion + nudge);
+  try {
+    await saveLastSuggested(user, mentioned);
+    if (mentioned.length) await sendKb(chatId, `Did this help? 🌸`, [[{ text: '👍 It helped', callback_data: 'food_fb_y' }, { text: '🤷 Not really', callback_data: 'food_fb_n' }]], true);
+  } catch (err) { console.error('Food feedback prompt failed:', err); }
 
   const cleanLabel = option.label.replace(/^[^\p{L}\p{N}]+/u, '');
   await addMemoryLog(user.id, 'insight', `Asked Ava for food help: ${cleanLabel}`);
