@@ -80,7 +80,7 @@ export function isFoodWord(word: string): boolean {
  *    bresaola, pepperoni); soft mould-ripened and blue cheeses (brie, camembert, gorgonzola, roquefort)
  *  - the high-mercury fish: shark, swordfish, marlin, king mackerel, orange roughy
  *  - papaya (unripe papaya is widely advised against), enoki mushrooms (eat only if cooked through; left out to be safe)
- *  - alcohol, including drinks that can be fermented (chicha de maiz, palm wine), and liquorice tea
+ *  - alcohol, including drinks that can be fermented (chicha de maiz, palm wine), dishes made with beer or wine, and liquorice tea
  * Best effort on dish names; the model is also told the weekly limits and to keep to well-cooked, pasteurised foods.
  */
 export const PREGNANCY_AVOID = [
@@ -88,7 +88,11 @@ export const PREGNANCY_AVOID = [
   'gravlax', 'lox', 'smoked salmon', 'herring', 'kitfo', 'nayyeh', 'nayeh', 'papaya', 'pawpaw', 'mamao', 'lechosa', 'fruta bomba', 'natto',
   'salami', 'prosciutto', 'jamon', 'bresaola', 'pepperoni', 'brie', 'camembert', 'gorgonzola', 'roquefort', 'blue cheese',
   'venison', 'pheasant', 'partridge', 'goose', 'reindeer', 'shark', 'swordfish', 'marlin', 'king mackerel', 'orange roughy',
-  'enoki', 'liquorice', 'licorice', 'palm wine', 'chicha de maiz', 'chicha venezolana', 'wine sauce',
+  'enoki', 'liquorice', 'licorice', 'palm wine', 'chicha de maiz', 'chicha venezolana', 'beer', 'wine',
+  // Left out as a precaution (not on the NHS page): raw-milk products (brucellosis, listeria), moringa (Drugs.com Natural Products:
+  // "avoid use" in pregnancy, evidence lacking), hibiscus drinks (could not confirm a primary source), and smoked fish with no
+  // sign it is cooked through.
+  'nono', 'fura da nono', 'lait caille', 'amasi', 'moringa', 'zobo', 'bissap', 'hibiscus drink', 'smoked fish',
 ];
 
 const NONE = new Set(['none', 'no', 'nil', 'nothing', 'n/a', 'na', 'nope', 'nill', 'not any']);

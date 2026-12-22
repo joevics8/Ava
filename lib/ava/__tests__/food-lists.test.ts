@@ -155,3 +155,16 @@ describe('pregnancy rotation', () => {
     for (let day = 1; day <= 60; day++) expect(foodsForPregnancyDay(day, { country: 'Nigeria', avoid: ['fish', 'sardine', 'salmon', 'tuna', 'trout', 'cod', 'tilapia', 'mackerel'] }).join(' ').toLowerCase()).not.toMatch(/sardine|salmon|tuna|trout|\bcod\b|tilapia|mackerel/);
   });
 });
+
+describe('pregnancy rotation: Nigeria and West Africa', () => {
+  it('never suggests liver, papaya, raw-milk drinks, moringa, hibiscus drinks or smoked fish', async () => {
+    const { foodsForPregnancyDay, PREGNANCY_AVOID, isExcluded } = await import('../food/plan');
+    for (const country of ['Nigeria', 'Ghana', 'Senegal', 'Mali', 'Benin', 'Togo', 'Sierra Leone', 'Liberia', 'Burkina Faso']) {
+      for (let day = 1; day <= 280; day++) {
+        const names = foodsForPregnancyDay(day, { country });
+        expect(names.filter(n => isExcluded(n, PREGNANCY_AVOID)), `${country} day ${day}`).toEqual([]);
+        expect(names.join('|').toLowerCase()).not.toMatch(/liver|papaya|pawpaw|nono|moringa|zobo|bissap|hibiscus drink|smoked fish/);
+      }
+    }
+  });
+});
