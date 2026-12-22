@@ -13,7 +13,7 @@ const user = (extra: Record<string, unknown> = {}): any => ({ id: 'u1', telegram
 describe('menuHeader', () => {
   it('tells her what the suggestions are tailored to', () => {
     expect(menuHeader(user())).toContain('Using *Nigeria* foods');
-    expect(menuHeader(user({ country: 'Togo' }))).toContain('West Africa');
+    expect(menuHeader(user({ country: 'Liberia' }))).toContain('West Africa');
     expect(menuHeader(user({ country: 'Narnia' }))).toContain("don't know your region");
     expect(menuHeader(user({ country: 'Narnia', food_region: 'caribbean' }))).toContain('Caribbean');
   });
@@ -65,7 +65,7 @@ describe('buildWeekPlan', () => {
     expect(text).toContain('Leaving out foods you avoid');
   });
   it('uses region foods for a country without its own list', async () => {
-    expect((await buildWeekPlan(user({ country: 'Togo' }))).text).toContain('West Africa foods');
+    expect((await buildWeekPlan(user({ country: 'Liberia' }))).text).toContain('West Africa foods');
   });
   it('asks for a region when it has none', async () => {
     const r = await buildWeekPlan(user({ country: 'Narnia' }));

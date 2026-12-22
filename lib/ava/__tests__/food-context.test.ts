@@ -54,7 +54,7 @@ describe('buildFoodContext', () => {
   });
 
   it('uses the closest region for a country without its own list', () => {
-    const out = buildFoodContext(user({ country: 'Togo' }), 'what should I eat?', cycle);
+    const out = buildFoodContext(user({ country: 'Liberia' }), 'what should I eat?', cycle);
     expect(out).toContain('West Africa');
   });
 

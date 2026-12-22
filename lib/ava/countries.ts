@@ -52,26 +52,26 @@ export interface Country {
 const BY_REGION: Record<RegionId, string[]> = {
   'west-africa': [
     'Nigeria=nigeria|ng|naija|federal republic of nigeria', 'Ghana=ghana|gh', "Senegal=senegal|sn", "Côte d'Ivoire=ivory-coast|cote d'ivoire|ivory coast|cote divoire|ci",
-    'Benin|republic of benin', 'Burkina Faso', 'Cape Verde|cabo verde', 'Gambia|the gambia', 'Guinea', 'Guinea-Bissau|guinea bissau', 'Liberia', 'Mali',
-    'Mauritania', 'Niger', 'Sierra Leone=sierra-leone', 'Togo',
+    'Benin=benin|republic of benin', 'Burkina Faso=burkina-faso', 'Cape Verde|cabo verde', 'Gambia|the gambia', 'Guinea', 'Guinea-Bissau|guinea bissau', 'Liberia', 'Mali=mali',
+    'Mauritania', 'Niger', 'Sierra Leone=sierra-leone', 'Togo=togo',
   ],
   'east-africa': [
     'Kenya=kenya|ke', 'Ethiopia=ethiopia|et', 'Tanzania=tanzania|tz|united republic of tanzania', 'Uganda=uganda|ug',
-    'Rwanda=rwanda', 'Burundi', 'Comoros', 'Djibouti', 'Eritrea', 'Madagascar', 'Malawi', 'Mauritius', 'Mozambique=mozambique', 'Seychelles', 'Somalia', 'South Sudan', 'Sudan=sudan',
+    'Rwanda=rwanda', 'Burundi', 'Comoros', 'Djibouti', 'Eritrea', 'Madagascar', 'Malawi=malawi', 'Mauritius', 'Mozambique=mozambique', 'Seychelles', 'Somalia=somalia', 'South Sudan', 'Sudan=sudan',
   ],
   'central-southern-africa': [
     'South Africa=south-africa|za|rsa|s africa', 'Cameroon=cameroon|cm|cameroun', 'Zambia=zambia|zm', 'Zimbabwe=zimbabwe|zw',
-    'Angola', 'Botswana', 'Central African Republic|car', 'Chad', 'Congo|republic of the congo|congo brazzaville', 'DR Congo=dr-congo|democratic republic of the congo|drc|congo kinshasa|dr congo',
-    'Equatorial Guinea', 'Eswatini|swaziland', 'Gabon', 'Lesotho', 'Namibia', 'São Tomé and Príncipe|sao tome and principe|sao tome',
+    'Angola=angola', 'Botswana', 'Central African Republic|car', 'Chad', 'Congo|republic of the congo|congo brazzaville', 'DR Congo=dr-congo|democratic republic of the congo|drc|congo kinshasa|dr congo',
+    'Equatorial Guinea', 'Eswatini|swaziland', 'Gabon', 'Lesotho', 'Namibia=namibia', 'São Tomé and Príncipe|sao tome and principe|sao tome',
   ],
   'north-africa': ['Egypt=egypt|eg', 'Morocco=morocco|ma', 'Algeria=algeria', 'Libya', 'Tunisia=tunisia'],
   'middle-east': [
     'United Arab Emirates=uae|uae|u a e|emirates|united arab emirate', 'Saudi Arabia=saudi-arabia|ksa|saudi|kingdom of saudi arabia', 'Turkey=turkey|turkiye|türkiye|tr',
-    'Bahrain', 'Iran=iran', 'Iraq=iraq', 'Israel=israel', 'Jordan', 'Kuwait', 'Lebanon=lebanon', 'Oman', 'Palestine', 'Qatar', 'Syria', 'Yemen',
+    'Bahrain', 'Iran=iran', 'Iraq=iraq', 'Israel=israel', 'Jordan=jordan', 'Kuwait=kuwait', 'Lebanon=lebanon', 'Oman', 'Palestine', 'Qatar=qatar', 'Syria', 'Yemen',
   ],
   'south-asia': [
     'India=india|in|bharat', 'Pakistan=pakistan|pk', 'Bangladesh=bangladesh|bd', 'Sri Lanka=sri-lanka|lk|srilanka',
-    'Nepal=nepal', 'Afghanistan', 'Bhutan', 'Maldives',
+    'Nepal=nepal', 'Afghanistan=afghanistan', 'Bhutan', 'Maldives',
   ],
   'southeast-asia': [
     'Philippines=philippines|ph|the philippines', 'Indonesia=indonesia|id', 'Malaysia=malaysia|my', 'Thailand=thailand|th', 'Vietnam=vietnam|vn|viet nam',
@@ -81,17 +81,17 @@ const BY_REGION: Record<RegionId, string[]> = {
     'China=china|cn|prc|peoples republic of china', 'Japan=japan|jp', 'South Korea=south-korea|korea|republic of korea|sk|south korea|kr',
     'Hong Kong=hong-kong|hk', 'Macau|macao', 'Mongolia', 'North Korea', 'Taiwan=taiwan',
   ],
-  'central-asia-caucasus': ['Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan', 'Armenia', 'Azerbaijan', 'Georgia=georgia'],
+  'central-asia-caucasus': ['Kazakhstan=kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan=uzbekistan', 'Armenia', 'Azerbaijan=azerbaijan', 'Georgia=georgia'],
   'northern-western-europe': [
     'United Kingdom=united-kingdom|uk|u k|gb|great britain|britain|england|scotland|wales|northern ireland|united kingdom of great britain',
     'Ireland=ireland|ie|republic of ireland|eire', 'France=france|fr', 'Germany=germany|de|deutschland', 'Netherlands=netherlands|nl|holland|the netherlands',
-    'Austria', 'Belgium', 'Denmark', 'Estonia', 'Finland', 'Iceland', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Monaco', 'Norway', 'Sweden=sweden', 'Switzerland',
+    'Austria=austria', 'Belgium=belgium', 'Denmark=denmark', 'Estonia', 'Finland=finland', 'Iceland', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Monaco', 'Norway=norway', 'Sweden=sweden', 'Switzerland=switzerland',
   ],
   'southern-europe': [
     'Spain=spain|es|espana|españa', 'Italy=italy|it|italia', 'Portugal=portugal|pt', 'Greece=greece|gr',
-    'Albania', 'Andorra', 'Bosnia and Herzegovina|bosnia', 'Croatia', 'Cyprus', 'Kosovo', 'Malta', 'Montenegro', 'North Macedonia|macedonia', 'San Marino', 'Serbia', 'Slovenia', 'Vatican City|vatican',
+    'Albania', 'Andorra', 'Bosnia and Herzegovina|bosnia', 'Croatia=croatia', 'Cyprus', 'Kosovo', 'Malta', 'Montenegro', 'North Macedonia|macedonia', 'San Marino', 'Serbia=serbia', 'Slovenia', 'Vatican City|vatican',
   ],
-  'eastern-europe': ['Poland=poland|pl', 'Belarus', 'Bulgaria', 'Czechia|czech republic', 'Hungary', 'Moldova', 'Romania=romania', 'Russia=russia|russian federation', 'Slovakia', 'Ukraine=ukraine'],
+  'eastern-europe': ['Poland=poland|pl', 'Belarus', 'Bulgaria=bulgaria', 'Czechia=czechia|czech republic', 'Hungary=hungary', 'Moldova', 'Romania=romania', 'Russia=russia|russian federation', 'Slovakia', 'Ukraine=ukraine'],
   'north-america': [
     'United States=united-states|usa|us|u s a|u s|america|united states of america|the united states|the us|the usa', 'Canada=canada|ca',
     'Bermuda', 'Greenland',
@@ -100,10 +100,10 @@ const BY_REGION: Record<RegionId, string[]> = {
     'Jamaica=jamaica|jm', 'Antigua and Barbuda', 'Bahamas|the bahamas', 'Barbados', 'Cuba=cuba', 'Dominica', 'Dominican Republic=dominican-republic', 'Grenada', 'Guyana', 'Haiti=haiti',
     'Puerto Rico', 'Saint Kitts and Nevis|st kitts and nevis|st kitts', 'Saint Lucia|st lucia', 'Saint Vincent and the Grenadines|st vincent', 'Suriname', 'Trinidad and Tobago=trinidad-and-tobago|trinidad|tobago|t&t',
   ],
-  'central-america': ['Mexico=mexico|mx|méxico', 'Belize', 'Costa Rica', 'El Salvador', 'Guatemala=guatemala', 'Honduras', 'Nicaragua', 'Panama'],
+  'central-america': ['Mexico=mexico|mx|méxico', 'Belize', 'Costa Rica=costa-rica', 'El Salvador', 'Guatemala=guatemala', 'Honduras', 'Nicaragua', 'Panama=panama'],
   'south-america': [
     'Brazil=brazil|br|brasil', 'Argentina=argentina|ar', 'Colombia=colombia|co', 'Peru=peru|pe|perú', 'Chile=chile|cl',
-    'Bolivia', 'Ecuador=ecuador', 'Paraguay', 'Uruguay', 'Venezuela=venezuela',
+    'Bolivia=bolivia', 'Ecuador=ecuador', 'Paraguay', 'Uruguay=uruguay', 'Venezuela=venezuela',
   ],
   'oceania-pacific': [
     'Australia=australia|au|oz', 'New Zealand=new-zealand|nz|aotearoa',

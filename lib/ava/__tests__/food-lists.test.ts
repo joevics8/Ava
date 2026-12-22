@@ -70,7 +70,7 @@ describe('31-day rotation', () => {
   });
 
   it('uses 2 regional + 1 general food for a country without its own list', () => {
-    const p = foodsForCycleDay(10, { country: 'Togo' })!;
+    const p = foodsForCycleDay(10, { country: 'Liberia' })!;
     expect(p.source).toBe('region');
     expect(p.slug).toBe('west-africa');
     expect(p.names.length).toBe(3);
@@ -128,7 +128,7 @@ describe('localizeEatTip with the plan', () => {
 describe('getCountryFoods / sources', () => {
   it('returns the country list, or region + general', () => {
     expect(getCountryFoods('Nigeria').length).toBe(FOOD_LISTS.nigeria.length);
-    expect(getCountryFoods('Togo').length).toBe(FOOD_LISTS['west-africa'].length + FOOD_LISTS.general.length);
+    expect(getCountryFoods('Liberia').length).toBe(FOOD_LISTS['west-africa'].length + FOOD_LISTS.general.length);
     expect(getCountryFoods('Wakanda')).toEqual([]);
     expect(getCountryFoods('Wakanda', 'caribbean').length).toBeGreaterThan(0);
   });

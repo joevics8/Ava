@@ -39,10 +39,10 @@ describe('morning digest food = her country + her cycle day', () => {
     expect(await eatLine({ ...base, country: ' NG ' }, 5)).toBe(a);
   });
 
-  it('uses region + general foods for a country outside the 50', async () => {
-    const expected = foodsForCycleDay(8, { country: 'Togo', avg: 28, duration: 5 })!;
+  it('uses region + general foods for a country without its own list', async () => {
+    const expected = foodsForCycleDay(8, { country: 'Liberia', avg: 28, duration: 5 })!;
     expect(expected.source).toBe('region');
-    expect(await eatLine({ ...base, country: 'Togo' }, 8)).toContain(joinFoods(expected.names));
+    expect(await eatLine({ ...base, country: 'Liberia' }, 8)).toContain(joinFoods(expected.names));
   });
 
   it('uses the region she picked when the country is not recognised', async () => {
