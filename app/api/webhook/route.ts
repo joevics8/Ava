@@ -543,6 +543,13 @@ You're now on the free plan. Send /premium to renew and keep your 5-month memory
       }
     }
 
+    // ── Medical red flags: a clear "get help" line goes first, then the normal reply follows ──
+    try {
+      const { detectRedFlag, redFlagReply } = await import('@/lib/ava/safety');
+      const flag = detectRedFlag(text, { pregnant: (user as any).mode === 'pregnant' });
+      if (flag) await sendMessage(chatId, redFlagReply(flag, (user as any).country), false);
+    } catch (e) { console.error('red flag check failed', e); }
+
     // ── Insights commands ─────────────────────────────────────────────────────
     if (normalizedText === 'what have you learned about me' || normalizedText === 'what do you know about me') {
       await sendTyping(chatId);
@@ -699,6 +706,19 @@ You're now on the free plan. If you change your mind, /premium is always there.`
     // ── Main AI router ────────────────────────────────────────────────────────
     await sendTyping(chatId);
     const memoryLogs = await getMemoryContext(user.id, user.plan);
+
+    // "When do I usually get cramps?" is counted from her own logs in code (needs 2+ cycles of data).
+    try {
+      const { patternAnswer } = await import('@/lib/ava/patterns');
+      const cyc = await getCycleData(user.id);
+      const pat = patternAnswer(text, memoryLogs, cyc?.period_start_dates);
+      if (pat) {
+        await sendMessage(chatId, pat, false);
+        await addChatMessage(user.id, 'user', text);
+        await addChatMessage(user.id, 'model', pat);
+        return NextResponse.json({ ok: true });
+      }
+    } catch (e) { console.error('pattern answer failed', e); }
 
     // Everything the reply needs to be about HER, fetched once: the last few
     // turns (so a short reply is understood and classified in context) and her

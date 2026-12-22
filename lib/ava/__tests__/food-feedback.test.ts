@@ -52,3 +52,19 @@ describe('profileLines and context', () => {
     expect(ctx).toContain('Foods that helped her before: mutura');
   });
 });
+
+import { foodSlug, checkinMessage } from '../food-feedback';
+describe('weekly check-in', () => {
+  it('makes short stable ids for buttons', () => {
+    expect(foodSlug('ugali (maize meal)')).toBe('ugali');
+    expect(foodSlug('sukuma wiki')).toBe('sukuma-wiki');
+    expect(foodSlug('x'.repeat(80)).length).toBeLessThanOrEqual(28);
+  });
+  it('builds up to 5 rows with callback data under 64 bytes, or nothing when there are too few foods', () => {
+    const m = checkinMessage(['ugali', 'sukuma wiki', 'githeri', 'mandazi', 'chapati', 'pilau', 'matoke'], 'Ada')!;
+    expect(m.keyboard.length).toBe(5);
+    for (const row of m.keyboard) for (const b of row) expect(Buffer.byteLength(b.callback_data)).toBeLessThan(64);
+    expect(m.text).toContain('Ada');
+    expect(checkinMessage(['ugali', 'githeri'])).toBeNull();
+  });
+});

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendTelegram } from '@/lib/telegram';
-import { runWeeklyBriefings } from '@/lib/ava/cron-tasks';
+import { runWeeklyBriefings, runFoodCheckins } from '@/lib/ava/cron-tasks';
 
 async function sendMessage(chatId: number, text: string): Promise<boolean> {
   return (await sendTelegram(chatId, text, { markdown: true })).ok;
@@ -26,7 +26,10 @@ export async function GET(req: NextRequest) {
 
   try {
     const result = await runWeeklyBriefings();
-    return NextResponse.json(result);
+    // Same job, different day: Wednesday's food check-in (each does nothing on the other's day).
+    let foodCheckins = { sent: 0, total: 0 };
+    try { foodCheckins = await runFoodCheckins(); } catch (e) { console.error('food check-in failed:', e); }
+    return NextResponse.json({ ...result, foodCheckins });
   } catch (err) {
     console.error('Weekly cron error:', err);
     await notifyAdmin('cron/weekly', err);

@@ -95,3 +95,30 @@ export async function runWeeklyBriefings(): Promise<{ sent: number; total: numbe
 
   return { sent, total: users.length };
 }
+
+/** Midweek (Wednesday morning, her time): ask which of this week's foods helped. Skips anyone silent for 2+ weeks. */
+export async function runFoodCheckins(): Promise<{ sent: number; total: number }> {
+  const { data: users } = await supabaseAdmin.from('users').select('*').eq('onboarding_complete', true);
+  if (!users?.length) return { sent: 0, total: 0 };
+  const { weekFoods, checkinMessage } = await import('./food-feedback');
+  const { wallClock } = await import('./timezone');
+  let sent = 0;
+  for (const user of users as AvaUser[]) {
+    try {
+      const tz = (user as any).timezone || DEFAULT_TZ;
+      useUserTimezone(tz);
+      if (wallClock(new Date(), tz).getUTCDay() !== 3 || !inMorningWindow(tz)) continue;
+      if (daysSilentFrom((user as any).last_seen_at) > 14) continue;
+      const day = todayFor(tz);
+      if (!(await claimSend(user.id, 'foodweek', day))) continue;
+      const { data: cycleRow } = await supabaseAdmin.from('cycle_data').select('*').eq('user_id', user.id).single();
+      const msg = checkinMessage(await weekFoods(user, withFreshForecast(cycleRow)), user.name);
+      if (!msg) { await releaseSend(user.id, 'foodweek', day); continue; }
+      const ok = (await sendTelegram(user.telegram_id, msg.text, { markdown: false, keyboard: msg.keyboard })).ok;
+      if (ok) sent++; else await releaseSend(user.id, 'foodweek', day);
+    } catch (err) {
+      console.error(`Food check-in failed for ${user.telegram_id}:`, err);
+    }
+  }
+  return { sent, total: users.length };
+}

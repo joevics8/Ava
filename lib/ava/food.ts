@@ -270,6 +270,12 @@ export async function handleFoodCallback(
     return true;
   }
 
+  if (key.startsWith('wk_y_') || key.startsWith('wk_n_')) {
+    const { recordCheckinTap } = await import('./food-feedback');
+    await send(chatId, await recordCheckinTap(user, key.startsWith('wk_y_'), key.slice(5)));
+    return true;
+  }
+
   if (key === 'fb_y' || key === 'fb_n') {
     await send(chatId, await recordFeedback(user, key === 'fb_y'));
     return true;
