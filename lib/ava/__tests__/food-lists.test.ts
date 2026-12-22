@@ -141,11 +141,11 @@ describe('getCountryFoods / sources', () => {
 describe('pregnancy rotation', () => {
   it('gives 3 foods a day, never an unsafe one, across the whole plan and many countries', async () => {
     const { foodsForPregnancyDay, trimesterOfWeek } = await import('../food/plan');
-    for (const country of ['Nigeria', 'Peru', 'Sweden', 'Japan', 'Ethiopia', 'Liberia', undefined]) {
+    for (const country of ['Nigeria', 'Peru', 'Sweden', 'Japan', 'Ethiopia', 'Liberia', 'Canada', 'Italy', 'Hong Kong', 'Hungary', 'Trinidad and Tobago', 'Spain', 'France', 'Finland', 'Panama', undefined]) {
       for (let day = 1; day <= 280; day += 3) {
         const names = foodsForPregnancyDay(day, { country });
         expect(names.length, `${country} ${day}`).toBe(3);
-        expect(names.join('|').toLowerCase()).not.toMatch(/liver|pate|ceviche|sushi|sashimi|\braw\b|papaya|pawpaw|tartare|gravlax|kitfo/);
+        expect(names.join('|').toLowerCase()).not.toMatch(/liver|pate|ceviche|sushi|sashimi|\braw\b|papaya|pawpaw|tartare|gravlax|kitfo|smoked salmon|salami|prosciutto|jamon|bresaola|camembert|venison|goose|shark|swordfish|marlin|chicha de maiz/);
       }
     }
     expect([trimesterOfWeek(12), trimesterOfWeek(13), trimesterOfWeek(26), trimesterOfWeek(27)]).toEqual([1, 2, 2, 3]);

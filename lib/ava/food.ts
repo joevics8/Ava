@@ -120,7 +120,7 @@ export async function buildWeekPlan(user: AvaUser): Promise<{ text: string; need
       }
       rowsP.push(`*${when}*\n${picks.map(n => n.replace(/[*_`\[]/g, '')).join(' · ')}`);
     }
-    return { text: `📅 *Your next 7 days*\n_Pregnancy-friendly foods, well cooked and pasteurised, with some from your own country_\n\n${rowsP.join('\n\n')}\n\nAsk your midwife or doctor about anything specific to you 🌸` };
+    return { text: `📅 *Your next 7 days*\n_Pregnancy-friendly foods, well cooked and pasteurised, with some from your own country_\n\n${rowsP.join('\n\n')}\n\nLimits to keep in mind: oily fish (salmon, sardines, trout, mackerel) no more than 2 portions a week, caffeine under 200 mg a day and herbal teas no more than 4 cups a day. Ask your midwife or doctor about anything specific to you 🌸` };
   }
   const country = (user as any).country as string | undefined;
   const region = (user as any).food_region as string | undefined;

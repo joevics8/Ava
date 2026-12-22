@@ -73,13 +73,22 @@ export function isFoodWord(word: string): boolean {
 }
 
 /**
- * Foods left out of food chat suggestions while she is pregnant: liver and pate (very high vitamin A),
- * raw or lightly cured fish and meat, and papaya (unripe papaya is advised against). Best effort on dish
- * names; the model is also told to keep to well-cooked, pasteurised foods.
+ * Foods left out while she is pregnant. Checked against the NHS "Foods to avoid in pregnancy" page and the
+ * FDA/EPA fish advice (both opened in Dec 2026):
+ *  - liver and liver pate (very high in vitamin A); game meat such as venison, pheasant, partridge, goose (lead)
+ *  - raw or rare meat and fish, sushi and sashimi; cold-smoked fish; cold cured meats (salami, prosciutto, jamon,
+ *    bresaola, pepperoni); soft mould-ripened and blue cheeses (brie, camembert, gorgonzola, roquefort)
+ *  - the high-mercury fish: shark, swordfish, marlin, king mackerel, orange roughy
+ *  - papaya (unripe papaya is widely advised against), enoki mushrooms (eat only if cooked through; left out to be safe)
+ *  - alcohol, including drinks that can be fermented (chicha de maiz, palm wine), and liquorice tea
+ * Best effort on dish names; the model is also told the weekly limits and to keep to well-cooked, pasteurised foods.
  */
 export const PREGNANCY_AVOID = [
   'liver', 'pate', 'ceviche', 'sushi', 'sashimi', 'raw', 'oyster', 'tartare', 'carpaccio', 'crudo', 'tiradito', 'poke',
-  'gravlax', 'lox', 'herring', 'kitfo', 'nayyeh', 'nayeh', 'papaya', 'pawpaw', 'mamao', 'lechosa', 'fruta bomba', 'natto',
+  'gravlax', 'lox', 'smoked salmon', 'herring', 'kitfo', 'nayyeh', 'nayeh', 'papaya', 'pawpaw', 'mamao', 'lechosa', 'fruta bomba', 'natto',
+  'salami', 'prosciutto', 'jamon', 'bresaola', 'pepperoni', 'brie', 'camembert', 'gorgonzola', 'roquefort', 'blue cheese',
+  'venison', 'pheasant', 'partridge', 'goose', 'reindeer', 'shark', 'swordfish', 'marlin', 'king mackerel', 'orange roughy',
+  'enoki', 'liquorice', 'licorice', 'palm wine', 'chicha de maiz', 'chicha venezolana', 'wine sauce',
 ];
 
 const NONE = new Set(['none', 'no', 'nil', 'nothing', 'n/a', 'na', 'nope', 'nill', 'not any']);

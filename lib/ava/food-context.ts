@@ -129,7 +129,7 @@ export function buildFoodContext(user: AvaUser, message: string, cycle?: CycleIn
     const ranked = peg.map((f, i) => ({ f, i, s: f.tags.filter(t => tg.includes(t)).length })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 12).map(x => x.f.name);
     if (ranked.length) lines.push(`Pregnancy-friendly foods that fit what she asked: ${ranked.join(', ')}.`);
   }
-  if (pregnant) lines.push('She is PREGNANT: suggest only well-cooked, pasteurised foods, with no liver or pate, no raw or lightly cured fish or meat, and no unripe papaya. Do not use cycle days or cycle phases. Say her midwife or doctor can advise on anything specific.');
+  if (pregnant) lines.push('She is PREGNANT: suggest only well-cooked, pasteurised foods, with no liver or pate, no raw, rare or cold-smoked fish or meat, no cold cured meats (salami, prosciutto), no soft mould-ripened or blue cheese, no game meat, no shark, swordfish or marlin, no alcohol and no liquorice tea. Weekly limits: oily fish (salmon, sardines, trout, mackerel) at most 2 portions, canned tuna at most 4 cans, caffeine under 200 mg a day, herbal teas at most 4 cups a day. Do not use cycle days or cycle phases. Say her midwife or doctor can advise on anything specific.');
 
   const prof = profileLines(profile);
   lines.push(prof.length ? `Her saved preferences — ${prof.join('; ')}.` : 'No saved food preferences yet (you may ask one short question if it would change your advice, and mention she can set them in /foods → Update my food preferences).');
