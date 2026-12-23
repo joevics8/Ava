@@ -13,6 +13,7 @@ import { latestPeriodStart } from './period';
 import { getCurrentPhase } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { getCountryFoods, avoidFromProfile } from './food-data';
+import { mealsForDay } from './food/meal-plan';
 import { foodsForCycleDay, foodsForPregnancyDay, joinFoods, sourcesFor, isExcluded } from './food/plan';
 import { currentCycleInfo, profileLines } from './food-context';
 import { REGIONS, isRegionId, regionLabel, resolveCountry, regionFor } from './countries';
@@ -57,6 +58,7 @@ interface FoodOption {
 
 const FOOD_OPTIONS: FoodOption[] = [
   { key: 'today', label: '🍽️ What should I eat today?' },
+  { key: 'meals', label: '🍳 Plan my meals today' },
   { key: 'week', label: '📅 My food plan: next 7 days' },
   { key: 'energy', label: '⚡ Food for energy & fitness' },
   { key: 'symptoms', label: '🩺 Food for my current symptoms' },
@@ -102,6 +104,55 @@ export async function showFoodMenu(chatId: number, sendKb: SendWithKeyboardFn, u
 }
 
 // ─── Next 7 days (no AI: the same rotation as the morning message) ─────────
+
+const SLOT_LABEL = { breakfast: '🌅 Breakfast', lunch: '☀️ Lunch', dinner: '🌙 Dinner', snack: '🍎 Snack' } as const;
+const clean = (n: string) => n.replace(/[*_`\[]/g, '');
+
+/** Breakfast, lunch, dinner and a snack for today (or one swapped slot), with a swap button per meal. */
+export async function buildMealPlan(
+  user: AvaUser, swap?: { slot: 'breakfast' | 'lunch' | 'dinner' | 'snack'; alt: number },
+): Promise<{ text: string; needsRegion?: boolean; keyboard?: { text: string; callback_data: string }[][] }> {
+  const u: any = user;
+  const country = u.country as string | undefined;
+  const region = u.food_region as string | undefined;
+  if (!sourcesFor({ country, region })) return { text: `I don't have a food list for your area yet 🍽️ Pick the closest region and I'll plan your meals:`, needsRegion: true };
+
+  const base: any = { country, region, avoid: avoidFromProfile(u.food_profile), unhelpful: (u.food_profile?.unhelpful as string[] | undefined) ?? [] };
+  let header = '';
+  if (u.mode === 'pregnant') {
+    const start = u.pregnancy_start_date as string | undefined;
+    if (!start) return { text: `I need your last period date to plan your meals. Send /settings to add it 🌸` };
+    base.pregnancyDay = Math.floor((Date.now() - new Date(start).getTime()) / 86_400_000) + 1;
+  } else {
+    const cycle = await currentCycleInfo(user);
+    if (!cycle) return { text: `I need your period dates to plan your meals. Just tell me when your last period started 🌸` };
+    base.cycle = { day: cycle.day, avg: cycle.avg, duration: cycle.duration };
+    header = `_Cycle day ${cycle.day}_\n`;
+  }
+
+  const plan = mealsForDay(base);
+  if (!plan) return { text: `I don't have enough dishes for your area to plan full meals yet 🍽️ Try "What should I eat today?" for ideas.` };
+
+  if (swap) {
+    const alt = mealsForDay({ ...base, alt: swap.alt })!;
+    const now = (alt as any)[swap.slot] as string;
+    const was = (plan as any)[swap.slot] as string;
+    const text = now === was ? `That's the best fit for today, so I'd keep ${clean(now)} 🌸` : `${SLOT_LABEL[swap.slot]} instead: *${clean(now)}*`;
+    return { text, keyboard: swap.alt < 3 ? [[{ text: `🔄 Another ${swap.slot}`, callback_data: `food_swap_${swap.slot}_${swap.alt + 1}` }]] : undefined };
+  }
+
+  const pregnant = u.mode === 'pregnant';
+  const lines = (['breakfast', 'lunch', 'dinner', 'snack'] as const).map(s => `${SLOT_LABEL[s]}: *${clean(plan[s])}*`).join('\n');
+  const why = plan.reason ? `\n\n_Chosen for ${plan.reason}._` : '';
+  const foot = pregnant ? `\n\nWell cooked and pasteurised only. Ask your midwife or doctor about anything specific to you 🌸` : (base.avoid.length ? `\n\nLeaving out foods you avoid or are allergic to ✅` : '');
+  return {
+    text: `🍽️ *Your meals for today*\n${header}\n${lines}${why}${foot}`,
+    keyboard: [
+      [{ text: '🔄 Swap breakfast', callback_data: 'food_swap_breakfast_1' }, { text: '🔄 Swap lunch', callback_data: 'food_swap_lunch_1' }],
+      [{ text: '🔄 Swap dinner', callback_data: 'food_swap_dinner_1' }, { text: '🔄 Swap snack', callback_data: 'food_swap_snack_1' }],
+    ],
+  };
+}
 
 export async function buildWeekPlan(user: AvaUser): Promise<{ text: string; needsRegion?: boolean }> {
   if ((user as any).mode === 'pregnant') {
@@ -283,6 +334,15 @@ export async function handleFoodCallback(
 
   if (key === 'regionpick') {
     await sendKb(chatId, `Pick the closest region and I'll suggest common foods from there:`, regionKeyboard(), true);
+    return true;
+  }
+
+  if (key === 'meals' || key.startsWith('swap_')) {
+    const m = /^swap_(breakfast|lunch|dinner|snack)_(\d)$/.exec(key);
+    const out = await buildMealPlan(user, m ? { slot: m[1] as any, alt: Number(m[2]) } : undefined);
+    if (out.needsRegion) await sendKb(chatId, out.text, regionKeyboard(), true);
+    else if (out.keyboard) await sendKb(chatId, out.text, out.keyboard, true);
+    else await send(chatId, out.text, true);
     return true;
   }
 

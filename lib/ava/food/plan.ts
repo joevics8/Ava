@@ -124,7 +124,7 @@ export function isExcluded(name: string, terms: string[]): boolean {
     return new RegExp(t.length >= 5 ? `\\b${w}` : `\\b${w}(?:s|es)?\\b`).test(n);
   });
 }
-const excluded = (food: Food, terms: string[]) => isExcluded(food.name, terms);
+export const excluded = (food: Food, terms: string[]) => isExcluded(food.name, terms);
 
 // ─── Greedy rotation over one list ──────────────────────────────────────────
 function hash01(s: string): number { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
@@ -175,14 +175,14 @@ export function allFoodNames(who: FoodWho, avoid: string[] = []): string[] {
 }
 
 const cache = new Map<string, string[][]>();
-function planFor(key: string, build: () => string[][]): string[][] {
+export function planFor(key: string, build: () => string[][]): string[][] {
   let p = cache.get(key);
   if (!p) { if (cache.size > 300) cache.clear(); p = build(); cache.set(key, p); }
   return p;
 }
 
 const tagCache = new Map<string, string[][]>();
-function tagsFor(avg: number, duration: number): string[][] {
+export function tagsFor(avg: number, duration: number): string[][] {
   const k = `${avg}|${duration}`;
   let t = tagCache.get(k);
   if (!t) { t = Array.from({ length: PLAN_DAYS }, (_, i) => getDayData(i + 1, avg, duration).nutrientTags as string[]); tagCache.set(k, t); }
@@ -224,7 +224,7 @@ export const joinFoods = (names: string[]): string =>
 export type Trimester = 1 | 2 | 3;
 export const trimesterOfWeek = (week: number): Trimester => (week <= 12 ? 1 : week <= 26 ? 2 : 3);
 
-const TRIMESTER_TAGS: Record<Trimester, string[]> = {
+export const TRIMESTER_TAGS: Record<Trimester, string[]> = {
   1: ['comfort', 'digestion', 'energy'],
   2: ['iron', 'protein', 'fiber'],
   3: ['iron', 'magnesium', 'fiber', 'hydration'],
