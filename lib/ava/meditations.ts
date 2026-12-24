@@ -316,12 +316,23 @@ export async function showMeditationMenu(chatId: number, user: any, send: SendFn
   const memoryLogs = await getMemoryContext(user.id, user.plan);
   const usedBefore = memoryLogs.some((l: any) => l.category === 'insight' && l.summary?.startsWith('Used /meditate'));
   if (!usedBefore) {
-    await send(chatId, MEDITATION_INTRO, true);
+    // First time: the spoken guide, or the written intro if no guide is uploaded or it fails to send.
+    if (!(await sendGuide(chatId))) await send(chatId, MEDITATION_INTRO, true);
     await addMemoryLog(user.id, 'insight', 'Used /meditate');
   }
 
-  const keyboard = MEDITATION_PURPOSES.map(p => [{ text: `${p.emoji} ${p.label}`, callback_data: 'med_' + p.key }]);
+  const keyboard = [
+    ...MEDITATION_PURPOSES.map(p => [{ text: `${p.emoji} ${p.label}`, callback_data: 'med_' + p.key }]),
+    [{ text: '🎧 How to meditate (2 min guide)', callback_data: 'med_guide' }],
+  ];
   await sendKb(chatId, '🧘 *What kind of session do you need?*', keyboard, true);
+}
+
+/** The one spoken guide that prepares someone for the sessions. False when none is uploaded or sending fails. */
+export async function sendGuide(chatId: number): Promise<boolean> {
+  const { listTracks, sendTrack } = await import('./audio');
+  const track = (await listTracks('meditation', 'guide'))[0];
+  return track ? sendTrack(chatId, track, 'A short guide before your first meditation 🌸 Headphones help.') : false;
 }
 
 export async function handleMeditationCallback(
@@ -331,6 +342,10 @@ export async function handleMeditationCallback(
 ): Promise<boolean> {
   if (!callbackData.startsWith('med_')) return false;
   const key = callbackData.replace('med_', '');
+  if (key === 'guide') {
+    if (!(await sendGuide(chatId))) await send(chatId, MEDITATION_INTRO, true);
+    return true;
+  }
   const list = MEDITATIONS[key];
   if (!list || !list.length) return true;
 
