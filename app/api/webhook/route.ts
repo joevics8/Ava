@@ -741,8 +741,10 @@ You're now on the free plan. If you change your mind, /premium is always there.`
         dates: async (id) => ((await getCycleData(id))?.period_start_dates ?? []).map((d: string) => String(d).slice(0, 10)),
         confirm: async (_id, date, replaces) => {
           await sendWithKeyboard(chatId,
-            `Just checking 🌸 You want me to change your last period from *${shortDate(replaces)}* to *${shortDate(date)}*?`,
-            [[{ text: `✅ Yes, use ${shortDate(date)}`, callback_data: `pcfix_y:${date}` }, { text: `No, keep ${shortDate(replaces)}`, callback_data: 'pcfix_n' }]], true);
+            replaces
+              ? `Just checking 🌸 You want me to change your last period from *${shortDate(replaces)}* to *${shortDate(date)}*?`
+              : `Just checking 🌸 Your period started on *${shortDate(date)}*, shall I save that?`,
+            [[{ text: `✅ Yes, use ${shortDate(date)}`, callback_data: `pcfix_y:${date}` }, { text: replaces ? `No, keep ${shortDate(replaces)}` : 'No', callback_data: 'pcfix_n' }]], true);
         },
       });
       if (outcome === 'asked') {
@@ -1261,7 +1263,7 @@ async function routeMessage(
       const would = cls(((await getCycleData(user.id))?.period_start_dates ?? []).map((d: string) => String(d).slice(0, 10)), ad(ld(), -daysAgo));
       // A date that would replace one on file is only changed after she confirms (the confirm
       // question is asked before this point); never silently here.
-      if (would.kind !== 'change') await recordPeriodStart(user.id, daysAgo);
+      if (would.kind === 'same') await recordPeriodStart(user.id, daysAgo);
       const updated = await getCycleData(user.id);
       // The reply must reflect the period she just reported, not the stale
       // "late / due soon" state captured before this message.

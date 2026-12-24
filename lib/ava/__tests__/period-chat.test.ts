@@ -17,7 +17,7 @@ describe('mightStatePeriodDate', () => {
 describe('recordPeriodDateFromChat', () => {
   it('records once with the days-ago the extractor found', async () => {
     const calls: [string, number][] = [];
-    const ok = await recordPeriodDateFromChat('u1', 'my last period was Nov 9', '', { extract: async () => 9, record: async (u, d) => { calls.push([u, d]); }, dates: async () => [], confirm: async () => {} });
+    const ok = await recordPeriodDateFromChat('u1', 'my last period was Nov 9', '', { extract: async () => 9, record: async (u, d) => { calls.push([u, d]); }, dates: async () => [addDaysStr(localDateStr(), -9)], confirm: async () => {} });
     expect(ok).toBe('recorded');
     expect(calls).toEqual([['u1', 9]]);
   });
@@ -50,20 +50,21 @@ describe('asks before replacing a date on file', () => {
     const asked: string[][] = []; let recorded = false;
     const out = await recordPeriodDateFromChat('u1', 'my period started today', '', {
       extract: async () => 0, record: async () => { recorded = true; },
-      dates: async () => [onFile], confirm: async (_u: string, d: string, r: string) => { asked.push([d, r]); },
+      dates: async () => [onFile], confirm: async (_u: string, d: string, r: string | null) => { asked.push([d, r as string]); },
     });
     expect(out).toBe('asked');
     expect(recorded).toBe(false);
     expect(asked).toEqual([[localDateStr(), onFile]]);
   });
-  it('records straight away for a genuinely new period', async () => {
-    let recorded = false;
+  it('asks before saving a genuinely new period too', async () => {
+    let recorded = false; const asked: (string | null)[] = [];
     const out = await recordPeriodDateFromChat('u1', 'my period started today', '', {
       extract: async () => 0, record: async () => { recorded = true; },
-      dates: async () => [addDaysStr(localDateStr(), -30)], confirm: async () => { throw new Error('should not ask'); },
+      dates: async () => [addDaysStr(localDateStr(), -30)], confirm: async (_u: string, _d: string, r: string | null) => { asked.push(r); },
     });
-    expect(out).toBe('recorded');
-    expect(recorded).toBe(true);
+    expect(out).toBe('asked');
+    expect(recorded).toBe(false);
+    expect(asked).toEqual([null]);
   });
   it('treats re-sending a date on file as a plain confirmation', async () => {
     let recorded = false;

@@ -21,7 +21,7 @@ export interface PeriodChatDeps {
   /** Her period dates on file. */
   dates: (userId: string) => Promise<string[]>;
   /** Ask her to confirm replacing `replaces` with `date`. */
-  confirm: (userId: string, date: string, replaces: string) => Promise<void>;
+  confirm: (userId: string, date: string, replaces: string | null) => Promise<void>;
 }
 
 /**
@@ -40,6 +40,11 @@ export async function recordPeriodDateFromChat(
   const change = classifyPeriodChange(await deps.dates(userId), date);
   if (change.kind === 'change') {
     await deps.confirm(userId, date, change.replaces);
+    return 'asked';
+  }
+  if (change.kind === 'new') {
+    // Every new date stated in chat is confirmed before it is saved.
+    await deps.confirm(userId, date, null);
     return 'asked';
   }
   await deps.record(userId, daysAgo);
