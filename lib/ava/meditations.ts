@@ -323,7 +323,7 @@ export async function showMeditationMenu(chatId: number, user: any, send: SendFn
 
   const keyboard = [
     ...MEDITATION_PURPOSES.map(p => [{ text: `${p.emoji} ${p.label}`, callback_data: 'med_' + p.key }]),
-    [{ text: '🎧 How to meditate (2 min guide)', callback_data: 'med_guide' }],
+    [{ text: '🎧 How to meditate (1 min guide)', callback_data: 'med_guide' }],
   ];
   await sendKb(chatId, '🧘 *What kind of session do you need?*', keyboard, true);
 }
