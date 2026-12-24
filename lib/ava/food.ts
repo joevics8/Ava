@@ -14,7 +14,7 @@ import { getCurrentPhase } from './cycle';
 import { getDayData } from './cycle-lookup';
 import { getCountryFoods, avoidFromProfile } from './food-data';
 import { mealsForDay } from './food/meal-plan';
-import { foodsForCycleDay, foodsForPregnancyDay, joinFoods, sourcesFor, isExcluded } from './food/plan';
+import { foodsForCycleDay, foodsForPregnancyDay, joinFoods, sourcesFor, isExcluded, trimesterOfWeek, TRIMESTER_REASON } from './food/plan';
 import { currentCycleInfo, profileLines } from './food-context';
 import { REGIONS, isRegionId, regionLabel, resolveCountry, regionFor } from './countries';
 import { callGemini, FLASH } from './ai';
@@ -57,23 +57,22 @@ interface FoodOption {
 }
 
 const FOOD_OPTIONS: FoodOption[] = [
-  { key: 'today', label: '🍽️ What should I eat today?' },
-  { key: 'meals', label: '🍳 Plan my meals today' },
-  { key: 'week', label: '📅 My food plan: next 7 days' },
-  { key: 'energy', label: '⚡ Food for energy & fitness' },
-  { key: 'symptoms', label: '🩺 Food for my current symptoms' },
+  { key: 'cycleday', label: '🌸 Eat for my cycle day' },
+  { key: 'today', label: '🍽️ What to eat today' },
+  { key: 'meals', label: '🍳 Plan my meals' },
+  { key: 'week', label: '📅 Next 7 days' },
+  { key: 'energy', label: '⚡ Energy & workouts' },
+  { key: 'symptoms', label: '🩺 For my symptoms' },
   { key: 'weight_gain', label: '⚖️ Healthy weight gain' },
-  { key: 'weight_loss', label: '⚖️ Healthy weight loss' },
-  { key: 'sleep', label: '😴 Better sleep' },
 ];
 
 // Not a food request — updates her saved diet profile, so it's kept out of
 // the list above and shown as its own action underneath.
-const UPDATE_PREFS_OPTION: FoodOption = { key: 'learn', label: '📝 Update my food preferences' };
+const UPDATE_PREFS_OPTION: FoodOption = { key: 'learn', label: '📝 My food preferences' };
 
 /** What the suggestions are tailored to, shown at the top of the menu. */
 export function menuHeader(user?: AvaUser | null): string {
-  const base = '🍽️ *What would you like help with?*';
+  const base = '🍽️ *Food help*\nWhat do you need today?';
   if (!user) return base;
   const country = ((user as any).country as string | undefined)?.trim();
   const pick = (user as any).food_region as string | undefined;
@@ -87,16 +86,24 @@ export function menuHeader(user?: AvaUser | null): string {
       : null;
   const prefs = profileLines((user as any).food_profile).filter(l => /^(Way of eating|Avoids|Allergies)/.test(l));
   const lines = [
-    where ? `🌍 Using ${where}` : `🌍 I don't know your region yet — tap "Choose my region" below`,
-    prefs.length ? `📝 ${clean(prefs.map(l => l.toLowerCase()).join(' · '))}` : `📝 No food preferences saved yet — add them for better ideas`,
+    where ? `🌍 ${where}` : `🌍 I don't know your region yet — tap "Choose my region" below`,
+    prefs.length ? `📝 ${clean(prefs.map(l => l.toLowerCase()).join(' · '))}` : `📝 Add your food preferences for better ideas`,
   ];
   return `${base}\n${lines.join('\n')}`;
+}
+
+function menuRows(): { text: string; callback_data: string }[][] {
+  const btn = (o: FoodOption) => ({ text: o.label, callback_data: 'food_' + o.key });
+  const [first, ...rest] = FOOD_OPTIONS;
+  const rows = [[btn(first)]];
+  for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2).map(btn));
+  return rows;
 }
 
 export async function showFoodMenu(chatId: number, sendKb: SendWithKeyboardFn, user?: AvaUser | null): Promise<void> {
   const noPlace = user && !sourcesFor({ country: (user as any).country, region: (user as any).food_region });
   const keyboard = [
-    ...FOOD_OPTIONS.map(o => [{ text: o.label, callback_data: 'food_' + o.key }]),
+    ...menuRows(),
     ...(noPlace ? [[{ text: '🌍 Choose my region', callback_data: 'food_regionpick' }]] : []),
     [{ text: UPDATE_PREFS_OPTION.label, callback_data: 'food_' + UPDATE_PREFS_OPTION.key }],
   ];
@@ -154,6 +161,40 @@ export async function buildMealPlan(
   };
 }
 
+const TAG_WHY: Record<string, string> = {
+  iron: 'iron to rebuild what you lose', energy: 'steady energy', protein: 'protein for repair', magnesium: 'magnesium to ease cramps and mood',
+  mood: 'foods that lift mood', hydration: 'hydration', fiber: 'fibre for digestion', comfort: 'gentle comfort foods', carbs: 'slow carbs for fuel',
+  strength: 'strength and recovery', digestion: 'easy digestion',
+};
+
+/** Foods for today's cycle day (or trimester), built from the same rotation as the morning message. No AI. */
+export async function buildCycleDayFoods(user: AvaUser): Promise<{ text: string; needsRegion?: boolean }> {
+  const u: any = user;
+  const country = u.country as string | undefined;
+  const region = u.food_region as string | undefined;
+  if (!sourcesFor({ country, region })) return { text: `I don't have a food list for your area yet 🍽️ Pick the closest region and I'll match foods to your cycle:`, needsRegion: true };
+  if (u.mode === 'pregnant') {
+    const start = u.pregnancy_start_date as string | undefined;
+    if (!start) return { text: `I need your last period date to match foods to your pregnancy. Send /settings to add it 🌸` };
+    const day0 = Math.floor((Date.now() - new Date(start).getTime()) / 86_400_000) + 1;
+    const week = Math.floor((day0 - 1) / 7) + 1;
+    const tri = trimesterOfWeek(week);
+    const picks = foodsForPregnancyDay(day0, { country, region, avoid: avoidFromProfile(u.food_profile) });
+    return { text: `🌸 *Week ${week} · trimester ${tri}*\n\nEat today:\n${picks.map(n => `• ${clean(n)}`).join('\n')}\n\n_Why: ${TRIMESTER_REASON[tri]}._\n\nWell cooked and pasteurised only. Ask your midwife or doctor about anything specific to you 🌸` };
+  }
+  const cycle = await currentCycleInfo(user);
+  if (!cycle) return { text: `I need your period dates to match foods to your cycle. Just tell me when your last period started 🌸` };
+  const avoid = avoidFromProfile(u.food_profile);
+  const pick = foodsForCycleDay(cycle.day, { country, region, avg: cycle.avg, duration: cycle.duration, avoid });
+  if (!pick?.names.length) return { text: `I couldn't find foods for today yet, try "What to eat today" 🍽️` };
+  const tags = getDayData(cycle.day, cycle.avg, cycle.duration).nutrientTags.slice(0, 3).map(t => TAG_WHY[t]).filter(Boolean);
+  const tomorrow = foodsForCycleDay((cycle.day % cycle.avg) + 1, { country, region, avg: cycle.avg, duration: cycle.duration, avoid });
+  const why = tags.length ? `\n\n_Your body this week: ${tags.join(', ')}._` : '';
+  const next = tomorrow?.names.length ? `\n\nTomorrow: ${tomorrow.names.map(clean).join(' · ')}` : '';
+  const skipped = avoid.length ? `\n\nLeaving out foods you avoid or are allergic to ✅` : '';
+  return { text: `🌸 *Day ${cycle.day} · ${cycle.phase ?? 'your cycle'}*\n\nEat today:\n${pick.names.map(n => `• ${clean(n)}`).join('\n')}${why}${next}${skipped}` };
+}
+
 export async function buildWeekPlan(user: AvaUser): Promise<{ text: string; needsRegion?: boolean }> {
   if ((user as any).mode === 'pregnant') {
     const start = (user as any).pregnancy_start_date as string | undefined;
@@ -208,8 +249,8 @@ export async function buildWeekPlan(user: AvaUser): Promise<{ text: string; need
 // ideas, and 'ideas' itself is still used internally by
 // maybeSuggestFood's food_cravings trigger.
 const OPTION_INSTRUCTIONS: Record<string, string> = {
-  today: 'Suggest one practical meal, food combo, or simple meal idea she could have today, taking her current cycle phase into account (see phase info below) alongside anything else relevant.',
-  energy: 'Suggest foods that can help with energy, fatigue, or supporting fitness and exercise recovery.',
+  today: 'Suggest a simple breakfast, main meal and snack idea for today.',
+  energy: 'Suggest foods that give steady energy and help recovery after exercise.',
   symptoms: 'Suggest foods that may help with the symptom(s) noted below. If none are noted, ask what she is feeling today in one short line, then still give general practical food advice.',
   weight_gain: 'Suggest healthy, sustainable ways to gain weight through food choices.',
   weight_loss: 'Suggest healthy, sustainable food choices that support gradual weight loss.',
@@ -237,26 +278,8 @@ export async function generateFoodSuggestion(
     .map(f => f.name)
     .filter(n => !isExcluded(n, avoid))
     .join(', ');
-  let todaysFoods = '';
-
-  let phaseContext = '';
-  if (optionKey === 'today') {
-    try {
-      const cycleData = await getCycleData(user.id);
-      if (cycleData?.period_start_dates?.length) {
-        const avg = Number(cycleData.avg_cycle_length) || 28;
-        const duration = cycleData.period_duration || 5;
-        const lastStart = latestPeriodStart(cycleData)!;
-        const { phase, day } = getCurrentPhase(lastStart, avg, duration);
-        const dayData = getDayData(day, avg, duration);
-        phaseContext = `She is currently in the ${dayData.phaseLabel} (day ${day} of ${avg}). Nutrient focus for this phase: ${dayData.nutrientTags.join(', ')}.`;
-        const pick = foodsForCycleDay(day, { country, region, avg, duration, avoid });
-        if (pick?.names.length) todaysFoods = joinFoods(pick.names);
-      }
-    } catch {
-      // Non-critical — suggestion still works without phase context.
-    }
-  }
+  const todaysFoods = '';
+  const phaseContext = '';
 
   let symptomContext = '';
   if (optionKey === 'symptoms') {
@@ -280,15 +303,16 @@ ${phaseContext ? `- ${phaseContext}` : ''}
 ${symptomContext ? `- ${symptomContext}` : ''}
 
 Rules:
-- Keep it SHORT — 2-4 sentences max, like a text from a friend, not an article.
+- Do NOT mention her period, cycle, cycle day or phase. This answer is about food only.
+- Format: one warm opening line (use her name), then 3 short lines, each starting with an emoji and a label, for example "🌅 Morning: ..." , "🍲 Main meal: ..." , "🥜 Snack: ...". Then one short closing line with a tip about why it helps. No long paragraphs.
 - Be specific and practical — name actual foods, not vague categories like "healthy fats".
 - Respect her diet profile (avoided foods, allergies) if shared — never suggest something she said she avoids or is allergic to.
 - Prefer foods from her country/culture when known, over generic Western examples.
 - NEVER give calorie counts, macros, or specific numeric weight/diet targets — keep it about food quality and simple habits, not restriction or extreme advice.
 - Address her as ${user.name}, warmly.
-- One emoji max.`;
+- Plain text only, no asterisks or markdown.`;
 
-  const result = await callGemini(FLASH, prompt, undefined, { maxOutputTokens: 300, thinkingLevel: 'minimal' });
+  const result = await callGemini(FLASH, prompt, undefined, { maxOutputTokens: 350, thinkingLevel: 'minimal' });
   return result || `I'd suggest a balanced plate with some protein, vegetables and a carb you enjoy, ${user.name} 🍽️`;
 }
 
@@ -342,6 +366,13 @@ export async function handleFoodCallback(
     const out = await buildMealPlan(user, m ? { slot: m[1] as any, alt: Number(m[2]) } : undefined);
     if (out.needsRegion) await sendKb(chatId, out.text, regionKeyboard(), true);
     else if (out.keyboard) await sendKb(chatId, out.text, out.keyboard, true);
+    else await send(chatId, out.text, true);
+    return true;
+  }
+
+  if (key === 'cycleday') {
+    const out = await buildCycleDayFoods(user);
+    if (out.needsRegion) await sendKb(chatId, out.text, regionKeyboard(), true);
     else await send(chatId, out.text, true);
     return true;
   }
