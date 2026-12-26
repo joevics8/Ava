@@ -32,7 +32,7 @@ for ln in cfg['lines']:
     chunks.append((cursor, s.astype(np.float32)))
     if os.environ.get('TIMES'): print(f'{cursor:6.1f}s  {len(s)/sr:4.1f}s  {ln["t"][:50]}')
     cursor += len(s) / sr + ln.get('after', 1.0)
-total = cursor + 3.5
+total = cursor + cfg.get('tail', 3.5)
 n = sr_n(total); voice = np.zeros(n, dtype=np.float32)
 for at, snd in chunks:
     i = sr_n(at); voice[i:i + len(snd)] += snd[:n - i]
@@ -50,9 +50,18 @@ def waves(rng):
     env = env * amp
     swell = 0.07 + 0.93 * env ** 1.3
     foam = np.roll(swell, int(sr * 0.6)) ** 2          # foam trails the crest
-    low = band(rng.standard_normal(n), 0, 350) * swell * 2.2
-    wash = band(rng.standard_normal(n), 250, 1800) * swell * 1.0
-    hiss = band(rng.standard_normal(n), 2500, 7000) * foam * 0.35
+    kind = cfg.get('bed', 'waves')
+    white = lambda: rng.standard_normal(n)
+    if kind == 'wind':      # breeze through trees: broad mid noise that swells, a little high rustle
+        return band(white(), 150, 1200) * swell * 1.6 + band(white(), 1500, 4500) * np.roll(swell, int(sr * 0.4)) ** 2 * 0.25
+    if kind == 'rain':      # steady rain with a swell in density
+        return band(white(), 2000, 9000) * (0.35 + 0.65 * swell) * 0.6 + band(white(), 300, 900) * swell * 0.4
+    if kind == 'pad':       # warm low tone that breathes with the cycle
+        tone = sum(a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) for f, a in ((110, 1.0), (164.8, 0.55), (220.5, 0.4), (277.2, 0.2)))
+        return tone * (0.15 + 0.85 * env) * 0.5 + band(white(), 0, 400) * swell * 0.5
+    low = band(white(), 0, 350) * swell * 2.2
+    wash = band(white(), 250, 1800) * swell * 1.0
+    hiss = band(white(), 2500, 7000) * foam * 0.35
     return low + wash + hiss
 
 rng = np.random.default_rng(seed)

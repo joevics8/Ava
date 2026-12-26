@@ -1,0 +1,91 @@
+{
+  "id": "meditation-overthinking-1",
+  "title": "Quiet the Noise",
+  "purpose": "overthinking",
+  "bed": "rain",
+  "tail": 3.5,
+  "voice": "af_bella",
+  "speed": 0.9,
+  "lines": [
+    {
+      "t": "Welcome. Let us get into position.",
+      "after": 1.2
+    },
+    {
+      "t": "Sit cross-legged on the floor, in the lotus, or easy pose. Or sit upright in a chair. Or lie flat on your back. Whatever feels comfortable for you.",
+      "after": 2
+    },
+    {
+      "t": "Rest your hands on your knees, or on your belly. Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the sound of the rain, falling softly all around you.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the rain grows fuller. And out, as it softens. Follow the sound, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "As you breathe in, notice any thought that is here. And as you breathe out, let it drift away like a cloud.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine each thought written on a leaf, floating down a slow river, and out of sight.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "You do not have to solve anything right now. Let your mind rest, like still water.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Listen only to the rain. When a thought comes, gently return to the sound.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Picture your mind as a quiet room, and the door softly closing on the noise.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more deep breath in, as the rain swells.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "Slowly bring your attention back. When you are ready, open your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Each time you come back to this, it gets easier.",
+      "after": 2
+    }
+  ]
+}

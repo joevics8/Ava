@@ -1,0 +1,91 @@
+{
+  "id": "meditation-body-relaxation-1",
+  "title": "Body Scan Glow",
+  "purpose": "body_relaxation",
+  "bed": "pad",
+  "tail": 3.5,
+  "voice": "af_bella",
+  "speed": 0.9,
+  "lines": [
+    {
+      "t": "Welcome. Let us get into position.",
+      "after": 1.2
+    },
+    {
+      "t": "Lie on your back, with your arms resting loosely by your sides. Whatever feels most comfortable for you.",
+      "after": 2
+    },
+    {
+      "t": "Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the soft, warm tone, rising and falling like a slow breath.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the tone rises. And out, as it fades. Follow the sound, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "As you breathe out, let your face soften. Your forehead, your eyes, and your jaw.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Let your neck and shoulders melt downward, away from your ears.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Feel your arms and your hands grow heavy, and warm.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Let your chest and belly move freely. Let your back be fully held.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Soften your hips, your legs, and your feet. Your whole body, resting.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more deep breath in, as the tone rises.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "Slowly bring your attention back. When you are ready, open your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Each time you come back to this, it gets easier.",
+      "after": 2
+    }
+  ]
+}

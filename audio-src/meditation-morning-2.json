@@ -1,0 +1,91 @@
+{
+  "id": "meditation-morning-2",
+  "title": "Fresh Start",
+  "purpose": "morning",
+  "bed": "waves",
+  "tail": 3.5,
+  "voice": "af_bella",
+  "speed": 0.9,
+  "lines": [
+    {
+      "t": "Good morning. Let us get into position.",
+      "after": 1.2
+    },
+    {
+      "t": "Sit cross-legged on the floor, in the lotus, or easy pose. Or sit upright in a chair. Or lie flat on your back. Whatever feels comfortable for you.",
+      "after": 2
+    },
+    {
+      "t": "Rest your hands on your knees, or on your belly. Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the sound of the waves, rolling in on a quiet morning shore.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the wave rises. And out, as it falls. Follow the waves, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "As you breathe in, imagine fresh, bright energy filling your body. And as you breathe out, let any sleepiness melt away.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Picture yourself walking along the shore at sunrise, the air cool and fresh on your skin.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Think about how you want to feel today. Calm, steady, and strong. Breathe that feeling in.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Choose one word for today, such as calm, or brave, or kind. Breathe it in, and let it settle.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine your day opening in front of you, like a clear path, welcoming you in.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more deep breath in, as the wave rises.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "Slowly bring your attention back. When you are ready, open your eyes, and step into your day.",
+      "after": 3
+    },
+    {
+      "t": "Each time you come back to this, it gets easier.",
+      "after": 2
+    }
+  ]
+}

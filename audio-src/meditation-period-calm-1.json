@@ -1,0 +1,91 @@
+{
+  "id": "meditation-period-calm-1",
+  "title": "Gentle Rest",
+  "purpose": "period_calm",
+  "bed": "pad",
+  "tail": 3.5,
+  "voice": "af_bella",
+  "speed": 0.9,
+  "lines": [
+    {
+      "t": "Welcome. Let us get into position.",
+      "after": 1.2
+    },
+    {
+      "t": "Lie on your back, with your arms resting loosely by your sides. Whatever feels most comfortable for you. A warm blanket or a hot water bottle can help, if you have one nearby.",
+      "after": 2
+    },
+    {
+      "t": "Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the soft, warm tone, rising and falling like a slow breath.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the tone rises. And out, as it fades. Follow the sound, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Breathe in warmth. And as you breathe out, let your lower belly and your back soften.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine a warm, soft light resting low in your belly, calm and gentle.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "You do not need to push through today. Resting is exactly the right thing to do.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Let your body be heavy, and supported. Your body is working hard, and it deserves care.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Picture yourself wrapped in a soft blanket, warm, safe, and quiet.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more deep breath in, as the tone rises.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "Slowly bring your attention back. Stay as long as you need. There is no rush.",
+      "after": 3
+    },
+    {
+      "t": "Each time you come back to this, it gets easier.",
+      "after": 2
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "meditation-sleep-1",
+  "title": "Drift Off",
+  "purpose": "sleep",
+  "bed": "waves",
+  "tail": 18,
+  "voice": "af_bella",
+  "speed": 0.9,
+  "lines": [
+    {
+      "t": "Welcome. Let us get ready for sleep.",
+      "after": 1.2
+    },
+    {
+      "t": "Lie on your back, with your arms resting loosely by your sides. Whatever feels most comfortable for you.",
+      "after": 2
+    },
+    {
+      "t": "Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the sound of the waves, rolling slowly in the dark.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the wave rises. And out, as it falls. Follow the waves, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Let your whole body sink into the bed. With each breath out, sink a little deeper.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine your arms and legs growing warm and heavy, like sand in the evening sun.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Picture a quiet beach at night, with stars overhead, and the waves rolling gently in.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Let your thoughts grow slow, and soft. There is nothing left to do today.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "You are safe, warm, and ready to rest. Let sleep come, whenever it is ready.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more slow breath in, as the wave rises.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "You can stay right here, and drift off, whenever you are ready.",
+      "after": 2
+    }
+  ]
+}
