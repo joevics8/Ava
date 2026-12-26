@@ -81,16 +81,19 @@ SOUNDS = {
   'night-crickets': lambda s: stereo(crickets, s),
 }
 
+GAIN = {'crackling-fire': 3.0}                  # crackles dominate the RMS, so the fire's warm bed needs a lift
 def render(key, seed=11):
     x = SOUNDS[key](seed)
     n = int(L * SR); xf = int(XF * SR)
     y = x[:n].copy(); w = np.linspace(0, np.pi / 2, xf)[:, None]
     y[:xf] = y[:xf] * np.sin(w) + x[n:n + xf] * np.cos(w)     # equal-power: head fades in as the tail fades out
-    y /= np.abs(y).max()
-    raw = os.path.join(outdir, key + '.f32'); (y * 0.9).astype(np.float32).tofile(raw)
+    y -= y.mean(axis=0)
+    y *= GAIN.get(key, 1.0) * 0.04 / np.sqrt((y ** 2).mean())                    # same average loudness for every sound (about -28 dBFS)
+    y = np.tanh(y * 6) / 6 * 1.02                           # soft limiter: sharp crackles and pops stay gentle
+    raw = os.path.join(outdir, key + '.f32'); y.astype(np.float32).tofile(raw)
     out = os.path.join(outdir, key + '.mp3')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
-                    '-af', 'loudnorm=I=-24:TP=-3:LRA=7', '-ar', '44100', '-b:a', '96k', '-metadata', 'title=' + key.replace('-', ' ').title(), '-metadata', 'artist=Ava', out], check=True)
+                    '-ar', '44100', '-b:a', '96k', '-metadata', 'title=' + key.replace('-', ' ').title(), '-metadata', 'artist=Ava', out], check=True)
     os.remove(raw)
     # seam check: how big is the jump from the last sample back to the first, next to the typical step?
     jump = np.abs(y[0] - y[-1]).max(); step = np.abs(np.diff(y, axis=0)).mean()
