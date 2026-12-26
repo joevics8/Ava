@@ -15,7 +15,8 @@ sr = 24000
 k = Kokoro(os.path.join(mdir, 'kokoro.onnx'), os.path.join(mdir, 'voices.bin'))
 
 P = 10.0                                   # main swell period (seconds), also the breathing cycle
-TROUGH, CREST = 0.75 * P, 0.25 * P          # sin(2*pi*t/P) is -1 at 0.75P, +1 at 0.25P (mod P)
+IN_AT, OUT_AT = 0.0, 4.0                     # each 10 s cycle: swell rises 0-4 s (breathe in), falls 4-8 s (out), 2 s calm gap
+TROUGH, CREST = IN_AT, OUT_AT
 def next_at(t, phase):                      # next time >= t that sits at the given phase of the swell
     m = np.ceil((t - phase) / P); return max(t, phase + m * P)
 
@@ -29,6 +30,7 @@ for ln in cfg['lines']:
     s, rate = k.create(ln['t'], voice=cfg['voice'], speed=cfg.get('speed', 0.88), lang='en-us')
     assert rate == sr
     chunks.append((cursor, s.astype(np.float32)))
+    if os.environ.get('TIMES'): print(f'{cursor:6.1f}s  {len(s)/sr:4.1f}s  {ln["t"][:50]}')
     cursor += len(s) / sr + ln.get('after', 1.0)
 total = cursor + 3.5
 n = sr_n(total); voice = np.zeros(n, dtype=np.float32)
@@ -42,12 +44,12 @@ def band(x, lo, hi):
 
 def waves(rng):
     # A few slow sine swells with random periods, squared so crests are rounder and gaps are quiet.
-    env = np.sin(2 * np.pi * t / P)             # the swell the breathing follows
-    for period, amp in ((17.0, 0.22), (6.3, 0.15)):
-        env += amp * np.sin(2 * np.pi * t / period + rng.uniform(0, 6.28))
-    env = (env - env.min()) / (env.max() - env.min())
-    swell = 0.18 + 0.82 * env ** 2
-    foam = np.roll(swell, int(sr * 0.9)) ** 2          # foam trails the crest
+    ph = t % P
+    env = np.where(ph < 4, 0.5 - 0.5 * np.cos(np.pi * ph / 4), np.where(ph < 8, 0.5 + 0.5 * np.cos(np.pi * (ph - 4) / 4), 0.0))
+    amp = rng.uniform(0.88, 1.0, int(n / sr / P) + 2)[(t // P).astype(int)]   # tiny cycle-to-cycle variation, same rhythm
+    env = env * amp
+    swell = 0.07 + 0.93 * env ** 1.3
+    foam = np.roll(swell, int(sr * 0.6)) ** 2          # foam trails the crest
     low = band(rng.standard_normal(n), 0, 350) * swell * 2.2
     wash = band(rng.standard_normal(n), 250, 1800) * swell * 1.0
     hiss = band(rng.standard_normal(n), 2500, 7000) * foam * 0.35

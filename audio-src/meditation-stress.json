@@ -5,19 +5,90 @@
   "voice": "af_bella",
   "speed": 0.9,
   "lines": [
-    {"t": "Welcome. Let us get into position.", "after": 1.2},
-    {"t": "Sit cross-legged on the floor, in the lotus, or easy pose. Or sit upright in a chair. Or lie flat on your back. Whatever feels comfortable for you.", "after": 2},
-    {"t": "Rest your hands on your knees, or on your belly. Let your shoulders drop, and gently close your eyes.", "after": 3},
-    {"t": "Breathe in slowly, through your nose.", "after": 3.5},
-    {"t": "And out, through your mouth.", "after": 4.5},
-    {"t": "In.", "after": 4},
-    {"t": "And out.", "after": 5},
-    {"t": "Now, listen to the sound of the waves.", "after": 3, "waves_up": true},
-    {"t": "Breathe in, as the wave rises. And out, as it falls. Follow the waves, in your own time.", "sync": "trough", "after": 38},
-    {"t": "As you breathe in, think of something that makes you feel safe. And as you breathe out, let one worry go with the wave. Keep going, with every wave, until the end.", "sync": "trough", "after": 118},
-    {"t": "One more deep breath in, as the wave rises.", "sync": "trough"},
-    {"t": "And let it go.", "sync": "crest", "after": 4},
-    {"t": "Slowly bring your attention back. When you are ready, open your eyes.", "after": 3},
-    {"t": "Each time you come back to this, it gets easier.", "after": 2}
+    {
+      "t": "Welcome. Let us get into position.",
+      "after": 1.2
+    },
+    {
+      "t": "Sit cross-legged on the floor, in the lotus, or easy pose. Or sit upright in a chair. Or lie flat on your back. Whatever feels comfortable for you.",
+      "after": 2
+    },
+    {
+      "t": "Rest your hands on your knees, or on your belly. Let your shoulders drop, and gently close your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Breathe in slowly, through your nose.",
+      "after": 3.5
+    },
+    {
+      "t": "And out, through your mouth.",
+      "after": 4.5
+    },
+    {
+      "t": "In.",
+      "after": 4
+    },
+    {
+      "t": "And out.",
+      "after": 5
+    },
+    {
+      "t": "Now, listen to the sound of the waves.",
+      "after": 3,
+      "waves_up": true
+    },
+    {
+      "t": "Breathe in, as the wave rises. And out, as it falls. Follow the waves, in your own time.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "As you breathe in, think of something that makes you feel safe. And as you breathe out, let one worry go with the wave.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Now picture yourself on a warm beach. Feel the sand under your feet, and the sun on your skin.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine you are on a merry-go-round, turning slowly, gently, with nothing to rush toward.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Think of someone who makes you smile. Breathe in their warmth, and breathe out any heaviness.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Picture a soft golden light resting on your chest. With each breath in, it grows a little warmer.",
+      "sync": "trough",
+      "after": 18
+    },
+    {
+      "t": "Imagine floating on calm water, held up completely, with nothing to hold onto.",
+      "sync": "trough",
+      "after": 8
+    },
+    {
+      "t": "One more deep breath in, as the wave rises.",
+      "sync": "trough"
+    },
+    {
+      "t": "And let it go.",
+      "sync": "crest",
+      "after": 4
+    },
+    {
+      "t": "Slowly bring your attention back. When you are ready, open your eyes.",
+      "after": 3
+    },
+    {
+      "t": "Each time you come back to this, it gets easier.",
+      "after": 2
+    }
   ]
 }
